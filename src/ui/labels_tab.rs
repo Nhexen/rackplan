@@ -44,9 +44,12 @@ const CABLE_PRESETS: [(&str, &str); 3] = [
 
 pub fn ui(app: &mut App, ui: &mut Ui) {
     egui::Panel::left("naming")
+        .frame(crate::ui::theme::panel_frame())
         .default_size(380.0)
         .show(ui, |ui| naming(app, ui));
-    egui::CentralPanel::default().show(ui, |ui| preview(app, ui));
+    egui::CentralPanel::default()
+        .frame(crate::ui::theme::panel_frame())
+        .show(ui, |ui| preview(app, ui));
 }
 
 fn naming(app: &mut App, ui: &mut Ui) {
@@ -115,7 +118,11 @@ fn naming(app: &mut App, ui: &mut Ui) {
                 }
                 ui.monospace(format!("{} U{:02}", r.name, d.u));
                 ui.label(RichText::new(&d.name).strong());
-                ui.label(if d.name_locked { "🔒" } else { "" });
+                ui.label(if d.name_locked {
+                    crate::ui::theme::icon::LOCK
+                } else {
+                    ""
+                });
                 ui.end_row();
             }
         });
@@ -150,7 +157,13 @@ fn preview(app: &mut App, ui: &mut Ui) {
     let (w, h, kind) = (st.w_mm, st.h_mm, st.kind);
     ui.horizontal(|ui| {
         ui.label(format!("{} étiquettes", list.len()));
-        if ui.button("🖨 Exporter la planche A4 (SVG)").clicked() {
+        if ui
+            .button(format!(
+                "{}  Exporter la planche A4 (SVG)",
+                crate::ui::theme::icon::EXPORT
+            ))
+            .clicked()
+        {
             let svg = labels::labels_svg(&list, w, h);
             let name = match kind {
                 LabelKind::Cables => "etiquettes-cordons.svg",

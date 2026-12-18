@@ -1,0 +1,2014 @@
+[
+ {
+  "key": "hpe-dl360-gen9",
+  "brand": "HPE",
+  "model": "ProLiant DL360 Gen9",
+  "category": "Server",
+  "u": 1,
+  "depth_mm": 697,
+  "power_w": 250,
+  "colors": {
+   "panel": "#2b2d31",
+   "body": "#5b5e63"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.45,
+    "fill": "#9a9da2"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.45,
+    "fill": "#9a9da2"
+   },
+   {
+    "t": "bays",
+    "x": 22,
+    "y": 4,
+    "w": 300,
+    "h": 37,
+    "cols": 4,
+    "rows": 2,
+    "orientation": "horizontal"
+   },
+   {
+    "t": "rect",
+    "x": 330,
+    "y": 6,
+    "w": 130,
+    "h": 32,
+    "fill": "#1d1e21",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "vents",
+    "x": 330,
+    "y": 6,
+    "w": 130,
+    "h": 32
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 16.225,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 22.225,
+    "color": "#3b82f6"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 28.225,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 472,
+    "y": 13.225000000000001,
+    "w": 6,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 472,
+    "y": 25.225,
+    "w": 6,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 430,
+    "y": 38.45,
+    "text": "DL360 Gen9",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "rect",
+    "x": 24,
+    "y": 3,
+    "w": 150,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 24,
+    "y": 3,
+    "w": 150,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 180,
+    "y": 3,
+    "w": 68,
+    "h": 38,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 184,
+    "y": 6,
+    "cols": 2,
+    "rows": 2,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "NIC{n}",
+    "numbering": "row"
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 218,
+    "y": 6,
+    "w": 12,
+    "h": 13,
+    "name": "iLO"
+   },
+   {
+    "t": "rect",
+    "x": 234,
+    "y": 8,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 234,
+    "y": 18,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 252,
+    "y": 4,
+    "w": 32,
+    "h": 10,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 255,
+    "y": 26,
+    "text": "VGA / USB",
+    "size": 3
+   },
+   {
+    "t": "psu",
+    "x": 312,
+    "y": 2.2,
+    "w": 70,
+    "h": 40,
+    "name": "PSU2"
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 2.2,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   }
+  ],
+  "sources": [],
+  "notes": "Variante 8 SFF (2 rangees de 4 affichees en 5x2 pour remplir la zone) ; existe en 4 LFF. Positions arriere estimees. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "hpe-dl380-gen9",
+  "brand": "HPE",
+  "model": "ProLiant DL380 Gen9",
+  "category": "Server",
+  "u": 2,
+  "depth_mm": 740,
+  "power_w": 350,
+  "colors": {
+   "panel": "#2b2d31",
+   "body": "#5b5e63"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#9a9da2"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#9a9da2"
+   },
+   {
+    "t": "bays",
+    "x": 22,
+    "y": 6,
+    "w": 400,
+    "h": 76,
+    "cols": 4,
+    "rows": 3,
+    "orientation": "horizontal"
+   },
+   {
+    "t": "rect",
+    "x": 428,
+    "y": 10,
+    "w": 32,
+    "h": 68,
+    "fill": "#1d1e21",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "vents",
+    "x": 428,
+    "y": 10,
+    "w": 32,
+    "h": 68
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 38.45,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 44.45,
+    "color": "#3b82f6"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 50.45,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 472,
+    "y": 35.45,
+    "w": 6,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 472,
+    "y": 47.45,
+    "w": 6,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 430,
+    "y": 82.9,
+    "text": "DL380 Gen9",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "rect",
+    "x": 24.0,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 24.0,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 168.66666666666666,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 168.66666666666666,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 313.3333333333333,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 313.3333333333333,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38
+   },
+   {
+    "t": "psu",
+    "x": 25,
+    "y": 46,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 46,
+    "w": 70,
+    "h": 40,
+    "name": "PSU2"
+   },
+   {
+    "t": "rect",
+    "x": 110,
+    "y": 46,
+    "w": 110,
+    "h": 40,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 114,
+    "y": 50,
+    "cols": 2,
+    "rows": 2,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "NIC{n}",
+    "numbering": "row"
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 150,
+    "y": 50,
+    "w": 12,
+    "h": 13,
+    "name": "iLO"
+   },
+   {
+    "t": "rect",
+    "x": 170,
+    "y": 50,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 170,
+    "y": 60,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 186,
+    "y": 50,
+    "w": 28,
+    "h": 10,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 188,
+    "y": 70,
+    "text": "VGA / USB",
+    "size": 3
+   },
+   {
+    "t": "vents",
+    "x": 230,
+    "y": 48,
+    "w": 150,
+    "h": 36
+   }
+  ],
+  "sources": [],
+  "notes": "Variante 12 LFF ; existe en 8/24 SFF. Positions arriere estimees. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "hpe-dl360-gen10",
+  "brand": "HPE",
+  "model": "ProLiant DL360 Gen10",
+  "category": "Server",
+  "u": 1,
+  "depth_mm": 748,
+  "power_w": 280,
+  "colors": {
+   "panel": "#2b2d31",
+   "body": "#5b5e63"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.45,
+    "fill": "#9a9da2"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.45,
+    "fill": "#9a9da2"
+   },
+   {
+    "t": "bays",
+    "x": 22,
+    "y": 4,
+    "w": 300,
+    "h": 37,
+    "cols": 4,
+    "rows": 2,
+    "orientation": "horizontal"
+   },
+   {
+    "t": "rect",
+    "x": 330,
+    "y": 6,
+    "w": 130,
+    "h": 32,
+    "fill": "#1d1e21",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "vents",
+    "x": 330,
+    "y": 6,
+    "w": 130,
+    "h": 32
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 16.225,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 22.225,
+    "color": "#3b82f6"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 28.225,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 472,
+    "y": 13.225000000000001,
+    "w": 6,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 472,
+    "y": 25.225,
+    "w": 6,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 430,
+    "y": 38.45,
+    "text": "DL360 Gen10",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "rect",
+    "x": 24,
+    "y": 3,
+    "w": 150,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 24,
+    "y": 3,
+    "w": 150,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 180,
+    "y": 3,
+    "w": 68,
+    "h": 38,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 184,
+    "y": 6,
+    "cols": 2,
+    "rows": 2,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "NIC{n}",
+    "numbering": "row"
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 218,
+    "y": 6,
+    "w": 12,
+    "h": 13,
+    "name": "iLO"
+   },
+   {
+    "t": "rect",
+    "x": 234,
+    "y": 8,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 234,
+    "y": 18,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 252,
+    "y": 4,
+    "w": 32,
+    "h": 10,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 255,
+    "y": 26,
+    "text": "VGA / USB",
+    "size": 3
+   },
+   {
+    "t": "psu",
+    "x": 312,
+    "y": 2.2,
+    "w": 70,
+    "h": 40,
+    "name": "PSU2"
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 2.2,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   }
+  ],
+  "sources": [],
+  "notes": "Variante 8 SFF ; existe en 4 LFF et 10 SFF. Positions arriere estimees. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "hpe-dl380-gen10",
+  "brand": "HPE",
+  "model": "ProLiant DL380 Gen10",
+  "category": "Server",
+  "u": 2,
+  "depth_mm": 775,
+  "power_w": 380,
+  "colors": {
+   "panel": "#2b2d31",
+   "body": "#5b5e63"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#9a9da2"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#9a9da2"
+   },
+   {
+    "t": "bays",
+    "x": 22,
+    "y": 8,
+    "w": 400,
+    "h": 72,
+    "cols": 24,
+    "rows": 1,
+    "orientation": "vertical"
+   },
+   {
+    "t": "rect",
+    "x": 428,
+    "y": 10,
+    "w": 32,
+    "h": 68,
+    "fill": "#1d1e21",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 38.45,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 44.45,
+    "color": "#3b82f6"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 50.45,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 472,
+    "y": 35.45,
+    "w": 6,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 472,
+    "y": 47.45,
+    "w": 6,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 430,
+    "y": 82.9,
+    "text": "DL380 Gen10",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "rect",
+    "x": 24.0,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 24.0,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 168.66666666666666,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 168.66666666666666,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 313.3333333333333,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 313.3333333333333,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38
+   },
+   {
+    "t": "psu",
+    "x": 25,
+    "y": 46,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 46,
+    "w": 70,
+    "h": 40,
+    "name": "PSU2"
+   },
+   {
+    "t": "rect",
+    "x": 110,
+    "y": 46,
+    "w": 110,
+    "h": 40,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 114,
+    "y": 50,
+    "cols": 2,
+    "rows": 2,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "NIC{n}",
+    "numbering": "row"
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 150,
+    "y": 50,
+    "w": 12,
+    "h": 13,
+    "name": "iLO"
+   },
+   {
+    "t": "rect",
+    "x": 170,
+    "y": 50,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 170,
+    "y": 60,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 186,
+    "y": 50,
+    "w": 28,
+    "h": 10,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 188,
+    "y": 70,
+    "text": "VGA / USB",
+    "size": 3
+   },
+   {
+    "t": "vents",
+    "x": 230,
+    "y": 48,
+    "w": 150,
+    "h": 36
+   }
+  ],
+  "sources": [],
+  "notes": "Variante 24 SFF ; existe en 8 SFF et 12 LFF. Positions arriere estimees. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "hpe-dl380-gen11",
+  "brand": "HPE",
+  "model": "ProLiant DL380 Gen11",
+  "category": "Server",
+  "u": 2,
+  "depth_mm": 775,
+  "power_w": 400,
+  "colors": {
+   "panel": "#2b2d31",
+   "body": "#5b5e63"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#9a9da2"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#9a9da2"
+   },
+   {
+    "t": "bays",
+    "x": 22,
+    "y": 8,
+    "w": 200,
+    "h": 72,
+    "cols": 8,
+    "rows": 1,
+    "orientation": "vertical"
+   },
+   {
+    "t": "rect",
+    "x": 228,
+    "y": 8,
+    "w": 190,
+    "h": 72,
+    "fill": "#1d1e21",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "vents",
+    "x": 228,
+    "y": 8,
+    "w": 190,
+    "h": 72
+   },
+   {
+    "t": "rect",
+    "x": 428,
+    "y": 10,
+    "w": 32,
+    "h": 68,
+    "fill": "#1d1e21",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 38.45,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 44.45,
+    "color": "#3b82f6"
+   },
+   {
+    "t": "led",
+    "x": 8,
+    "y": 50.45,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 472,
+    "y": 35.45,
+    "w": 6,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 472,
+    "y": 47.45,
+    "w": 6,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 430,
+    "y": 82.9,
+    "text": "DL380 Gen11",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "rect",
+    "x": 24.0,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 24.0,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 168.66666666666666,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 168.66666666666666,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 313.3333333333333,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 313.3333333333333,
+    "y": 3,
+    "w": 140.66666666666666,
+    "h": 38
+   },
+   {
+    "t": "psu",
+    "x": 25,
+    "y": 46,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 46,
+    "w": 70,
+    "h": 40,
+    "name": "PSU2"
+   },
+   {
+    "t": "rect",
+    "x": 110,
+    "y": 46,
+    "w": 110,
+    "h": 40,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 114,
+    "y": 50,
+    "cols": 2,
+    "rows": 2,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "NIC{n}",
+    "numbering": "row"
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 150,
+    "y": 50,
+    "w": 12,
+    "h": 13,
+    "name": "iLO"
+   },
+   {
+    "t": "rect",
+    "x": 170,
+    "y": 50,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 170,
+    "y": 60,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 186,
+    "y": 50,
+    "w": 28,
+    "h": 10,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 188,
+    "y": 70,
+    "text": "VGA / USB",
+    "size": 3
+   },
+   {
+    "t": "vents",
+    "x": 230,
+    "y": 48,
+    "w": 150,
+    "h": 36
+   }
+  ],
+  "sources": [],
+  "notes": "Variante 8 SFF ; profondeur et rear estimes (carte OCP 3.0 representee par 4 RJ45 NIC1-4). Positions arriere estimees. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "lenovo-sr630",
+  "brand": "Lenovo",
+  "model": "ThinkSystem SR630",
+  "category": "Server",
+  "u": 1,
+  "depth_mm": 750,
+  "power_w": 260,
+  "colors": {
+   "panel": "#1c1d20",
+   "body": "#4a4c50"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.45,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.45,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "bays",
+    "x": 22,
+    "y": 4,
+    "w": 350,
+    "h": 37,
+    "cols": 5,
+    "rows": 2,
+    "orientation": "horizontal"
+   },
+   {
+    "t": "rect",
+    "x": 380,
+    "y": 6,
+    "w": 80,
+    "h": 32,
+    "fill": "#101113",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "vents",
+    "x": 380,
+    "y": 6,
+    "w": 80,
+    "h": 32
+   },
+   {
+    "t": "led",
+    "x": 472,
+    "y": 6,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 472,
+    "y": 22.225,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 470,
+    "y": 30.450000000000003,
+    "w": 8,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 20,
+    "y": 41.45,
+    "text": "SR630",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "rect",
+    "x": 24,
+    "y": 3,
+    "w": 150,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 24,
+    "y": 3,
+    "w": 150,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 180,
+    "y": 3,
+    "w": 68,
+    "h": 38,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 184,
+    "y": 6,
+    "cols": 2,
+    "rows": 2,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "NIC{n}",
+    "numbering": "row"
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 218,
+    "y": 6,
+    "w": 12,
+    "h": 13,
+    "name": "XCC"
+   },
+   {
+    "t": "rect",
+    "x": 234,
+    "y": 8,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 234,
+    "y": 18,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 252,
+    "y": 4,
+    "w": 32,
+    "h": 10,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 255,
+    "y": 26,
+    "text": "VGA / USB",
+    "size": 3
+   },
+   {
+    "t": "psu",
+    "x": 312,
+    "y": 2.2,
+    "w": 70,
+    "h": 40,
+    "name": "PSU2"
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 2.2,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   }
+  ],
+  "sources": [
+   "https://lenovopress.lenovo.com/lp1049-thinksystem-sr630-server-xeon-sp-gen-1-gen-2",
+   "https://lenovopress.lenovo.com/lp1050-thinksystem-sr650-server-xeon-sp-gen-1-gen-2"
+  ],
+  "notes": "Variante 10 SFF ; profondeur 750 mm (guide LP1049). Positions arriere estimees ; XCC dedie en mgmt. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "lenovo-sr650",
+  "brand": "Lenovo",
+  "model": "ThinkSystem SR650",
+  "category": "Server",
+  "u": 2,
+  "depth_mm": 775,
+  "power_w": 350,
+  "colors": {
+   "panel": "#1c1d20",
+   "body": "#4a4c50"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "bays",
+    "x": 22,
+    "y": 8,
+    "w": 136,
+    "h": 72,
+    "cols": 8,
+    "rows": 1,
+    "orientation": "vertical"
+   },
+   {
+    "t": "bays",
+    "x": 166,
+    "y": 8,
+    "w": 136,
+    "h": 72,
+    "cols": 8,
+    "rows": 1,
+    "orientation": "vertical"
+   },
+   {
+    "t": "rect",
+    "x": 310,
+    "y": 8,
+    "w": 150,
+    "h": 72,
+    "fill": "#101113",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "vents",
+    "x": 310,
+    "y": 8,
+    "w": 150,
+    "h": 72
+   },
+   {
+    "t": "led",
+    "x": 472,
+    "y": 6,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 472,
+    "y": 44.45,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 470,
+    "y": 74.9,
+    "w": 8,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 20,
+    "y": 85.9,
+    "text": "SR650",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "rect",
+    "x": 24.0,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 24.0,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 96.33333333333333,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 96.33333333333333,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 168.66666666666666,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 168.66666666666666,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 241.0,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 241.0,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 313.3333333333333,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 313.3333333333333,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 385.66666666666663,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 385.66666666666663,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "psu",
+    "x": 25,
+    "y": 46,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 46,
+    "w": 70,
+    "h": 40,
+    "name": "PSU2"
+   },
+   {
+    "t": "rect",
+    "x": 110,
+    "y": 46,
+    "w": 110,
+    "h": 40,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 114,
+    "y": 50,
+    "cols": 2,
+    "rows": 2,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "NIC{n}",
+    "numbering": "row"
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 150,
+    "y": 50,
+    "w": 12,
+    "h": 13,
+    "name": "XCC"
+   },
+   {
+    "t": "rect",
+    "x": 170,
+    "y": 50,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 170,
+    "y": 60,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 186,
+    "y": 50,
+    "w": 28,
+    "h": 10,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 188,
+    "y": 70,
+    "text": "VGA / USB",
+    "size": 3
+   },
+   {
+    "t": "vents",
+    "x": 230,
+    "y": 48,
+    "w": 150,
+    "h": 36
+   }
+  ],
+  "sources": [
+   "https://lenovopress.lenovo.com/lp1049-thinksystem-sr630-server-xeon-sp-gen-1-gen-2",
+   "https://lenovopress.lenovo.com/lp1050-thinksystem-sr650-server-xeon-sp-gen-1-gen-2"
+  ],
+  "notes": "Variante 16 SFF (2 blocs de 8) ; existe en 8/24 SFF et 8/12/14 LFF. Profondeur estimee. Positions arriere estimees. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "supermicro-sys-1029u-tr4",
+  "brand": "Supermicro",
+  "model": "SYS-1029U-TR4",
+  "category": "Server",
+  "u": 1,
+  "depth_mm": 744,
+  "power_w": 300,
+  "colors": {
+   "panel": "#232427",
+   "body": "#55585d"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.45,
+    "fill": "#4a4c50"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.45,
+    "fill": "#4a4c50"
+   },
+   {
+    "t": "bays",
+    "x": 22,
+    "y": 4,
+    "w": 350,
+    "h": 37,
+    "cols": 5,
+    "rows": 2,
+    "orientation": "horizontal"
+   },
+   {
+    "t": "rect",
+    "x": 380,
+    "y": 6,
+    "w": 80,
+    "h": 32,
+    "fill": "#101113",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "vents",
+    "x": 380,
+    "y": 6,
+    "w": 80,
+    "h": 32
+   },
+   {
+    "t": "led",
+    "x": 472,
+    "y": 6,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 472,
+    "y": 22.225,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 470,
+    "y": 30.450000000000003,
+    "w": 8,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 20,
+    "y": 41.45,
+    "text": "SYS-1029U-TR4",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "rect",
+    "x": 24,
+    "y": 3,
+    "w": 150,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 24,
+    "y": 3,
+    "w": 150,
+    "h": 38
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 184,
+    "y": 6,
+    "cols": 2,
+    "rows": 1,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "LAN{n}"
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 218,
+    "y": 6,
+    "w": 12,
+    "h": 13,
+    "name": "IPMI"
+   },
+   {
+    "t": "rect",
+    "x": 236,
+    "y": 6,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 236,
+    "y": 16,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 252,
+    "y": 4,
+    "w": 32,
+    "h": 10,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "port",
+    "kind": "console",
+    "x": 252,
+    "y": 18,
+    "w": 12,
+    "h": 10,
+    "name": "COM1"
+   },
+   {
+    "t": "psu",
+    "x": 312,
+    "y": 2.2,
+    "w": 70,
+    "h": 40,
+    "name": "PSU2"
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 2.2,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   }
+  ],
+  "sources": [],
+  "notes": "10 SFF (2x5), 2 x 10GbE RJ45 (LAN1/LAN2) + IPMI dedie. Profondeur et positions estimees. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "supermicro-sys-2029u-tr4",
+  "brand": "Supermicro",
+  "model": "SYS-2029U-TR4",
+  "category": "Server",
+  "u": 2,
+  "depth_mm": 737,
+  "power_w": 380,
+  "colors": {
+   "panel": "#232427",
+   "body": "#55585d"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#4a4c50"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#4a4c50"
+   },
+   {
+    "t": "bays",
+    "x": 22,
+    "y": 8,
+    "w": 400,
+    "h": 72,
+    "cols": 24,
+    "rows": 1,
+    "orientation": "vertical"
+   },
+   {
+    "t": "rect",
+    "x": 428,
+    "y": 10,
+    "w": 32,
+    "h": 68,
+    "fill": "#101113",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "led",
+    "x": 472,
+    "y": 6,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 472,
+    "y": 44.45,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 470,
+    "y": 74.9,
+    "w": 8,
+    "h": 6,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 20,
+    "y": 85.9,
+    "text": "SYS-2029U-TR4",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "rect",
+    "x": 24.0,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 24.0,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 96.33333333333333,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 96.33333333333333,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 168.66666666666666,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 168.66666666666666,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 241.0,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 241.0,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 313.3333333333333,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 313.3333333333333,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "rect",
+    "x": 385.66666666666663,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 385.66666666666663,
+    "y": 3,
+    "w": 68.33333333333333,
+    "h": 38
+   },
+   {
+    "t": "psu",
+    "x": 25,
+    "y": 46,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 46,
+    "w": 70,
+    "h": 40,
+    "name": "PSU2"
+   },
+   {
+    "t": "vents",
+    "x": 230,
+    "y": 48,
+    "w": 150,
+    "h": 36
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 114,
+    "y": 50,
+    "cols": 2,
+    "rows": 1,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "LAN{n}"
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 150,
+    "y": 50,
+    "w": 12,
+    "h": 13,
+    "name": "IPMI"
+   },
+   {
+    "t": "port",
+    "kind": "console",
+    "x": 170,
+    "y": 50,
+    "w": 12,
+    "h": 10,
+    "name": "COM1"
+   },
+   {
+    "t": "rect",
+    "x": 186,
+    "y": 50,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 186,
+    "y": 60,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 202,
+    "y": 50,
+    "w": 28,
+    "h": 10,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   }
+  ],
+  "sources": [],
+  "notes": "24 SFF ; 2 x 10GbE RJ45 + IPMI. Profondeur et positions estimees. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ }
+]

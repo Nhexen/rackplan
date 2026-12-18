@@ -4,7 +4,8 @@ use crate::catalog::{self, Category};
 use crate::model::*;
 use crate::render::{view2d, view3d};
 use crate::ui;
-use egui::{Color32, Key, RichText};
+use crate::ui::theme::{self, icon};
+use egui::{Key, RichText};
 use std::path::PathBuf;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -28,12 +29,22 @@ impl Tab {
     ];
     fn label(self) -> &'static str {
         match self {
-            Tab::Rack => "🗄 Baie 2D",
-            Tab::View3d => "🧊 Vue 3D",
-            Tab::Cabling => "🔌 Câblage",
-            Tab::Network => "🖧 Réseau & VLAN",
-            Tab::Labels => "🏷 Nommage & étiquettes",
-            Tab::Photo => "📷 Import photo",
+            Tab::Rack => "Élévation",
+            Tab::View3d => "Vue 3D",
+            Tab::Cabling => "Câblage",
+            Tab::Network => "Réseau & VLAN",
+            Tab::Labels => "Nommage & étiquettes",
+            Tab::Photo => "Import photo",
+        }
+    }
+    fn icon(self) -> &'static str {
+        match self {
+            Tab::Rack => icon::ROWS,
+            Tab::View3d => icon::CUBE,
+            Tab::Cabling => icon::PLUG,
+            Tab::Network => icon::TREE_STRUCTURE,
+            Tab::Labels => icon::TAG,
+            Tab::Photo => icon::CAMERA,
         }
     }
 }
@@ -82,6 +93,8 @@ pub struct App {
     pub cabling: ui::cabling_tab::CablingState,
     pub labels: ui::labels_tab::LabelsState,
     pub palette_filter: String,
+    pub palette_brand: Option<&'static str>,
+    pub palette_cat: Option<Category>,
     status: String,
     status_time: f64,
     undo: Vec<String>,
@@ -90,7 +103,7 @@ pub struct App {
 
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
-        setup_style(&cc.egui_ctx);
+        theme::install(&cc.egui_ctx);
         // Arguments : un fichier projet à ouvrir, `--tab <onglet>` en option.
         let args: Vec<String> = std::env::args().skip(1).collect();
         let mut tab = Tab::Rack;
@@ -122,12 +135,17 @@ impl App {
                 format!("Ouvert : {}", file.as_ref().unwrap().display()),
             ),
             Some(Err(e)) => (Project::demo(), None, format!("Lecture impossible : {e}")),
-            None => (
-                Project::demo(),
-                None,
-                "Projet de démonstration chargé — Fichier › Nouveau pour partir de zéro."
-                    .to_string(),
-            ),
+            None => (Project::demo(), None, {
+                let w = crate::catalog_data::warnings();
+                if w.is_empty() {
+                    format!(
+                        "Projet de démonstration chargé · {} modèles au catalogue",
+                        catalog::all().len()
+                    )
+                } else {
+                    format!("{} avertissement(s) dans le catalogue : {}", w.len(), w[0])
+                }
+            }),
         };
         let rack_id = project.racks[0].id;
         Self {
@@ -145,6 +163,8 @@ impl App {
             cabling: Default::default(),
             labels: Default::default(),
             palette_filter: String::new(),
+            palette_brand: None,
+            palette_cat: None,
             status,
             status_time: 0.0,
             undo: Vec::new(),
@@ -338,196 +358,454 @@ impl App {
         }
     }
 
-    fn menu(&mut self, ui: &mut egui::Ui) {
-        egui::MenuBar::new().ui(ui, |ui| {
-            ui.menu_button("Fichier", |ui| {
-                if ui.button("Nouveau").clicked() {
-                    self.set_project(Project::default(), None);
-                    self.notify("Nouveau projet");
-                    ui.close();
+    fn file_menu(&mut self, ui: &mut egui::Ui) {
+        let item = |ui: &mut egui::Ui, glyph: &str, text: &str| {
+            ui.button(format!("{glyph}  {text}")).clicked()
+        };
+        if item(ui, icon::FILE_PLUS, "Nouveau projet") {
+            self.set_project(Project::default(), None);
+            self.notify("Nouveau projet");
+            ui.close();
+        }
+        if item(ui, icon::SPARKLE, "Projet de démonstration") {
+            self.set_project(Project::demo(), None);
+            ui.close();
+        }
+        if item(ui, icon::FOLDER_OPEN, "Ouvrir…") {
+            ui.close();
+            self.open();
+        }
+        ui.separator();
+        if item(ui, icon::FLOPPY_DISK, "Enregistrer (Ctrl+S)") {
+            ui.close();
+            self.save(false);
+        }
+        if item(ui, icon::FLOPPY_DISK, "Enregistrer sous…") {
+            ui.close();
+            self.save(true);
+        }
+        ui.separator();
+        if item(ui, icon::EXPORT, "Exporter l'inventaire (CSV)") {
+            ui.close();
+            let s = crate::labels::devices_csv(&self.project);
+            self.export_text("inventaire.csv", "csv", s);
+        }
+        if item(ui, icon::EXPORT, "Exporter le plan de câblage (CSV)") {
+            ui.close();
+            let s = crate::labels::cables_csv(&self.project);
+            self.export_text("cablage.csv", "csv", s);
+        }
+    }
+
+    /// Rail de navigation à icônes (gauche).
+    fn nav_rail(&mut self, ui: &mut egui::Ui) {
+        ui.vertical_centered(|ui| {
+            ui.add_space(6.0);
+            ui.label(
+                RichText::new(icon::HARD_DRIVES)
+                    .size(24.0)
+                    .color(theme::ACCENT),
+            );
+            ui.add_space(14.0);
+            for t in Tab::ALL {
+                if theme::icon_button(ui, t.icon(), t.label(), self.tab == t).clicked() {
+                    self.tab = t;
                 }
-                if ui.button("Projet de démonstration").clicked() {
-                    self.set_project(Project::demo(), None);
-                    ui.close();
+                ui.add_space(4.0);
+            }
+        });
+    }
+
+    /// Barre supérieure : fil d'Ariane, baies, actions.
+    fn top_bar(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal_centered(|ui| {
+            ui.menu_button(RichText::new(icon::LIST).size(18.0), |ui| {
+                self.file_menu(ui)
+            });
+            ui.add_space(6.0);
+            ui.label(
+                RichText::new(&self.project.name)
+                    .family(theme::semibold())
+                    .size(15.0)
+                    .color(theme::TEXT),
+            );
+            if self.dirty {
+                ui.label(RichText::new("●").size(10.0).color(theme::WARNING))
+                    .on_hover_text("Modifications non enregistrées");
+            }
+            ui.label(
+                RichText::new(format!("{}  ›  {}", self.project.site, self.project.room))
+                    .color(theme::TEXT_3),
+            );
+            ui.add_space(14.0);
+            // Baies en pastilles.
+            let racks: Vec<(Id, String)> = self
+                .project
+                .racks
+                .iter()
+                .map(|r| (r.id, r.name.clone()))
+                .collect();
+            for (id, name) in racks {
+                if theme::chip(ui, &format!("{} {name}", icon::ROWS), self.rack_id == id).clicked()
+                {
+                    self.rack_id = id;
                 }
-                if ui.button("Ouvrir…").clicked() {
-                    ui.close();
-                    self.open();
+            }
+            if theme::chip(ui, icon::PLUS, false)
+                .on_hover_text("Ajouter une baie")
+                .clicked()
+            {
+                self.checkpoint();
+                let id = self.project.new_id();
+                let n = self.project.racks.len() + 1;
+                self.project
+                    .racks
+                    .push(Rack::new(id, &format!("R{n:02}"), 42));
+                self.rack_id = id;
+            }
+            if self.project.racks.len() > 1
+                && theme::chip(ui, icon::TRASH, false)
+                    .on_hover_text("Supprimer la baie courante")
+                    .clicked()
+            {
+                self.checkpoint();
+                let ids: Vec<Id> = self
+                    .project
+                    .rack(self.rack_id)
+                    .map(|r| r.devices.iter().map(|d| d.id).collect())
+                    .unwrap_or_default();
+                for id in ids {
+                    self.project.remove_device(id);
                 }
-                ui.separator();
-                if ui.button("Enregistrer      Ctrl+S").clicked() {
-                    ui.close();
+                self.project.racks.retain(|r| r.id != self.rack_id);
+                self.rack_id = self.project.racks[0].id;
+            }
+
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if theme::primary_button(ui, format!("{}  Enregistrer", icon::FLOPPY_DISK))
+                    .clicked()
+                {
                     self.save(false);
                 }
-                if ui.button("Enregistrer sous…").clicked() {
-                    ui.close();
-                    self.save(true);
-                }
-                ui.separator();
-                if ui.button("Exporter l'inventaire (CSV)").clicked() {
-                    ui.close();
-                    let s = crate::labels::devices_csv(&self.project);
-                    self.export_text("inventaire.csv", "csv", s);
-                }
-                if ui.button("Exporter le plan de câblage (CSV)").clicked() {
-                    ui.close();
-                    let s = crate::labels::cables_csv(&self.project);
-                    self.export_text("cablage.csv", "csv", s);
-                }
-            });
-            ui.menu_button("Édition", |ui| {
-                if ui
-                    .add_enabled(
-                        !self.undo.is_empty(),
-                        egui::Button::new("Annuler      Ctrl+Z"),
-                    )
-                    .clicked()
-                {
-                    self.undo();
-                    ui.close();
-                }
-                if ui
-                    .add_enabled(
-                        !self.redo.is_empty(),
-                        egui::Button::new("Rétablir     Ctrl+Y"),
-                    )
-                    .clicked()
-                {
-                    self.redo();
-                    ui.close();
-                }
-                ui.separator();
-                if ui.button("Supprimer la sélection   Suppr").clicked() {
-                    self.delete_selection();
-                    ui.close();
-                }
-            });
-            ui.menu_button("Baie", |ui| {
-                if ui.button("Ajouter une baie").clicked() {
-                    self.checkpoint();
-                    let id = self.project.new_id();
-                    let n = self.project.racks.len() + 1;
-                    self.project
-                        .racks
-                        .push(Rack::new(id, &format!("R{n:02}"), 42));
-                    self.rack_id = id;
-                    ui.close();
-                }
-                let can_delete = self.project.racks.len() > 1;
-                if ui
-                    .add_enabled(can_delete, egui::Button::new("Supprimer la baie courante"))
-                    .clicked()
-                {
-                    self.checkpoint();
-                    let ids: Vec<Id> = self
-                        .project
-                        .rack(self.rack_id)
-                        .map(|r| r.devices.iter().map(|d| d.id).collect())
-                        .unwrap_or_default();
-                    for id in ids {
-                        self.project.remove_device(id);
-                    }
-                    self.project.racks.retain(|r| r.id != self.rack_id);
-                    self.rack_id = self.project.racks[0].id;
-                    ui.close();
-                }
-            });
-            ui.separator();
-            // Choix de la baie courante.
-            let current = self
-                .project
-                .rack(self.rack_id)
-                .map(|r| r.name.clone())
-                .unwrap_or_default();
-            egui::ComboBox::from_id_salt("rack_pick")
-                .selected_text(format!("Baie {current}"))
-                .show_ui(ui, |ui| {
-                    for r in &self.project.racks {
-                        ui.selectable_value(&mut self.rack_id, r.id, &r.name);
+                ui.add_space(4.0);
+                ui.add_enabled_ui(!self.redo.is_empty(), |ui| {
+                    if theme::icon_button(ui, icon::ARROW_CLOCKWISE, "Rétablir (Ctrl+Y)", false)
+                        .clicked()
+                    {
+                        self.redo();
                     }
                 });
-            ui.separator();
-            for t in Tab::ALL {
-                ui.selectable_value(&mut self.tab, t, t.label());
-            }
+                ui.add_enabled_ui(!self.undo.is_empty(), |ui| {
+                    if theme::icon_button(
+                        ui,
+                        icon::ARROW_COUNTER_CLOCKWISE,
+                        "Annuler (Ctrl+Z)",
+                        false,
+                    )
+                    .clicked()
+                    {
+                        self.undo();
+                    }
+                });
+            });
         });
     }
 
     fn palette(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Catalogue");
-        ui.label(RichText::new("Glisse un modèle sur la baie").small().weak());
-        ui.add(egui::TextEdit::singleline(&mut self.palette_filter).hint_text("Filtrer…"));
-        ui.add_space(4.0);
-        let filter = self.palette_filter.to_lowercase();
-        egui::ScrollArea::vertical().show(ui, |ui| {
-            for cat in Category::ALL {
-                let models: Vec<_> = catalog::all()
-                    .iter()
-                    .filter(|m| m.category == cat)
-                    .filter(|m| filter.is_empty() || m.name.to_lowercase().contains(&filter) || m.key.contains(&filter))
-                    .collect();
-                if models.is_empty() {
-                    continue;
+        theme::title(ui, "Catalogue");
+        ui.label(
+            RichText::new(
+                "Glisse un appareil sur la baie, double-clic pour le poser au premier U libre",
+            )
+            .small()
+            .color(theme::TEXT_3),
+        );
+        ui.add_space(6.0);
+        ui.add(
+            egui::TextEdit::singleline(&mut self.palette_filter)
+                .hint_text(format!("{}  Rechercher un modèle…", icon::MAGNIFYING_GLASS))
+                .desired_width(f32::INFINITY),
+        );
+        ui.add_space(6.0);
+        let brand_label = self.palette_brand.unwrap_or("Toutes les marques");
+        egui::ComboBox::from_id_salt("brand")
+            .width(ui.available_width() - 8.0)
+            .selected_text(format!("{}  {brand_label}", icon::FUNNEL))
+            .show_ui(ui, |ui| {
+                ui.selectable_value(&mut self.palette_brand, None, "Toutes les marques");
+                for b in catalog::brands() {
+                    let n = catalog::all().iter().filter(|m| m.brand == b).count();
+                    ui.selectable_value(&mut self.palette_brand, Some(b), format!("{b}  ({n})"));
                 }
-                egui::CollapsingHeader::new(cat.label()).default_open(true).show(ui, |ui| {
-                    for m in models {
-                        let id = egui::Id::unique(("palette", m.key));
-                        let r = ui.dnd_drag_source(id, DragPayload::Model(m.key), |ui| {
-                            ui.horizontal(|ui| {
-                                ui.label(RichText::new(format!("{}U", m.height_u)).monospace().color(Color32::from_rgb(120, 170, 255)));
-                                ui.label(m.name);
-                            });
-                        });
-                        let resp = r.response.on_hover_text(format!(
-                            "{}\n{} · profondeur {} mm · {} ports\nDouble-clic : poser au premier U libre",
-                            m.vendor_hint,
-                            m.category.label(),
-                            m.depth_mm,
-                            m.ports.len()
-                        ));
-                        if resp.double_clicked() {
-                            let free = self.project.rack(self.rack_id).and_then(|r| r.first_free_from_top(m.height_u));
-                            if let Some(u) = free {
-                                self.checkpoint();
-                                self.selected = self.project.add_device(self.rack_id, m.key, u);
-                                self.notify(format!("{} posé en U{u}", m.name));
-                            } else {
-                                self.notify("Plus de place dans la baie");
-                            }
-                        }
-                    }
-                });
+            });
+        ui.add_space(4.0);
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing = egui::vec2(5.0, 5.0);
+            if theme::chip(ui, "Tout", self.palette_cat.is_none()).clicked() {
+                self.palette_cat = None;
+            }
+            for c in Category::ALL {
+                if theme::chip(ui, c.label(), self.palette_cat == Some(c)).clicked() {
+                    self.palette_cat = if self.palette_cat == Some(c) {
+                        None
+                    } else {
+                        Some(c)
+                    };
+                }
             }
         });
+        ui.add_space(8.0);
+        let filter = self.palette_filter.to_lowercase();
+        let models: Vec<&'static catalog::DeviceModel> = catalog::all()
+            .iter()
+            .filter(|m| self.palette_brand.is_none_or(|b| m.brand == b))
+            .filter(|m| self.palette_cat.is_none_or(|c| m.category == c))
+            .filter(|m| {
+                filter.is_empty()
+                    || m.name.to_lowercase().contains(&filter)
+                    || m.key.contains(&filter)
+            })
+            .collect();
+        ui.label(
+            RichText::new(format!("{} modèles", models.len()))
+                .small()
+                .color(theme::TEXT_3),
+        );
+        egui::ScrollArea::vertical()
+            .auto_shrink([false, false])
+            .show(ui, |ui| {
+                for m in models {
+                    let id = egui::Id::unique(("palette", m.key));
+                    let r =
+                        ui.dnd_drag_source(id, DragPayload::Model(m.key), |ui| model_card(ui, m));
+                    let resp = r.response.on_hover_ui(|ui| {
+                        ui.label(RichText::new(m.name).strong());
+                        if m.vendor_hint != m.name && !m.vendor_hint.is_empty() {
+                            ui.label(RichText::new(m.vendor_hint).small().color(theme::TEXT_2));
+                        }
+                        ui.label(format!(
+                            "{} · {}U · profondeur {} mm · {} ports · ~{} W",
+                            m.category.label(),
+                            m.height_u,
+                            m.depth_mm,
+                            m.ports.len(),
+                            m.power_w
+                        ));
+                        if !m.notes.is_empty() {
+                            ui.label(RichText::new(m.notes).small().color(theme::TEXT_3));
+                        }
+                    });
+                    if resp.double_clicked() {
+                        let free = self
+                            .project
+                            .rack(self.rack_id)
+                            .and_then(|r| r.first_free_from_top(m.height_u));
+                        if let Some(u) = free {
+                            self.checkpoint();
+                            self.selected = self.project.add_device(self.rack_id, m.key, u);
+                            self.notify(format!("{} posé en U{u}", m.name));
+                        } else {
+                            self.notify("Plus de place dans la baie");
+                        }
+                    }
+                    ui.add_space(4.0);
+                }
+            });
     }
 
     fn status_bar(&mut self, ui: &mut egui::Ui) {
-        ui.horizontal(|ui| {
-            let rack = self.project.rack(self.rack_id);
-            if let Some(r) = rack {
-                let used = r.used_u();
-                ui.label(format!("{} : {}/{} U occupés", r.name, used, r.height_u));
-                ui.separator();
+        ui.horizontal_centered(|ui| {
+            ui.spacing_mut().item_spacing.x = 14.0;
+            if let Some(r) = self.project.rack(self.rack_id) {
+                let ratio = r.used_u() as f32 / r.height_u.max(1) as f32;
+                ui.label(
+                    RichText::new(format!("{}  {}/{} U", icon::ROWS, r.used_u(), r.height_u))
+                        .color(theme::TEXT_2),
+                );
+                theme::meter(ui, ratio, 80.0);
             }
             let watts: f32 = self
                 .project
                 .all_devices()
                 .map(|(_, d)| d.model().power_w)
                 .sum();
-            ui.label(format!(
-                "{} appareils · {} cordons · ~{:.0} W",
-                self.project.all_devices().count(),
-                self.project.cables.len(),
-                watts
-            ));
-            ui.separator();
+            ui.label(
+                RichText::new(format!(
+                    "{}  {} appareils",
+                    icon::HARD_DRIVES,
+                    self.project.all_devices().count()
+                ))
+                .color(theme::TEXT_2),
+            );
+            ui.label(
+                RichText::new(format!(
+                    "{}  {} cordons",
+                    icon::PLUG,
+                    self.project.cables.len()
+                ))
+                .color(theme::TEXT_2),
+            );
+            ui.label(
+                RichText::new(format!("{}  ~{watts:.0} W", icon::LIGHTNING)).color(theme::TEXT_2),
+            );
             if self.pending_port.is_some() {
-                ui.label(RichText::new("Câblage en cours").color(Color32::from_rgb(255, 220, 0)));
-                ui.separator();
+                ui.label(
+                    RichText::new(format!(
+                        "{}  Câblage en cours — Échap pour annuler",
+                        icon::LINK
+                    ))
+                    .color(theme::WARNING),
+                );
             }
-            ui.label(&self.status);
+            ui.label(RichText::new(&self.status).color(theme::TEXT_3));
         });
     }
+
+    /// Barre d'outils flottante au-dessus du canevas.
+    fn canvas_toolbar(&mut self, ui: &mut egui::Ui, area: egui::Rect) {
+        let tab = self.tab;
+        egui::Area::new(egui::Id::unique("canvas_toolbar"))
+            .fixed_pos(area.center_top() + egui::vec2(0.0, 12.0))
+            .pivot(egui::Align2::CENTER_TOP)
+            .order(egui::Order::Foreground)
+            .show(ui.ctx(), |ui| {
+                theme::floating_frame().show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().item_spacing.x = 4.0;
+                        if tab == Tab::Rack {
+                            theme::toggle(
+                                ui,
+                                &mut self.v2d.show_cables,
+                                icon::PLUG,
+                                "Afficher les cordons",
+                            );
+                            theme::toggle(
+                                ui,
+                                &mut self.v2d.show_power,
+                                icon::LIGHTNING,
+                                "Afficher les alimentations",
+                            );
+                            if self.photo.has_image() {
+                                theme::toggle(
+                                    ui,
+                                    &mut self.v2d.show_photo,
+                                    icon::CAMERA,
+                                    "Photo en calque",
+                                );
+                                if self.v2d.show_photo {
+                                    ui.add(
+                                        egui::Slider::new(&mut self.v2d.photo_alpha, 20..=255)
+                                            .show_value(false),
+                                    );
+                                }
+                            }
+                            ui.separator();
+                            if theme::icon_button(ui, icon::MINUS, "Dézoomer", false).clicked() {
+                                self.v2d.zoom = (self.v2d.zoom / 1.25).max(0.5);
+                            }
+                            ui.label(
+                                RichText::new(format!("{:.0} %", self.v2d.zoom * 100.0))
+                                    .monospace()
+                                    .color(theme::TEXT_2),
+                            );
+                            if theme::icon_button(ui, icon::PLUS, "Zoomer", false).clicked() {
+                                self.v2d.zoom = (self.v2d.zoom * 1.25).min(4.0);
+                            }
+                            if theme::icon_button(
+                                ui,
+                                icon::CORNERS_OUT,
+                                "Ajuster à la fenêtre",
+                                false,
+                            )
+                            .clicked()
+                            {
+                                self.v2d.zoom = 1.0;
+                            }
+                        } else {
+                            theme::toggle(
+                                ui,
+                                &mut self.v3d.show_cables,
+                                icon::PLUG,
+                                "Afficher les cordons",
+                            );
+                            theme::toggle(
+                                ui,
+                                &mut self.v3d.show_power,
+                                icon::LIGHTNING,
+                                "Afficher les alimentations",
+                            );
+                            theme::toggle(
+                                ui,
+                                &mut self.v3d.side_panels,
+                                icon::SQUARES_FOUR,
+                                "Panneaux latéraux",
+                            );
+                            theme::toggle(
+                                ui,
+                                &mut self.v3d.explode,
+                                icon::ARROWS_IN_SIMPLE,
+                                "Sortir l'appareil sélectionné",
+                            );
+                            ui.separator();
+                            if ui.button("Avant").clicked() {
+                                self.v3d.cam.yaw = 0.0;
+                                self.v3d.cam.pitch = 0.05;
+                            }
+                            if ui.button("Arrière").clicked() {
+                                self.v3d.cam.yaw = std::f32::consts::PI;
+                                self.v3d.cam.pitch = 0.05;
+                            }
+                            if theme::icon_button(ui, icon::CORNERS_OUT, "Vue par défaut", false)
+                                .clicked()
+                            {
+                                self.v3d.cam = Default::default();
+                            }
+                        }
+                    });
+                });
+            });
+    }
+}
+
+/// Carte d'un modèle : vignette de façade dessinée + nom + caractéristiques.
+fn model_card(ui: &mut egui::Ui, m: &'static catalog::DeviceModel) {
+    egui::Frame::new()
+        .fill(theme::ELEVATED.gamma_multiply(0.6))
+        .corner_radius(8)
+        .inner_margin(egui::Margin::same(8))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            let w = ui.available_width();
+            let scale = w / catalog::PANEL_W;
+            let h = m.face_height() * scale;
+            let (rect, _) = ui.allocate_exact_size(egui::vec2(w, h), egui::Sense::hover());
+            let mapper = crate::render::face::Affine {
+                origin: rect.min,
+                scale,
+            };
+            let none = |_: usize| None;
+            crate::render::face::draw_face(
+                ui.painter(),
+                &mapper,
+                m,
+                catalog::Face::Front,
+                &crate::render::face::FaceStyle {
+                    port_marker: &none,
+                    highlight_port: None,
+                },
+            );
+            ui.add_space(2.0);
+            ui.horizontal(|ui| {
+                ui.label(RichText::new(m.name).color(theme::TEXT).size(12.5));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    ui.label(
+                        RichText::new(format!("{}U", m.height_u))
+                            .monospace()
+                            .color(theme::ACCENT),
+                    );
+                });
+            });
+        });
 }
 
 fn sanitize(s: &str) -> String {
@@ -542,13 +820,6 @@ fn sanitize(s: &str) -> String {
         .collect()
 }
 
-fn setup_style(ctx: &egui::Context) {
-    ctx.set_visuals(egui::Visuals::dark());
-    ctx.global_style_mut(|s| {
-        s.spacing.item_spacing = egui::vec2(8.0, 5.0);
-    });
-}
-
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = &ui.ctx().clone();
@@ -560,59 +831,56 @@ impl eframe::App for App {
         );
         ctx.send_viewport_cmd(egui::ViewportCommand::Title(title));
 
-        egui::Panel::top("menu").show(ui, |ui| self.menu(ui));
-        egui::Panel::bottom("status").show(ui, |ui| self.status_bar(ui));
+        let bar = egui::Frame::new()
+            .fill(theme::BG)
+            .inner_margin(egui::Margin::symmetric(12, 6));
+        egui::Panel::left("nav")
+            .exact_size(58.0)
+            .resizable(false)
+            .frame(
+                egui::Frame::new()
+                    .fill(theme::SURFACE)
+                    .inner_margin(egui::Margin::symmetric(0, 8)),
+            )
+            .show(ui, |ui| self.nav_rail(ui));
+        egui::Panel::top("top")
+            .exact_size(48.0)
+            .frame(bar)
+            .show(ui, |ui| self.top_bar(ui));
+        egui::Panel::bottom("status")
+            .exact_size(30.0)
+            .frame(bar)
+            .show(ui, |ui| self.status_bar(ui));
         if matches!(self.tab, Tab::Rack | Tab::View3d) {
             egui::Panel::left("palette")
-                .default_size(250.0)
+                .default_size(300.0)
+                .frame(theme::panel_frame())
                 .show(ui, |ui| self.palette(ui));
         }
         if matches!(self.tab, Tab::Rack | Tab::View3d | Tab::Network) {
             egui::Panel::right("inspector")
-                .default_size(330.0)
+                .default_size(340.0)
+                .frame(theme::panel_frame())
                 .show(ui, |ui| ui::inspector::ui(self, ui));
         }
-        egui::CentralPanel::default().show(ui, |ui| match self.tab {
-            Tab::Rack => {
-                ui.horizontal(|ui| {
-                    ui.label("Zoom");
-                    ui.add(egui::Slider::new(&mut self.v2d.zoom, 0.5..=4.0).logarithmic(true));
-                    ui.checkbox(&mut self.v2d.show_cables, "Cordons");
-                    ui.checkbox(&mut self.v2d.show_power, "Alimentations");
-                    ui.add_enabled_ui(self.photo.has_image(), |ui| {
-                        ui.checkbox(&mut self.v2d.show_photo, "Photo en calque");
-                        ui.add(
-                            egui::Slider::new(&mut self.v2d.photo_alpha, 20..=255)
-                                .show_value(false),
-                        );
-                    });
-                });
-                view2d::ui(self, ui);
-            }
-            Tab::View3d => {
-                ui.horizontal(|ui| {
-                    ui.checkbox(&mut self.v3d.show_cables, "Cordons");
-                    ui.checkbox(&mut self.v3d.show_power, "Alimentations");
-                    ui.checkbox(&mut self.v3d.side_panels, "Panneaux latéraux");
-                    ui.checkbox(&mut self.v3d.explode, "Sortir l'appareil sélectionné");
-                    if ui.button("Vue avant").clicked() {
-                        self.v3d.cam.yaw = 0.0;
-                        self.v3d.cam.pitch = 0.05;
+        egui::CentralPanel::default()
+            .frame(theme::central_frame())
+            .show(ui, |ui| {
+                let area = ui.max_rect();
+                match self.tab {
+                    Tab::Rack => {
+                        view2d::ui(self, ui);
+                        self.canvas_toolbar(ui, area);
                     }
-                    if ui.button("Vue arrière").clicked() {
-                        self.v3d.cam.yaw = std::f32::consts::PI;
-                        self.v3d.cam.pitch = 0.05;
+                    Tab::View3d => {
+                        view3d::ui(self, ui);
+                        self.canvas_toolbar(ui, area);
                     }
-                    if ui.button("Réinitialiser").clicked() {
-                        self.v3d.cam = Default::default();
-                    }
-                });
-                view3d::ui(self, ui);
-            }
-            Tab::Cabling => ui::cabling_tab::ui(self, ui),
-            Tab::Network => ui::network_tab::ui(self, ui),
-            Tab::Labels => ui::labels_tab::ui(self, ui),
-            Tab::Photo => ui::photo_tab::ui(self, ui),
-        });
+                    Tab::Cabling => ui::cabling_tab::ui(self, ui),
+                    Tab::Network => ui::network_tab::ui(self, ui),
+                    Tab::Labels => ui::labels_tab::ui(self, ui),
+                    Tab::Photo => ui::photo_tab::ui(self, ui),
+                }
+            });
     }
 }

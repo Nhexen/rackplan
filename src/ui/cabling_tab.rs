@@ -14,11 +14,14 @@ pub struct CablingState {
 
 pub fn ui(app: &mut App, ui: &mut Ui) {
     egui::Panel::right("cabling_side")
+        .frame(crate::ui::theme::panel_frame())
         .default_size(420.0)
         .show(ui, |ui| {
             egui::ScrollArea::vertical().show(ui, |ui| side(app, ui));
         });
-    egui::CentralPanel::default().show(ui, |ui| table(app, ui));
+    egui::CentralPanel::default()
+        .frame(crate::ui::theme::panel_frame())
+        .show(ui, |ui| table(app, ui));
 }
 
 fn side(app: &mut App, ui: &mut Ui) {
@@ -38,9 +41,14 @@ fn side(app: &mut App, ui: &mut Ui) {
         "Remplacer les cordons existants",
     );
     ui.horizontal(|ui| {
-        if ui
-            .button(RichText::new("✨ Proposer un câblage propre").strong())
-            .clicked()
+        if crate::ui::theme::primary_button(
+            ui,
+            format!(
+                "{}  Proposer un câblage propre",
+                crate::ui::theme::icon::MAGIC_WAND
+            ),
+        )
+        .clicked()
         {
             app.checkpoint();
             let n = cabling::propose(&mut app.project, app.cabling.opts);
@@ -81,7 +89,13 @@ fn side(app: &mut App, ui: &mut Ui) {
     );
     ui.heading(format!("Contrôles ({e} erreurs, {w} alertes)"));
     if issues.is_empty() {
-        ui.label(RichText::new("✔ Rien à signaler").color(Color32::from_rgb(90, 200, 110)));
+        ui.label(
+            RichText::new(format!(
+                "{}  Rien à signaler",
+                crate::ui::theme::icon::CHECK_CIRCLE
+            ))
+            .color(crate::ui::theme::SUCCESS),
+        );
     }
     for i in &issues {
         let col = match i.severity {
@@ -108,7 +122,10 @@ fn side(app: &mut App, ui: &mut Ui) {
     egui::Grid::new("bom").striped(true).show(ui, |ui| {
         for (k, c, l, n) in cabling::bill_of_materials(&app.project) {
             ui.label(k.label());
-            ui.label(RichText::new(format!("● {}", c.label())).color(c.rgb()));
+            ui.label(
+                RichText::new(format!("● {}", c.label()))
+                    .color(crate::ui::theme::readable(c.rgb())),
+            );
             ui.label(format!("{l} m"));
             ui.label(format!("× {n}"));
             ui.end_row();
@@ -226,13 +243,16 @@ fn table(app: &mut App, ui: &mut Ui) {
                     ui.label(r.4.label());
                 });
                 row.col(|ui| {
-                    ui.label(RichText::new(format!("● {}", r.5.label())).color(r.5.rgb()));
+                    ui.label(
+                        RichText::new(format!("● {}", r.5.label()))
+                            .color(crate::ui::theme::readable(r.5.rgb())),
+                    );
                 });
                 row.col(|ui| {
                     ui.label(format!("{} m", r.6));
                 });
                 row.col(|ui| {
-                    if ui.small_button("🗑").clicked() {
+                    if ui.small_button(crate::ui::theme::icon::TRASH).clicked() {
                         delete = Some(r.0);
                     }
                 });

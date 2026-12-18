@@ -6,7 +6,7 @@
 //! repère local en premier (norme d'usage TIA-606 : identifiant unique +
 //! extrémités).
 
-use crate::catalog::Category;
+use crate::catalog::{Category, DeviceModel, Role};
 use crate::model::*;
 use std::collections::HashMap;
 use std::fmt::Write as _;
@@ -44,14 +44,14 @@ pub fn apply_naming(p: &mut Project) {
         for i in order {
             let d = &rack.devices[i];
             let m = d.model();
-            if matches!(m.category, Category::Passive) && !m.key.starts_with("shelf") {
+            if matches!(m.role, Role::Blank | Role::CableManager) {
                 // Obturateurs et guides : pas de nom d'inventaire.
                 if !d.name_locked {
-                    rack.devices[i].name = format!("{} U{:02}", short_kind(m.key), d.u);
+                    rack.devices[i].name = format!("{} U{:02}", short_kind(m.role), d.u);
                 }
                 continue;
             }
-            let role = role_of(m.key, m.category);
+            let role = role_of(m);
             let n = counters.entry(role).or_insert(0);
             *n += 1;
             if d.name_locked {
@@ -95,8 +95,8 @@ pub fn apply_naming(p: &mut Project) {
     }
 }
 
-fn short_kind(key: &str) -> &'static str {
-    if key.starts_with("blank") {
+fn short_kind(role: Role) -> &'static str {
+    if role == Role::Blank {
         "Obturateur"
     } else {
         "Guide"
@@ -104,17 +104,17 @@ fn short_kind(key: &str) -> &'static str {
 }
 
 /// Rôle court d'un modèle (plus fin que la catégorie).
-pub fn role_of(key: &str, cat: Category) -> &'static str {
-    match key {
-        k if k.starts_with("switch-core") => "CS",
-        k if k.starts_with("switch") => "SW",
-        k if k.starts_with("router") => "RT",
-        k if k.starts_with("fiber") => "FO",
-        k if k.starts_with("pdu") => "PDU",
-        k if k.starts_with("ups") => "UPS",
-        k if k.starts_with("kvm") => "KVM",
-        k if k.starts_with("shelf") => "TAB",
-        _ => cat.role_prefix(),
+pub fn role_of(m: &DeviceModel) -> &'static str {
+    match m.role {
+        Role::CoreSwitch => "CS",
+        Role::AccessSwitch => "SW",
+        Role::Router => "RT",
+        Role::Fiber => "FO",
+        Role::Pdu => "PDU",
+        Role::Ups => "UPS",
+        Role::Kvm => "KVM",
+        Role::Shelf => "TAB",
+        _ => m.category.role_prefix(),
     }
 }
 

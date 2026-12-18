@@ -1,7 +1,9 @@
 //! Panneau de propriétés : appareil ou cordon sélectionné, baie courante.
 
 use crate::app::App;
+use crate::catalog::{DeviceModel, Face, PANEL_W};
 use crate::model::*;
+use crate::ui::theme::{self, icon};
 use egui::{Color32, RichText, Ui};
 
 pub fn ui(app: &mut App, ui: &mut Ui) {
@@ -18,64 +20,79 @@ pub fn ui(app: &mut App, ui: &mut Ui) {
 }
 
 fn rack_ui(app: &mut App, ui: &mut Ui) {
-    ui.heading("Projet");
+    theme::title(ui, "Projet");
     let mut changed = false;
-    egui::Grid::new("proj").num_columns(2).show(ui, |ui| {
-        ui.label("Nom");
-        changed |= ui.text_edit_singleline(&mut app.project.name).changed();
-        ui.end_row();
-        ui.label("Site");
-        changed |= ui.text_edit_singleline(&mut app.project.site).changed();
-        ui.end_row();
-        ui.label("Salle");
-        changed |= ui.text_edit_singleline(&mut app.project.room).changed();
-        ui.end_row();
-    });
+    egui::Grid::new("proj")
+        .num_columns(2)
+        .spacing([12.0, 8.0])
+        .show(ui, |ui| {
+            ui.label("Nom");
+            changed |= ui.text_edit_singleline(&mut app.project.name).changed();
+            ui.end_row();
+            ui.label("Site");
+            changed |= ui.text_edit_singleline(&mut app.project.site).changed();
+            ui.end_row();
+            ui.label("Salle");
+            changed |= ui.text_edit_singleline(&mut app.project.room).changed();
+            ui.end_row();
+        });
     ui.add_space(8.0);
     let rid = app.rack_id;
     if let Some(r) = app.project.rack_mut(rid) {
-        ui.heading("Baie courante");
-        egui::Grid::new("rack").num_columns(2).show(ui, |ui| {
-            ui.label("Nom");
-            changed |= ui.text_edit_singleline(&mut r.name).changed();
-            ui.end_row();
-            ui.label("Hauteur");
-            let min_h = r
-                .devices
-                .iter()
-                .map(|d| d.top_u())
-                .max()
-                .unwrap_or(1)
-                .max(6);
-            changed |= ui
-                .add(
-                    egui::DragValue::new(&mut r.height_u)
-                        .range(min_h..=52)
-                        .suffix(" U"),
-                )
-                .changed();
-            ui.end_row();
-            ui.label("Largeur");
-            changed |= ui
-                .add(
-                    egui::DragValue::new(&mut r.width_mm)
-                        .range(600.0..=800.0)
-                        .speed(10.0)
-                        .suffix(" mm"),
-                )
-                .changed();
-            ui.end_row();
-            ui.label("Profondeur");
-            changed |= ui
-                .add(
-                    egui::DragValue::new(&mut r.depth_mm)
-                        .range(600.0..=1200.0)
-                        .speed(10.0)
-                        .suffix(" mm"),
-                )
-                .changed();
-            ui.end_row();
+        theme::section(ui, "Baie courante");
+        let ratio = r.used_u() as f32 / r.height_u.max(1) as f32;
+        ui.horizontal(|ui| {
+            ui.label(
+                RichText::new(format!("{} / {} U occupés", r.used_u(), r.height_u))
+                    .color(theme::TEXT_2),
+            );
+            theme::meter(ui, ratio, ui.available_width() - 8.0);
         });
+        ui.add_space(4.0);
+        egui::Grid::new("rack")
+            .num_columns(2)
+            .spacing([12.0, 8.0])
+            .show(ui, |ui| {
+                ui.label("Nom");
+                changed |= ui.text_edit_singleline(&mut r.name).changed();
+                ui.end_row();
+                ui.label("Hauteur");
+                let min_h = r
+                    .devices
+                    .iter()
+                    .map(|d| d.top_u())
+                    .max()
+                    .unwrap_or(1)
+                    .max(6);
+                changed |= ui
+                    .add(
+                        egui::DragValue::new(&mut r.height_u)
+                            .range(min_h..=52)
+                            .suffix(" U"),
+                    )
+                    .changed();
+                ui.end_row();
+                ui.label("Largeur");
+                changed |= ui
+                    .add(
+                        egui::DragValue::new(&mut r.width_mm)
+                            .range(600.0..=800.0)
+                            .speed(10.0)
+                            .suffix(" mm"),
+                    )
+                    .changed();
+                ui.end_row();
+                ui.label("Profondeur");
+                changed |= ui
+                    .add(
+                        egui::DragValue::new(&mut r.depth_mm)
+                            .range(600.0..=1200.0)
+                            .speed(10.0)
+                            .suffix(" mm"),
+                    )
+                    .changed();
+                ui.end_row();
+            });
     }
     if changed {
         app.dirty = true;
@@ -83,25 +100,47 @@ fn rack_ui(app: &mut App, ui: &mut Ui) {
         crate::cabling::recompute_lengths(&mut app.project);
     }
     ui.add_space(8.0);
-    ui.label(
-        RichText::new("Sélectionne un appareil pour l'éditer. Clique deux ports pour les relier.")
-            .weak(),
-    );
+    theme::card(ui, |ui| {
+        ui.label(RichText::new(format!("{}  Astuces", icon::INFO)).color(theme::ACCENT));
+        ui.label(
+            RichText::new(
+                "Clic sur un appareil pour l'éditer, clic sur deux ports pour les relier, \
+                 glisser pour déplacer. Suppr retire la sélection, Ctrl+Z annule.",
+            )
+            .color(theme::TEXT_2),
+        );
+    });
 }
 
 fn device_ui(app: &mut App, ui: &mut Ui, id: Id) {
     let model = app.project.device(id).unwrap().model();
-    ui.heading(&app.project.device(id).unwrap().name);
-    ui.label(RichText::new(model.name).strong());
-    ui.label(
-        RichText::new(format!(
-            "{} · {}U · {} mm · ~{} W",
-            model.vendor_hint, model.height_u, model.depth_mm, model.power_w
-        ))
-        .small()
-        .weak(),
-    );
+    theme::title(ui, &app.project.device(id).unwrap().name);
+    ui.label(RichText::new(model.name).color(theme::TEXT_2));
+    ui.add_space(6.0);
+    face_preview(ui, model, Face::Front);
+    ui.add_space(3.0);
+    face_preview(ui, model, Face::Rear);
     ui.add_space(4.0);
+    ui.horizontal_wrapped(|ui| {
+        for t in [
+            format!("{}U", model.height_u),
+            format!("{} mm", model.depth_mm),
+            format!("~{} W", model.power_w),
+            format!("{} ports", model.ports.len()),
+            model.category.label().to_string(),
+        ] {
+            ui.label(
+                RichText::new(t)
+                    .size(11.5)
+                    .color(theme::TEXT_2)
+                    .background_color(theme::ELEVATED),
+            );
+        }
+    });
+    if !model.notes.is_empty() {
+        ui.label(RichText::new(model.notes).size(11.0).color(theme::TEXT_3));
+    }
+    theme::section(ui, "Propriétés");
 
     let mut changed = false;
     let mut move_to: Option<u8> = None;
@@ -113,29 +152,32 @@ fn device_ui(app: &mut App, ui: &mut Ui, id: Id) {
         let mut ip = d.mgmt_ip.clone();
         let mut notes = d.notes.clone();
         let mut u = d.u;
-        egui::Grid::new("dev").num_columns(2).show(ui, |ui| {
-            ui.label("Nom");
-            ui.horizontal(|ui| {
-                if ui.text_edit_singleline(&mut name).changed() {
-                    locked = true;
-                }
-                ui.checkbox(&mut locked, "🔒")
-                    .on_hover_text("Nom figé : la convention de nommage ne le modifie plus");
+        egui::Grid::new("dev")
+            .num_columns(2)
+            .spacing([12.0, 8.0])
+            .show(ui, |ui| {
+                ui.label("Nom");
+                ui.horizontal(|ui| {
+                    if ui.text_edit_singleline(&mut name).changed() {
+                        locked = true;
+                    }
+                    ui.checkbox(&mut locked, icon::LOCK)
+                        .on_hover_text("Nom figé : la convention de nommage ne le modifie plus");
+                });
+                ui.end_row();
+                ui.label("Position");
+                ui.add(egui::DragValue::new(&mut u).range(1..=60).prefix("U"));
+                ui.end_row();
+                ui.label("IP admin");
+                ui.text_edit_singleline(&mut ip);
+                ui.end_row();
+                ui.label("N° inventaire");
+                ui.text_edit_singleline(&mut asset);
+                ui.end_row();
+                ui.label("Notes");
+                ui.text_edit_multiline(&mut notes);
+                ui.end_row();
             });
-            ui.end_row();
-            ui.label("Position");
-            ui.add(egui::DragValue::new(&mut u).range(1..=60).prefix("U"));
-            ui.end_row();
-            ui.label("IP admin");
-            ui.text_edit_singleline(&mut ip);
-            ui.end_row();
-            ui.label("N° inventaire");
-            ui.text_edit_singleline(&mut asset);
-            ui.end_row();
-            ui.label("Notes");
-            ui.text_edit_multiline(&mut notes);
-            ui.end_row();
-        });
         if u != d.u {
             move_to = Some(u);
         }
@@ -169,7 +211,10 @@ fn device_ui(app: &mut App, ui: &mut Ui, id: Id) {
 
     ui.horizontal(|ui| {
         if ui
-            .button(RichText::new("🗑 Retirer").color(Color32::from_rgb(240, 110, 100)))
+            .button(
+                RichText::new(format!("{}  Retirer", icon::TRASH))
+                    .color(Color32::from_rgb(240, 110, 100)),
+            )
             .clicked()
         {
             app.selected = Some(id);
@@ -189,7 +234,7 @@ fn device_ui(app: &mut App, ui: &mut Ui, id: Id) {
     }
 
     ui.separator();
-    ui.heading("Ports");
+    theme::section(ui, "Ports");
     let vlans: Vec<(u16, String)> = app
         .project
         .vlans
@@ -233,7 +278,7 @@ fn device_ui(app: &mut App, ui: &mut Ui, id: Id) {
                         let cid = c.id;
                         let txt =
                             RichText::new(format!("● {}", app.project.port_name(c.other(pr))))
-                                .color(c.color.rgb());
+                                .color(crate::ui::theme::readable(c.color.rgb()));
                         if ui.link(txt).clicked() {
                             app.selected_cable = Some(cid);
                         }
@@ -338,10 +383,16 @@ fn cable_ui(app: &mut App, ui: &mut Ui, cid: Id) {
         ui.end_row();
         ui.label("Couleur");
         egui::ComboBox::from_id_salt("ccolor")
-            .selected_text(RichText::new(color.label()).color(color.rgb()))
+            .selected_text(
+                RichText::new(color.label()).color(crate::ui::theme::readable(color.rgb())),
+            )
             .show_ui(ui, |ui| {
                 for k in CableColor::ALL {
-                    ui.selectable_value(&mut color, k, RichText::new(k.label()).color(k.rgb()));
+                    ui.selectable_value(
+                        &mut color,
+                        k,
+                        RichText::new(k.label()).color(crate::ui::theme::readable(k.rgb())),
+                    );
                 }
             });
         ui.end_row();
@@ -365,7 +416,10 @@ fn cable_ui(app: &mut App, ui: &mut Ui, cid: Id) {
     }
     ui.horizontal(|ui| {
         if ui
-            .button(RichText::new("🗑 Supprimer le cordon").color(Color32::from_rgb(240, 110, 100)))
+            .button(
+                RichText::new(format!("{}  Supprimer le cordon", icon::TRASH))
+                    .color(Color32::from_rgb(240, 110, 100)),
+            )
             .clicked()
         {
             app.selected_cable = Some(cid);
@@ -388,4 +442,35 @@ pub fn ui_cable_only(app: &mut App, ui: &mut Ui) {
     if let Some(c) = app.selected_cable {
         cable_ui(app, ui, c);
     }
+}
+
+/// Vignette d'une face d'appareil sur toute la largeur du panneau.
+fn face_preview(ui: &mut Ui, m: &'static DeviceModel, face: Face) {
+    let w = ui.available_width();
+    let scale = w / PANEL_W;
+    let (rect, _) =
+        ui.allocate_exact_size(egui::vec2(w, m.face_height() * scale), egui::Sense::hover());
+    ui.painter().rect_filled(rect.expand(2.0), 4.0, theme::BG);
+    let mapper = crate::render::face::Affine {
+        origin: rect.min,
+        scale,
+    };
+    let none = |_: usize| None;
+    crate::render::face::draw_face(
+        ui.painter(),
+        &mapper,
+        m,
+        face,
+        &crate::render::face::FaceStyle {
+            port_marker: &none,
+            highlight_port: None,
+        },
+    );
+    ui.painter().text(
+        rect.right_top() + egui::vec2(-4.0, 2.0),
+        egui::Align2::RIGHT_TOP,
+        face.label(),
+        egui::FontId::proportional(10.0),
+        theme::TEXT_3,
+    );
 }

@@ -1,0 +1,2050 @@
+[
+  {
+    "key": "cisco-c2960x-48fpd-l",
+    "brand": "Cisco",
+    "model": "Catalyst 2960X-48FPD-L",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 445,
+    "power_w": 160,
+    "colors": {
+      "panel": "#b9bec4",
+      "body": "#8c9197"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 3,
+        "fill": "#2c6fa8"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "Mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 36,
+        "y": 8,
+        "w": 10,
+        "h": 5,
+        "fill": "#1a1a1a"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Gi1/0/{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 424,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "Te1/1/{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 58,
+        "y": 5,
+        "text": "Catalyst 2960-X",
+        "size": 3
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 35,
+        "color": "#ffaa00"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      },
+      {
+        "t": "rect",
+        "x": 260,
+        "y": 10,
+        "w": 80,
+        "h": 24,
+        "fill": "#7a7f85",
+        "stroke": "#5d6166"
+      }
+    ],
+    "sources": [
+      "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html"
+    ],
+    "notes": "Depth/power estimés ; datasheet 2960-X non consultée. Cisco 2960X-48FPD-L : 48 GbE PoE+, 2 SFP+ uplink (Te1/1/1-2). Alim interne fixe 740 W + port RPS non dessiné. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "cisco-c9200l-24p-4g",
+    "brand": "Cisco",
+    "model": "Catalyst 9200L-24P-4G",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 345,
+    "power_w": 110,
+    "colors": {
+      "panel": "#c4c9ce",
+      "body": "#8c9197"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 3,
+        "fill": "#049fd9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "Mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 36,
+        "y": 8,
+        "w": 10,
+        "h": 5,
+        "fill": "#1a1a1a"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 60,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Gi1/0/{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 300,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "Gi1/1/{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 60,
+        "y": 5,
+        "text": "Catalyst 9200L",
+        "size": 3
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "rect",
+        "x": 345,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "fill": "#6f747a",
+        "stroke": "#555"
+      }
+    ],
+    "sources": [
+      "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html"
+    ],
+    "notes": "Cisco C9200L-24P-4G : 24 GbE PoE+, 4 SFP fixes uplink (Gi1/1/1-4). Alim modulaire : un seul slot rempli, emplacement PSU2 vide dessiné. Profondeur estimée. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "cisco-c9300-48p",
+    "brand": "Cisco",
+    "model": "Catalyst 9300-48P",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 445,
+    "power_w": 200,
+    "colors": {
+      "panel": "#4a5560",
+      "body": "#8a9099"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 3,
+        "fill": "#049fd9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "Mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 36,
+        "y": 8,
+        "w": 10,
+        "h": 5,
+        "fill": "#1a1a1a"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Gi1/0/{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 418,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "Te1/1/{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 58,
+        "y": 5,
+        "text": "Catalyst 9300",
+        "size": 3
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 260,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 350,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html"
+    ],
+    "notes": "9300-48P : 48 GbE PoE+ ; module uplink C9300-NM-4X/8X : 4 ports dessinés (Te1/1/1-4). Datasheet Cisco consultée via recherche (depth précise non confirmée, 445 mm estimé). Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "cisco-nexus-93180yc-fx",
+    "brand": "Cisco",
+    "model": "Nexus 93180YC-FX",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 560,
+    "power_w": 250,
+    "colors": {
+      "panel": "#3a4048",
+      "body": "#7d838a"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2.5,
+        "fill": "#049fd9"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 22,
+        "y": 8.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15.5,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "Eth1/{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "qsfp",
+        "x": 396,
+        "y": 8.7,
+        "cols": 3,
+        "rows": 2,
+        "pitch_x": 23,
+        "pitch_y": 16,
+        "w": 21,
+        "h": 11.5,
+        "name": "Eth1/{n}",
+        "first": 49,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 22,
+        "y": 6,
+        "text": "Nexus 93180YC-FX",
+        "size": 3
+      },
+      {
+        "t": "led",
+        "x": 18,
+        "y": 30,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 70,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 330,
+        "y": 3.2,
+        "w": 70,
+        "h": 38,
+        "name": "PSU2"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 410,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt0"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 426,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 442,
+        "y": 8,
+        "w": 10,
+        "h": 5,
+        "fill": "#1a1a1a"
+      },
+      {
+        "t": "vents",
+        "x": 410,
+        "y": 24,
+        "w": 45,
+        "h": 14
+      }
+    ],
+    "sources": [
+      "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html"
+    ],
+    "notes": "93180YC-FX : 48 SFP28 25G + 6 QSFP28 100G. Face 'port-side' représentée en façade ; gestion/console placées à l'arrière côté alims (à vérifier selon airflow). Profondeur ~560 mm estimée. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "ubnt-usw-pro-24-poe",
+    "brand": "Ubiquiti",
+    "model": "USW-Pro-24-PoE",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 285.6,
+    "power_w": 60,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "lcd",
+        "x": 22,
+        "y": 7,
+        "w": 28,
+        "h": 20
+      },
+      {
+        "t": "text",
+        "x": 22,
+        "y": 40,
+        "text": "USW-Pro-24-PoE",
+        "size": 3
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 70,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Port {n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 0
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 430,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ {n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "led",
+        "x": 56,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 56,
+        "y": 18,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      },
+      {
+        "t": "rect",
+        "x": 260,
+        "y": 10,
+        "w": 70,
+        "h": 24,
+        "fill": "#8a9097",
+        "stroke": "#6b7075"
+      }
+    ],
+    "sources": [
+      "https://techspecs.ui.com/unifi/cloud-gateways/udm-pro"
+    ],
+    "notes": "24 GbE (1-16 PoE+, 17-24 PoE++ en réel, non distingué) + 2 SFP+. Cotes de profondeur reprises de la gamme Pro (non vérifiées). Page techspecs UDM-Pro consultée pour la gamme. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "ubnt-usw-pro-48-poe",
+    "brand": "Ubiquiti",
+    "model": "USW-Pro-48-PoE",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 285.6,
+    "power_w": 90,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "lcd",
+        "x": 22,
+        "y": 7,
+        "w": 28,
+        "h": 20
+      },
+      {
+        "t": "text",
+        "x": 22,
+        "y": 40,
+        "text": "USW-Pro-48-PoE",
+        "size": 3
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 60,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Port {n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 424,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ {n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "led",
+        "x": 56,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 56,
+        "y": 18,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      },
+      {
+        "t": "rect",
+        "x": 260,
+        "y": 10,
+        "w": 70,
+        "h": 24,
+        "fill": "#8a9097",
+        "stroke": "#6b7075"
+      }
+    ],
+    "sources": [
+      "https://techspecs.ui.com/unifi/cloud-gateways/udm-pro"
+    ],
+    "notes": "48 GbE + 4 SFP+. Profondeur non vérifiée. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "ubnt-usw-aggregation",
+    "brand": "Ubiquiti",
+    "model": "USW-Aggregation",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 200,
+    "power_w": 15,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "lcd",
+        "x": 22,
+        "y": 7,
+        "w": 28,
+        "h": 20
+      },
+      {
+        "t": "text",
+        "x": 22,
+        "y": 40,
+        "text": "USW-Aggregation",
+        "size": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 300,
+        "y": 16,
+        "cols": 8,
+        "rows": 1,
+        "pitch_x": 20,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ {n}"
+      },
+      {
+        "t": "led",
+        "x": 56,
+        "y": 12,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://techspecs.ui.com/unifi/cloud-gateways/udm-pro"
+    ],
+    "notes": "8 SFP+ sur une rangée. Profondeur et disposition estimées (écran LCD à vérifier : le modèle d'origine n'a pas toujours d'écran). Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "ubnt-usw-enterprise-24-poe",
+    "brand": "Ubiquiti",
+    "model": "USW-Enterprise-24-PoE",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 285.6,
+    "power_w": 80,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "lcd",
+        "x": 22,
+        "y": 7,
+        "w": 28,
+        "h": 20
+      },
+      {
+        "t": "text",
+        "x": 22,
+        "y": 40,
+        "text": "USW-Enterprise-24-PoE",
+        "size": 3
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 70,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Port {n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 430,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ {n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "led",
+        "x": 56,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 56,
+        "y": 18,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      },
+      {
+        "t": "rect",
+        "x": 260,
+        "y": 10,
+        "w": 70,
+        "h": 24,
+        "fill": "#8a9097",
+        "stroke": "#6b7075"
+      }
+    ],
+    "sources": [
+      "https://techspecs.ui.com/unifi/cloud-gateways/udm-pro"
+    ],
+    "notes": "12 ports 2,5 GbE + 12 GbE PoE + 2 SFP+ 10G (l'ordre 2,5G/1G n'est pas distingué visuellement). Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "ubnt-udm-pro",
+    "brand": "Ubiquiti",
+    "model": "UDM-Pro",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 285.6,
+    "power_w": 33,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 5,
+        "w": 100,
+        "h": 34,
+        "cols": 1,
+        "rows": 1,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "lcd",
+        "x": 135,
+        "y": 8,
+        "w": 40,
+        "h": 28
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 200,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Port {n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 274,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Port 9"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 300,
+        "y": 8,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ 10"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 300,
+        "y": 24,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ 11"
+      },
+      {
+        "t": "led",
+        "x": 190,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "text",
+        "x": 200,
+        "y": 40,
+        "text": "UDM-Pro",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://techspecs.ui.com/unifi/cloud-gateways/udm-pro",
+      "https://dl.ui.com/qsg/UDM-Pro/UDM-Pro_EN.html"
+    ],
+    "notes": "Consulté : techspecs.ui.com (442,4 x 43,7 x 285,6 mm, 33 W, baie 3,5\"). Ports 1-8 LAN, 9 WAN RJ45, 10 SFP+ WAN, 11 SFP+ LAN. Positions relatives (baie à gauche, LCD au centre) estimées. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "ubnt-udm-se",
+    "brand": "Ubiquiti",
+    "model": "UDM-SE",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 285.6,
+    "power_w": 80,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 5,
+        "w": 100,
+        "h": 34,
+        "cols": 1,
+        "rows": 1,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "lcd",
+        "x": 135,
+        "y": 8,
+        "w": 40,
+        "h": 28
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 200,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Port {n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 268,
+        "y": 7.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Port {n}",
+        "first": 9,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 290,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Port 11"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 316,
+        "y": 8,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ 1"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 316,
+        "y": 24,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ 2"
+      },
+      {
+        "t": "led",
+        "x": 190,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "text",
+        "x": 200,
+        "y": 40,
+        "text": "UDM-SE",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://techspecs.ui.com/unifi/cloud-gateways/udm-pro"
+    ],
+    "notes": "UDM-SE : 8 GbE PoE+ (1-8), 2 ports 2,5 GbE PoE++ (9-10), 1 WAN 2,5 GbE (11), 2 SFP+. Basé sur la forme de l'UDM-Pro, positions non vérifiées. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "hpe-aruba-2930f-48g-4sfpp-jl256a",
+    "brand": "HPE Aruba",
+    "model": "2930F-48G-4SFP+ (JL256A)",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 305,
+    "power_w": 45,
+    "colors": {
+      "panel": "#3a3d42",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2.5,
+        "fill": "#01a982"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 36,
+        "y": 8,
+        "w": 10,
+        "h": 5,
+        "fill": "#1a1a1a"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 52,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 424,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "{n}",
+        "first": 49,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 52,
+        "y": 5,
+        "text": "Aruba 2930F",
+        "size": 3
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      },
+      {
+        "t": "rect",
+        "x": 260,
+        "y": 10,
+        "w": 70,
+        "h": 24,
+        "fill": "#6f7378",
+        "stroke": "#55595d"
+      }
+    ],
+    "sources": [],
+    "notes": "2930F 48G : 48 GbE + 4 SFP+ (49-52). Alimentation fixe, RPS non dessiné. Profondeur 305 mm estimée. Aucune source consultée. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "juniper-ex2300-48p",
+    "brand": "Juniper",
+    "model": "EX2300-48P",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 290,
+    "power_w": 120,
+    "colors": {
+      "panel": "#3b3f45",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2.5,
+        "fill": "#84b135"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "Mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 36,
+        "y": 8,
+        "w": 10,
+        "h": 5,
+        "fill": "#1a1a1a"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "ge-0/0/{n}",
+        "first": 0,
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 424,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "xe-0/1/{n}",
+        "first": 0,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 54,
+        "y": 5,
+        "text": "EX2300",
+        "size": 3
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      },
+      {
+        "t": "rect",
+        "x": 260,
+        "y": 10,
+        "w": 70,
+        "h": 24,
+        "fill": "#6f7378",
+        "stroke": "#55595d"
+      }
+    ],
+    "sources": [],
+    "notes": "48 GbE PoE+ ; 4 uplinks SFP/SFP+ (xe-0/1/0-3). Console/mgmt placés à l'avant : à vérifier (sur certains EX ils sont à l'arrière). Aucune source consultée. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "mikrotik-crs326-24g-2sp-rm",
+    "brand": "MikroTik",
+    "model": "CRS326-24G-2S+RM",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 120,
+    "power_w": 22,
+    "colors": {
+      "panel": "#d9dcdf",
+      "body": "#a0a4a8"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#3a3d42"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 36,
+        "y": 8,
+        "w": 10,
+        "h": 5,
+        "fill": "#1a1a1a"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "ether{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 430,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "sfp-sfpplus{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 54,
+        "y": 5,
+        "text": "CRS326-24G-2S+",
+        "size": 3
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [],
+    "notes": "24 x GbE + 2 SFP+. Disposition 2 rangées à vérifier. Profondeur estimée 120 mm. Aucune source consultée. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "mikrotik-ccr2004-16g-2sp",
+    "brand": "MikroTik",
+    "model": "CCR2004-16G-2S+",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 150,
+    "power_w": 30,
+    "colors": {
+      "panel": "#d9dcdf",
+      "body": "#a0a4a8"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#3a3d42"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 36,
+        "y": 8,
+        "w": 10,
+        "h": 5,
+        "fill": "#1a1a1a"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "Mgmt"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "cols": 8,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "ether{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 300,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "sfp-sfpplus{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 54,
+        "y": 5,
+        "text": "CCR2004-16G-2S+",
+        "size": 3
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [],
+    "notes": "16 x GbE (2 rangées de 8, à vérifier) + 2 SFP+, console RJ45. Port 'Mgmt' (ether1 en réel) ajouté, à confirmer. Aucune source consultée. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner.",
+    "role": "router"
+  },
+  {
+    "key": "fortinet-fortigate-100f",
+    "brand": "Fortinet",
+    "model": "FortiGate 100F",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 250,
+    "power_w": 40,
+    "colors": {
+      "panel": "#2a2a2c",
+      "body": "#6d7075"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2.5,
+        "fill": "#c8102e"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 36,
+        "y": 8,
+        "w": 10,
+        "h": 5,
+        "fill": "#111"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "wan1"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 54,
+        "y": 24,
+        "w": 12,
+        "h": 13,
+        "name": "wan2"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 70,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "dmz"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 70,
+        "y": 24,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 86,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "ha1"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 86,
+        "y": 24,
+        "w": 12,
+        "h": 13,
+        "name": "ha2"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 110,
+        "y": 7.7,
+        "cols": 6,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 220,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "x{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 250,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 13,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 310,
+        "y": 25,
+        "text": "FortiGate 100F",
+        "size": 4
+      },
+      {
+        "t": "led",
+        "x": 46,
+        "y": 30,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 46,
+        "y": 36,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [],
+    "notes": "100F : 2 WAN, 1 DMZ, mgmt, 2 HA, 12 GbE RJ45 (port1-12), 2 SFP+ (x1-x2), 4 SFP (port13-16, partagés avec RJ45 en réel). port1-12 dessinés sur 2 rangées de 6. Aucune source consultée. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "fortinet-fortigate-200f",
+    "brand": "Fortinet",
+    "model": "FortiGate 200F",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 300,
+    "power_w": 75,
+    "colors": {
+      "panel": "#2a2a2c",
+      "body": "#6d7075"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2.5,
+        "fill": "#c8102e"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 36,
+        "y": 8,
+        "w": 10,
+        "h": 5,
+        "fill": "#111"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "wan1"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 54,
+        "y": 24,
+        "w": 12,
+        "h": 13,
+        "name": "wan2"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 70,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 70,
+        "y": 24,
+        "w": 12,
+        "h": 13,
+        "name": "ha"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 92,
+        "y": 7.7,
+        "cols": 7,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 204,
+        "y": 8.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 15,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 280,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "x{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 330,
+        "y": 25,
+        "text": "FortiGate 200F",
+        "size": 4
+      },
+      {
+        "t": "led",
+        "x": 46,
+        "y": 30,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 46,
+        "y": 36,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [],
+    "notes": "200F : 18 GbE RJ45 dont wan1/2, mgmt, ha (4 dessinés + port1-14), 8 SFP (port15-22), 4 SFP+ (x1-x4 : dessinés x1-x4 sur 2 colonnes). Noms de ports exacts non vérifiés. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  },
+  {
+    "key": "netgear-gs752tp",
+    "brand": "Netgear",
+    "model": "GS752TP",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 330,
+    "power_w": 90,
+    "colors": {
+      "panel": "#4a4d52",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#6b6e73"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 36,
+        "y": 8,
+        "w": 10,
+        "h": 5,
+        "fill": "#1a1a1a"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 424,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "{n}",
+        "first": 49,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 58,
+        "y": 5,
+        "text": "ProSAFE GS752TP",
+        "size": 3
+      },
+      {
+        "t": "led",
+        "x": 46,
+        "y": 30,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 380,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [],
+    "notes": "48 GbE PoE+ + 4 SFP (49-52). Console RJ45 à l'avant à vérifier. Aucune source consultée. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+  }
+]

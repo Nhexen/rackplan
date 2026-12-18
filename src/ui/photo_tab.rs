@@ -57,11 +57,14 @@ impl PhotoState {
 
 pub fn ui(app: &mut App, ui: &mut Ui) {
     egui::Panel::right("photo_side")
+        .frame(crate::ui::theme::panel_frame())
         .default_size(400.0)
         .show(ui, |ui| {
             egui::ScrollArea::vertical().show(ui, |ui| side(app, ui));
         });
-    egui::CentralPanel::default().show(ui, |ui| canvas(app, ui));
+    egui::CentralPanel::default()
+        .frame(crate::ui::theme::panel_frame())
+        .show(ui, |ui| canvas(app, ui));
 }
 
 fn side(app: &mut App, ui: &mut Ui) {
@@ -76,7 +79,12 @@ fn side(app: &mut App, ui: &mut Ui) {
         )
         .weak(),
     );
-    if ui.button("📂 Ouvrir une photo…").clicked()
+    if ui
+        .button(format!(
+            "{}  Ouvrir une photo…",
+            crate::ui::theme::icon::FOLDER_OPEN
+        ))
+        .clicked()
         && let Some(path) = rfd::FileDialog::new()
             .add_filter("Images", &["jpg", "jpeg", "png"])
             .pick_file()
@@ -110,7 +118,12 @@ fn side(app: &mut App, ui: &mut Ui) {
         ui.add(egui::DragValue::new(&mut cal.bottom_u).range(1..=60));
         ui.end_row();
     });
-    if ui.button(RichText::new("🔍 Analyser").strong()).clicked() {
+    if crate::ui::theme::primary_button(
+        ui,
+        format!("{}  Analyser", crate::ui::theme::icon::MAGNIFYING_GLASS),
+    )
+    .clicked()
+    {
         let stats = photo::analyse(gray, &app.photo.cal);
         app.photo.proposals = photo::propose(&stats, &app.photo.cal);
         app.photo.stats = stats;
@@ -157,7 +170,7 @@ fn side(app: &mut App, ui: &mut Ui) {
                     };
                     ui.label(RichText::new(format!("{:.0} %", c * 100.0)).color(col))
                         .on_hover_text(&p.note);
-                    if ui.small_button("✖").clicked() {
+                    if ui.small_button(crate::ui::theme::icon::X_CIRCLE).clicked() {
                         remove = Some(i);
                     }
                 });
@@ -168,9 +181,14 @@ fn side(app: &mut App, ui: &mut Ui) {
         app.photo.proposals.remove(i);
     }
     ui.checkbox(&mut app.photo.clear_rack, "Vider la baie avant d'appliquer");
-    if ui
-        .button(RichText::new("✅ Appliquer à la baie courante").strong())
-        .clicked()
+    if crate::ui::theme::primary_button(
+        ui,
+        format!(
+            "{}  Appliquer à la baie courante",
+            crate::ui::theme::icon::CHECK_CIRCLE
+        ),
+    )
+    .clicked()
     {
         app.checkpoint();
         if app.photo.clear_rack {

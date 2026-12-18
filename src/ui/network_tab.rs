@@ -1,7 +1,7 @@
 //! Onglet réseau : VLAN, matrice VLAN × équipements, schéma logique.
 
 use crate::app::App;
-use crate::catalog::{Category, PortKind};
+use crate::catalog::{Category, PortKind, Role};
 use crate::model::*;
 use egui::{Align2, Color32, FontId, Pos2, Rect, RichText, Sense, Stroke, Ui, pos2, vec2};
 use std::collections::BTreeMap;
@@ -9,6 +9,7 @@ use std::fmt::Write as _;
 
 pub fn ui(app: &mut App, ui: &mut Ui) {
     egui::Panel::bottom("vlan_bottom")
+        .frame(crate::ui::theme::panel_frame())
         .resizable(true)
         .default_size(260.0)
         .show(ui, |ui| {
@@ -21,20 +22,22 @@ pub fn ui(app: &mut App, ui: &mut Ui) {
                     .show(&mut cols[1], |ui| vlan_matrix(app, ui));
             });
         });
-    egui::CentralPanel::default().show(ui, |ui| {
-        ui.horizontal(|ui| {
-            ui.heading("Schéma logique");
-            ui.checkbox(
-                &mut app.labels.topo_hide_patch,
-                "Masquer le brassage passif",
-            );
-            if ui.button("Exporter (Graphviz .dot)").clicked() {
-                let s = to_dot(&app.project, app.labels.topo_hide_patch);
-                app.export_text("topologie.dot", "dot", s);
-            }
+    egui::CentralPanel::default()
+        .frame(crate::ui::theme::panel_frame())
+        .show(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.heading("Schéma logique");
+                ui.checkbox(
+                    &mut app.labels.topo_hide_patch,
+                    "Masquer le brassage passif",
+                );
+                if ui.button("Exporter (Graphviz .dot)").clicked() {
+                    let s = to_dot(&app.project, app.labels.topo_hide_patch);
+                    app.export_text("topologie.dot", "dot", s);
+                }
+            });
+            topology(app, ui);
         });
-        topology(app, ui);
-    });
 }
 
 fn vlan_editor(app: &mut App, ui: &mut Ui) {
@@ -54,32 +57,47 @@ fn vlan_editor(app: &mut App, ui: &mut Ui) {
                     .add(egui::DragValue::new(&mut v.id).range(1..=4094))
                     .changed();
                 changed |= ui
-                    .add(egui::TextEdit::singleline(&mut v.name).desired_width(120.0))
+                    .add(
+                        egui::TextEdit::singleline(&mut v.name)
+                            .desired_width(120.0)
+                            .min_size(egui::vec2(120.0, 0.0)),
+                    )
                     .changed();
                 changed |= ui
-                    .add(egui::TextEdit::singleline(&mut v.subnet).desired_width(120.0))
+                    .add(
+                        egui::TextEdit::singleline(&mut v.subnet)
+                            .desired_width(120.0)
+                            .min_size(egui::vec2(120.0, 0.0)),
+                    )
                     .changed();
                 egui::ComboBox::from_id_salt(("vcol", i))
                     .width(90.0)
-                    .selected_text(RichText::new(v.color.label()).color(v.color.rgb()))
+                    .selected_text(
+                        RichText::new(v.color.label())
+                            .color(crate::ui::theme::readable(v.color.rgb())),
+                    )
                     .show_ui(ui, |ui| {
                         for c in CableColor::ALL {
                             changed |= ui
                                 .selectable_value(
                                     &mut v.color,
                                     c,
-                                    RichText::new(c.label()).color(c.rgb()),
+                                    RichText::new(c.label())
+                                        .color(crate::ui::theme::readable(c.rgb())),
                                 )
                                 .changed();
                         }
                     });
-                if ui.small_button("🗑").clicked() {
+                if ui.small_button(crate::ui::theme::icon::TRASH).clicked() {
                     remove = Some(i);
                 }
                 ui.end_row();
             }
         });
-    if ui.button("➕ Ajouter un VLAN").clicked() {
+    if ui
+        .button(format!("{}  Ajouter un VLAN", crate::ui::theme::icon::PLUS))
+        .clicked()
+    {
         app.checkpoint();
         let next = app.project.vlans.iter().map(|v| v.id).max().unwrap_or(1) + 10;
         app.project.vlans.push(Vlan {
@@ -107,7 +125,11 @@ fn vlan_matrix(app: &mut App, ui: &mut Ui) {
     egui::Grid::new("matrix").striped(true).show(ui, |ui| {
         ui.strong("Équipement");
         for (v, c) in &vlans {
-            ui.label(RichText::new(v.to_string()).strong().color(c.rgb()));
+            ui.label(
+                RichText::new(v.to_string())
+                    .strong()
+                    .color(crate::ui::theme::readable(c.rgb())),
+            );
         }
         ui.end_row();
         for (_, d) in app.project.all_devices() {
@@ -130,7 +152,11 @@ fn vlan_matrix(app: &mut App, ui: &mut Ui) {
                     (0, t) => format!("T{t}"),
                     (a, t) => format!("A{a} T{t}"),
                 };
-                ui.label(RichText::new(txt).color(c.rgb()).monospace());
+                ui.label(
+                    RichText::new(txt)
+                        .color(crate::ui::theme::readable(c.rgb()))
+                        .monospace(),
+                );
             }
             ui.end_row();
         }
@@ -155,11 +181,11 @@ struct Link {
 }
 
 fn layer_of(d: &Device) -> usize {
-    let k = d.model().key;
+    let role = d.model().role;
     match d.model().category {
-        _ if k.starts_with("router") => 0,
+        _ if role == Role::Router => 0,
         Category::Security => 1,
-        _ if k.starts_with("switch-core") => 2,
+        _ if role == Role::CoreSwitch => 2,
         Category::Network => 3,
         Category::Patch => 4,
         _ => 5,

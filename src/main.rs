@@ -5,6 +5,7 @@
 mod app;
 mod cabling;
 mod catalog;
+mod catalog_data;
 mod labels;
 mod model;
 mod photo;

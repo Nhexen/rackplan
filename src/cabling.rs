@@ -13,7 +13,7 @@
 //! Code couleur : voie A noire, voie B rouge, trunks jaunes, admin violet,
 //! fibre OM4 turquoise, accès à la couleur du VLAN.
 
-use crate::catalog::{Category, PortKind, U_MM};
+use crate::catalog::{Category, PortKind, Role, U_MM};
 use crate::model::*;
 
 /// Longueurs commerciales de cordons (m).
@@ -204,8 +204,8 @@ pub fn auto_vlans(p: &mut Project) {
                         native: admin,
                         allowed: all_vlans.clone(),
                     }),
-                    (Category::Network, PortKind::Rj45) if m.key.starts_with("switch") => {
-                        Some(PortMode::Access(if m.key.ends_with("poe") {
+                    (Category::Network, PortKind::Rj45) if m.role.is_switch() => {
+                        Some(PortMode::Access(if m.key.contains("poe") {
                             users
                         } else {
                             srv
@@ -320,29 +320,31 @@ pub fn propose(p: &mut Project, opt: ProposeOptions) -> usize {
     auto_vlans(p);
     let mut made = 0;
     for ri in 0..p.racks.len() {
-        let devs: Vec<(Id, &'static str, Category, u8)> = {
+        let devs: Vec<(Id, Role, Category, u8)> = {
             let mut v: Vec<_> = p.racks[ri]
                 .devices
                 .iter()
-                .map(|d| (d.id, d.model().key, d.model().category, d.u))
+                .map(|d| (d.id, d.model().role, d.model().category, d.u))
                 .collect();
             v.sort_by_key(|d| std::cmp::Reverse(d.3)); // haut → bas
             v
         };
-        let of = |pred: &dyn Fn(&str, Category) -> bool| -> Vec<(Id, u8)> {
+        let of = |pred: &dyn Fn(Role, Category) -> bool| -> Vec<(Id, u8)> {
             devs.iter()
                 .filter(|d| pred(d.1, d.2))
                 .map(|d| (d.0, d.3))
                 .collect()
         };
-        let access = of(&|k, _| k.starts_with("switch-") && !k.starts_with("switch-core"));
-        let core = of(&|k, _| k.starts_with("switch-core"));
+        let access = of(&|r, _| r == Role::AccessSwitch);
+        let core = of(&|r, _| r == Role::CoreSwitch);
         let fw = of(&|_, c| c == Category::Security);
-        let routers = of(&|k, _| k.starts_with("router"));
-        let patch = of(&|k, _| k.starts_with("patch-"));
-        let hosts = of(&|_, c| matches!(c, Category::Server | Category::Storage | Category::Other));
-        let pdus = of(&|k, _| k.starts_with("pdu"));
-        let upss = of(&|k, _| k.starts_with("ups"));
+        let routers = of(&|r, _| r == Role::Router);
+        let patch = of(&|r, _| r == Role::Patch);
+        let hosts = of(&|r, c| {
+            r != Role::Router && matches!(c, Category::Server | Category::Storage | Category::Other)
+        });
+        let pdus = of(&|r, _| r == Role::Pdu);
+        let upss = of(&|r, _| r == Role::Ups);
 
         if opt.data {
             // 1. Brassage : chaque panneau vers le switch d'accès le plus proche.
@@ -401,11 +403,11 @@ pub fn propose(p: &mut Project, opt: ProposeOptions) -> usize {
             // 5. Hôtes : SFP vers le cœur, RJ45 vers l'accès (ports hauts).
             let mut access_pref = access.clone();
             access_pref
-                .sort_by_key(|&(id, _)| p.device(id).is_some_and(|d| d.model.ends_with("poe")));
+                .sort_by_key(|&(id, _)| p.device(id).is_some_and(|d| d.model.contains("poe")));
             let access_ids: Vec<Id> = access_pref.iter().map(|d| d.0).collect();
             let core_ids: Vec<Id> = core.iter().map(|d| d.0).collect();
             for &(h, _) in &hosts {
-                if p.device(h).is_some_and(|d| d.model.starts_with("kvm")) {
+                if p.device(h).is_some_and(|d| d.model().role == Role::Kvm) {
                     continue;
                 }
                 if !core_ids.is_empty() {
@@ -648,7 +650,7 @@ pub fn validate(p: &Project) -> Vec<Issue> {
     let pdu_loads: Vec<(Id, f32)> = load.iter().map(|(k, v)| (*k, *v)).collect();
     for (pdu, w) in pdu_loads {
         let Some(d) = p.device(pdu) else { continue };
-        if !d.model.starts_with("pdu") {
+        if d.model().role != Role::Pdu {
             continue;
         }
         if let Some((i, _)) = d
@@ -683,7 +685,7 @@ pub fn validate(p: &Project) -> Vec<Issue> {
     }
     for (id, w) in &load {
         let Some(d) = p.device(*id) else { continue };
-        let max = if d.model.starts_with("ups") {
+        let max = if d.model().role == Role::Ups {
             UPS_MAX_W
         } else {
             PDU_MAX_W
@@ -826,7 +828,7 @@ mod tests {
         // Redondance A/B : PSU1 noir, PSU2 rouge.
         let srv = p
             .all_devices()
-            .find(|(_, d)| d.model == "server-2u")
+            .find(|(_, d)| d.model == "dell-r740")
             .unwrap()
             .1;
         let m = srv.model();

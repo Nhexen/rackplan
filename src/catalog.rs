@@ -22,6 +22,8 @@ pub const PANEL_W: f32 = 482.6;
 pub const EAR_W: f32 = 16.3;
 /// Largeur du corps d'un appareil (entre montants), en mm.
 pub const BODY_W: f32 = 440.0;
+/// Marque des modèles de base.
+pub const GENERIC: &str = "Générique";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Face {
@@ -35,6 +37,74 @@ impl Face {
             Face::Front => "Avant",
             Face::Rear => "Arrière",
         }
+    }
+}
+
+/// Rôle fonctionnel d'un modèle, plus fin que la catégorie : il pilote le
+/// câblage automatique, le nommage et le schéma logique.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Role {
+    Router,
+    Firewall,
+    CoreSwitch,
+    AccessSwitch,
+    Patch,
+    Fiber,
+    Host,
+    Kvm,
+    Pdu,
+    Ups,
+    Shelf,
+    Blank,
+    CableManager,
+    Other,
+}
+
+impl Role {
+    /// Rôle déduit : préfixe de clé pour les modèles génériques, sinon
+    /// catégorie et ports (un switch surtout optique est un cœur, un
+    /// appareil d'énergie de 2U et plus est un onduleur).
+    pub fn infer(key: &str, cat: Category, height_u: u8, ports: &[PortDef]) -> Role {
+        let prefixes: [(&str, Role); 11] = [
+            ("switch-core", Role::CoreSwitch),
+            ("switch", Role::AccessSwitch),
+            ("router", Role::Router),
+            ("fiber", Role::Fiber),
+            ("pdu", Role::Pdu),
+            ("ups", Role::Ups),
+            ("kvm", Role::Kvm),
+            ("shelf", Role::Shelf),
+            ("blank", Role::Blank),
+            ("cable-", Role::CableManager),
+            ("patch", Role::Patch),
+        ];
+        if let Some((_, r)) = prefixes.iter().find(|(p, _)| key.starts_with(p)) {
+            return *r;
+        }
+        let count = |f: &dyn Fn(PortKind) -> bool| ports.iter().filter(|p| f(p.kind)).count();
+        match cat {
+            Category::Network => {
+                let optical = count(&|k| matches!(k, PortKind::Sfp | PortKind::Qsfp));
+                if optical > count(&|k| k == PortKind::Rj45) {
+                    Role::CoreSwitch
+                } else {
+                    Role::AccessSwitch
+                }
+            }
+            Category::Security => Role::Firewall,
+            Category::Power if height_u >= 2 => Role::Ups,
+            Category::Power => Role::Pdu,
+            Category::Patch if count(&|k| k == PortKind::FiberLc) > 0 => Role::Fiber,
+            Category::Patch => Role::Patch,
+            Category::Passive if ports.is_empty() => Role::Blank,
+            Category::Server | Category::Storage => Role::Host,
+            _ => Role::Other,
+        }
+    }
+
+    pub fn is_switch(self) -> bool {
+        matches!(self, Role::CoreSwitch | Role::AccessSwitch)
     }
 }
 
@@ -178,6 +248,9 @@ pub struct PortDef {
 #[derive(Clone, Debug)]
 pub struct DeviceModel {
     pub key: &'static str,
+    pub role: Role,
+    /// Marque (« Générique » pour les modèles de base).
+    pub brand: &'static str,
     pub name: &'static str,
     pub vendor_hint: &'static str,
     pub category: Category,
@@ -190,6 +263,8 @@ pub struct DeviceModel {
     pub ports: Vec<PortDef>,
     /// Consommation typique (W), pour le bilan électrique.
     pub power_w: f32,
+    /// Remarques de la fiche (variante retenue, incertitudes).
+    pub notes: &'static str,
 }
 
 impl DeviceModel {
@@ -228,15 +303,15 @@ const LED_BLUE: Color32 = Color32::from_rgb(60, 150, 255);
 // Constructeur de faces
 // ---------------------------------------------------------------------------
 
-struct Builder {
-    height_u: u8,
-    front: Vec<Elem>,
-    rear: Vec<Elem>,
-    ports: Vec<PortDef>,
+pub(crate) struct Builder {
+    pub(crate) height_u: u8,
+    pub(crate) front: Vec<Elem>,
+    pub(crate) rear: Vec<Elem>,
+    pub(crate) ports: Vec<PortDef>,
 }
 
 impl Builder {
-    fn new(height_u: u8) -> Self {
+    pub(crate) fn new(height_u: u8) -> Self {
         Self {
             height_u,
             front: Vec::new(),
@@ -244,7 +319,7 @@ impl Builder {
             ports: Vec::new(),
         }
     }
-    fn h(&self) -> f32 {
+    pub(crate) fn h(&self) -> f32 {
         self.height_u as f32 * U_MM
     }
     fn elems(&mut self, face: Face) -> &mut Vec<Elem> {
@@ -253,10 +328,10 @@ impl Builder {
             Face::Rear => &mut self.rear,
         }
     }
-    fn push(&mut self, face: Face, e: Elem) {
+    pub(crate) fn push(&mut self, face: Face, e: Elem) {
         self.elems(face).push(e);
     }
-    fn rect(&mut self, face: Face, r: Rect, fill: Color32) {
+    pub(crate) fn rect(&mut self, face: Face, r: Rect, fill: Color32) {
         self.push(
             face,
             Elem::Rect {
@@ -266,7 +341,7 @@ impl Builder {
             },
         );
     }
-    fn text(&mut self, face: Face, x: f32, y: f32, s: &str, size: f32) {
+    pub(crate) fn text(&mut self, face: Face, x: f32, y: f32, s: &str, size: f32) {
         self.push(
             face,
             Elem::Text {
@@ -276,7 +351,7 @@ impl Builder {
             },
         );
     }
-    fn led(&mut self, face: Face, x: f32, y: f32, color: Color32) {
+    pub(crate) fn led(&mut self, face: Face, x: f32, y: f32, color: Color32) {
         self.push(
             face,
             Elem::Led {
@@ -287,7 +362,7 @@ impl Builder {
     }
 
     /// Ajoute un port unique et son dessin.
-    fn port(&mut self, face: Face, name: String, kind: PortKind, r: Rect) {
+    pub(crate) fn port(&mut self, face: Face, name: String, kind: PortKind, r: Rect) {
         let fill = match kind {
             PortKind::Sfp | PortKind::Qsfp => Color32::from_rgb(28, 28, 30),
             PortKind::FiberLc => Color32::from_rgb(40, 120, 190),
@@ -327,13 +402,46 @@ impl Builder {
         first: usize,
         name_fmt: &dyn Fn(usize) -> String,
     ) {
+        self.port_grid_n(
+            face,
+            kind,
+            origin,
+            cols,
+            rows,
+            pitch,
+            size,
+            group_gap_every,
+            group_gap,
+            first,
+            rows == 2,
+            name_fmt,
+        );
+    }
+
+    /// Grille de ports ; `odd_top` : numérotation en colonnes (1 en haut, 2 en bas).
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn port_grid_n(
+        &mut self,
+        face: Face,
+        kind: PortKind,
+        origin: Pos2,
+        cols: usize,
+        rows: usize,
+        pitch: Vec2,
+        size: Vec2,
+        group_gap_every: usize,
+        group_gap: f32,
+        first: usize,
+        odd_top: bool,
+        name_fmt: &dyn Fn(usize) -> String,
+    ) {
         for c in 0..cols {
             let gx = c
                 .checked_div(group_gap_every)
                 .map_or(0.0, |g| g as f32 * group_gap);
             for r in 0..rows {
-                let n = if rows == 2 {
-                    first + c * 2 + r
+                let n = if odd_top {
+                    first + c * rows + r
                 } else {
                     first + r * cols + c
                 };
@@ -341,10 +449,9 @@ impl Builder {
                 self.port(face, name_fmt(n), kind, Rect::from_min_size(min, size));
             }
         }
-        let _ = rows;
     }
 
-    fn ears(&mut self, face: Face, color: Color32) {
+    pub(crate) fn ears(&mut self, face: Face, color: Color32) {
         let h = self.h();
         for x in [0.0, PANEL_W - EAR_W] {
             self.rect(
@@ -367,11 +474,11 @@ impl Builder {
         }
     }
 
-    fn vents(&mut self, face: Face, r: Rect) {
+    pub(crate) fn vents(&mut self, face: Face, r: Rect) {
         self.push(face, Elem::Vents { r, pitch: 6.0 });
     }
 
-    fn psu(&mut self, face: Face, x: f32, y: f32, idx: usize) -> Rect {
+    pub(crate) fn psu(&mut self, face: Face, x: f32, y: f32, idx: usize) -> Rect {
         let r = Rect::from_min_size(pos2(x, y), vec2(54.0, 38.0));
         self.rect(face, r, DARK_GREY);
         self.vents(
@@ -400,8 +507,11 @@ impl Builder {
         panel: Color32,
         power_w: f32,
     ) -> DeviceModel {
+        let role = Role::infer(key, category, self.height_u, &self.ports);
         DeviceModel {
             key,
+            role,
+            brand: GENERIC,
             name,
             vendor_hint,
             category,
@@ -413,6 +523,7 @@ impl Builder {
             rear: self.rear,
             ports: self.ports,
             power_w,
+            notes: "",
         }
     }
 }
@@ -1177,7 +1288,7 @@ fn kvm() -> DeviceModel {
 }
 
 static CATALOG: LazyLock<Vec<DeviceModel>> = LazyLock::new(|| {
-    vec![
+    let mut v = vec![
         router(),
         firewall(),
         core_switch(),
@@ -1199,8 +1310,28 @@ static CATALOG: LazyLock<Vec<DeviceModel>> = LazyLock::new(|| {
         shelf(),
         blank(1),
         blank(2),
-    ]
+    ];
+    // Fiches par marque (assets/catalog/*.json), sans doublon de clé.
+    for m in crate::catalog_data::load_all() {
+        if v.iter().all(|x| x.key != m.key) {
+            v.push(m);
+        }
+    }
+    v
 });
+
+/// Marques présentes au catalogue, « Générique » en tête.
+pub fn brands() -> Vec<&'static str> {
+    let mut b: Vec<&'static str> = CATALOG
+        .iter()
+        .map(|m| m.brand)
+        .filter(|b| *b != GENERIC)
+        .collect();
+    b.sort_unstable();
+    b.dedup();
+    b.insert(0, GENERIC);
+    b
+}
 
 pub fn all() -> &'static [DeviceModel] {
     &CATALOG

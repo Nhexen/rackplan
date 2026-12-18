@@ -1,0 +1,957 @@
+[
+ {
+  "key": "synology-rs1221-plus",
+  "brand": "Synology",
+  "model": "RackStation RS1221+",
+  "category": "Storage",
+  "u": 2,
+  "depth_mm": 415,
+  "power_w": 70,
+  "colors": {
+   "panel": "#1f2023",
+   "body": "#4a4c50"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "bays",
+    "x": 24,
+    "y": 6,
+    "w": 420,
+    "h": 76.9,
+    "cols": 4,
+    "rows": 2,
+    "orientation": "horizontal"
+   },
+   {
+    "t": "led",
+    "x": 454,
+    "y": 8,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 454,
+    "y": 78.9,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 452,
+    "y": 40.45,
+    "w": 10,
+    "h": 8,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 24,
+    "y": 86.9,
+    "text": "RS1221+",
+    "size": 3
+   }
+  ],
+  "rear": [
+   {
+    "t": "vents",
+    "x": 24,
+    "y": 5,
+    "w": 150,
+    "h": 78.9
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 190,
+    "y": 8,
+    "cols": 4,
+    "rows": 1,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "LAN {n}"
+   },
+   {
+    "t": "rect",
+    "x": 190,
+    "y": 26,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 205,
+    "y": 26,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 235,
+    "y": 10,
+    "w": 24,
+    "h": 12,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 300,
+    "y": 10,
+    "w": 40,
+    "h": 22,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "vents",
+    "x": 300,
+    "y": 10,
+    "w": 40,
+    "h": 22
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 4,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   }
+  ],
+  "sources": [],
+  "notes": "8 baies 3,5\" / 2,5\" (4x2). 4 x GbE, PSU unique. Profondeur 415 mm ; positions arriere estimees. Rectangle decoratif = USB / port d'extension. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "synology-rs3621xs-plus",
+  "brand": "Synology",
+  "model": "RackStation RS3621xs+",
+  "category": "Storage",
+  "u": 2,
+  "depth_mm": 656,
+  "power_w": 160,
+  "colors": {
+   "panel": "#1f2023",
+   "body": "#4a4c50"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "bays",
+    "x": 24,
+    "y": 6,
+    "w": 420,
+    "h": 76.9,
+    "cols": 4,
+    "rows": 3,
+    "orientation": "horizontal"
+   },
+   {
+    "t": "led",
+    "x": 454,
+    "y": 8,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 454,
+    "y": 78.9,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 452,
+    "y": 40.45,
+    "w": 10,
+    "h": 8,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 24,
+    "y": 86.9,
+    "text": "RS3621xs+",
+    "size": 3
+   }
+  ],
+  "rear": [
+   {
+    "t": "vents",
+    "x": 24,
+    "y": 5,
+    "w": 150,
+    "h": 78.9
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 190,
+    "y": 8,
+    "cols": 4,
+    "rows": 1,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "LAN {n}"
+   },
+   {
+    "t": "rect",
+    "x": 190,
+    "y": 26,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 205,
+    "y": 26,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 235,
+    "y": 10,
+    "w": 24,
+    "h": 12,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 24,
+    "y": 5,
+    "w": 120,
+    "h": 30,
+    "fill": "#3a3d42"
+   },
+   {
+    "t": "psu",
+    "x": 300,
+    "y": 4,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 4,
+    "w": 70,
+    "h": 40,
+    "name": "PSU2"
+   }
+  ],
+  "sources": [],
+  "notes": "12 baies 3,5\" (4x3). 4 x GbE ; fente PCIe 3.0 x8 pour 10/25GbE en option (non representee en port). Profondeur ~656 mm ; positions arriere estimees. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "qnap-ts-873aeu-rp",
+  "brand": "QNAP",
+  "model": "TS-873AeU-RP",
+  "category": "Storage",
+  "u": 2,
+  "depth_mm": 400,
+  "power_w": 60,
+  "colors": {
+   "panel": "#26272b",
+   "body": "#4a4c50"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "bays",
+    "x": 24,
+    "y": 6,
+    "w": 420,
+    "h": 76.9,
+    "cols": 4,
+    "rows": 2,
+    "orientation": "horizontal"
+   },
+   {
+    "t": "led",
+    "x": 454,
+    "y": 8,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 454,
+    "y": 78.9,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "rect",
+    "x": 452,
+    "y": 40.45,
+    "w": 10,
+    "h": 8,
+    "fill": "#111214",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "text",
+    "x": 24,
+    "y": 86.9,
+    "text": "TS-873AeU-RP",
+    "size": 3
+   }
+  ],
+  "rear": [
+   {
+    "t": "vents",
+    "x": 24,
+    "y": 5,
+    "w": 150,
+    "h": 78.9
+   },
+   {
+    "t": "ports",
+    "kind": "rj45",
+    "x": 190,
+    "y": 8,
+    "cols": 2,
+    "rows": 1,
+    "pitch_x": 15.5,
+    "pitch_y": 15.5,
+    "w": 12,
+    "h": 13,
+    "name": "LAN {n}"
+   },
+   {
+    "t": "rect",
+    "x": 190,
+    "y": 26,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 205,
+    "y": 26,
+    "w": 12,
+    "h": 6,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "port",
+    "kind": "rj45",
+    "x": 221,
+    "y": 8,
+    "w": 12,
+    "h": 13,
+    "name": "LAN 3"
+   },
+   {
+    "t": "port",
+    "kind": "rj45",
+    "x": 236.5,
+    "y": 8,
+    "w": 12,
+    "h": 13,
+    "name": "LAN 4"
+   },
+   {
+    "t": "psu",
+    "x": 300,
+    "y": 4,
+    "w": 70,
+    "h": 40,
+    "name": "PSU1"
+   },
+   {
+    "t": "psu",
+    "x": 388,
+    "y": 4,
+    "w": 70,
+    "h": 40,
+    "name": "PSU2"
+   }
+  ],
+  "sources": [],
+  "notes": "8 baies 3,5\"/2,5\" (4x2) ; courte profondeur. Nombre/vitesse des ports LAN (2 x 2,5GbE + 2 x GbE supposes) et profondeur (~400 mm) NON verifies. PSU redondantes. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "apc-smt3000rmi2u",
+  "brand": "APC",
+  "model": "Smart-UPS SMT3000RMI2U",
+  "category": "Power",
+  "u": 2,
+  "depth_mm": 439,
+  "power_w": 0,
+  "colors": {
+   "panel": "#17181a",
+   "body": "#3a3c40"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "rect",
+    "x": 24,
+    "y": 6,
+    "w": 434.6,
+    "h": 76.9,
+    "fill": "#0f1012"
+   },
+   {
+    "t": "vents",
+    "x": 30,
+    "y": 12,
+    "w": 90,
+    "h": 64
+   },
+   {
+    "t": "lcd",
+    "x": 150,
+    "y": 26,
+    "w": 110,
+    "h": 36
+   },
+   {
+    "t": "rect",
+    "x": 280,
+    "y": 30,
+    "w": 12,
+    "h": 12,
+    "fill": "#2a2c30",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 300,
+    "y": 30,
+    "w": 12,
+    "h": 12,
+    "fill": "#2a2c30",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 320,
+    "y": 30,
+    "w": 12,
+    "h": 12,
+    "fill": "#2a2c30",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 340,
+    "y": 30,
+    "w": 12,
+    "h": 12,
+    "fill": "#2a2c30",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "led",
+    "x": 380,
+    "y": 24,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 380,
+    "y": 36,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "text",
+    "x": 400,
+    "y": 70,
+    "text": "SMT3000RMI2U",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "vents",
+    "x": 24,
+    "y": 5,
+    "w": 150,
+    "h": 78
+   },
+   {
+    "t": "ports",
+    "kind": "c13",
+    "x": 190,
+    "y": 8,
+    "cols": 4,
+    "rows": 2,
+    "pitch_x": 22,
+    "pitch_y": 26,
+    "w": 18,
+    "h": 15,
+    "name": "Out {n}",
+    "first": 1
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 312,
+    "y": 10,
+    "w": 30,
+    "h": 18,
+    "name": "NMC"
+   },
+   {
+    "t": "rect",
+    "x": 312,
+    "y": 36,
+    "w": 14,
+    "h": 8,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "port",
+    "kind": "console",
+    "x": 332,
+    "y": 36,
+    "w": 12,
+    "h": 8,
+    "name": "Serial"
+   },
+   {
+    "t": "port",
+    "kind": "c14",
+    "x": 388,
+    "y": 30,
+    "w": 40,
+    "h": 24,
+    "name": "In"
+   }
+  ],
+  "sources": [],
+  "notes": "8 prises C13 representees ; la prise C19 reelle n'est pas modelisee (pas de type). L'entree reelle est C20 (modelisee en c14). Carte reseau NMC en option. Profondeur et positions estimees. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "eaton-5px-3000-rt2u",
+  "brand": "Eaton",
+  "model": "5PX 3000 RT2U",
+  "category": "Power",
+  "u": 2,
+  "depth_mm": 683,
+  "power_w": 0,
+  "colors": {
+   "panel": "#2b2d31",
+   "body": "#5b5e63"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 82.9,
+    "fill": "#3a3c40"
+   },
+   {
+    "t": "rect",
+    "x": 24,
+    "y": 6,
+    "w": 434.6,
+    "h": 76.9,
+    "fill": "#1f2023"
+   },
+   {
+    "t": "vents",
+    "x": 30,
+    "y": 12,
+    "w": 90,
+    "h": 64
+   },
+   {
+    "t": "lcd",
+    "x": 160,
+    "y": 28,
+    "w": 90,
+    "h": 32
+   },
+   {
+    "t": "rect",
+    "x": 280,
+    "y": 32,
+    "w": 12,
+    "h": 10,
+    "fill": "#3a3c40",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 300,
+    "y": 32,
+    "w": 12,
+    "h": 10,
+    "fill": "#3a3c40",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "rect",
+    "x": 320,
+    "y": 32,
+    "w": 12,
+    "h": 10,
+    "fill": "#3a3c40",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "led",
+    "x": 360,
+    "y": 26,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 360,
+    "y": 40,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "text",
+    "x": 380,
+    "y": 70,
+    "text": "5PX 3000 RT2U",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "vents",
+    "x": 24,
+    "y": 5,
+    "w": 150,
+    "h": 78
+   },
+   {
+    "t": "ports",
+    "kind": "c13",
+    "x": 190,
+    "y": 8,
+    "cols": 4,
+    "rows": 2,
+    "pitch_x": 22,
+    "pitch_y": 26,
+    "w": 18,
+    "h": 15,
+    "name": "Out {n}",
+    "first": 1
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 312,
+    "y": 10,
+    "w": 30,
+    "h": 18,
+    "name": "Network-MS"
+   },
+   {
+    "t": "rect",
+    "x": 312,
+    "y": 36,
+    "w": 14,
+    "h": 8,
+    "fill": "#1a1b1e",
+    "stroke": "#55585d"
+   },
+   {
+    "t": "port",
+    "kind": "console",
+    "x": 332,
+    "y": 36,
+    "w": 12,
+    "h": 8,
+    "name": "Serial"
+   },
+   {
+    "t": "port",
+    "kind": "c14",
+    "x": 388,
+    "y": 30,
+    "w": 40,
+    "h": 24,
+    "name": "In"
+   }
+  ],
+  "sources": [],
+  "notes": "8 prises C13 representees ; les 2 C19 reelles non modelisees. Entree reelle C20 (modelisee c14). Profondeur (~683 mm) non verifiee. Slot Network-MS en mgmt (carte en option). Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "apc-ap7920b",
+  "brand": "APC",
+  "model": "Rack PDU AP7920B",
+  "category": "Power",
+  "u": 1,
+  "depth_mm": 150,
+  "power_w": 0,
+  "colors": {
+   "panel": "#17181a",
+   "body": "#3a3c40"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.4,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.4,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "rect",
+    "x": 24,
+    "y": 4,
+    "w": 434.6,
+    "h": 36.4,
+    "fill": "#0f1012"
+   },
+   {
+    "t": "led",
+    "x": 40,
+    "y": 22,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "led",
+    "x": 52,
+    "y": 22,
+    "color": "#f59e0b"
+   },
+   {
+    "t": "text",
+    "x": 70,
+    "y": 26,
+    "text": "Rack PDU Switched",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "vents",
+    "x": 24,
+    "y": 4,
+    "w": 100,
+    "h": 36
+   },
+   {
+    "t": "ports",
+    "kind": "c13",
+    "x": 130,
+    "y": 12,
+    "cols": 8,
+    "rows": 1,
+    "pitch_x": 22,
+    "pitch_y": 0,
+    "w": 18,
+    "h": 15,
+    "name": "Out {n}"
+   },
+   {
+    "t": "port",
+    "kind": "mgmt",
+    "x": 320,
+    "y": 12,
+    "w": 12,
+    "h": 13,
+    "name": "Net"
+   },
+   {
+    "t": "port",
+    "kind": "console",
+    "x": 340,
+    "y": 12,
+    "w": 12,
+    "h": 13,
+    "name": "Serial"
+   },
+   {
+    "t": "port",
+    "kind": "c14",
+    "x": 400,
+    "y": 8,
+    "w": 40,
+    "h": 24,
+    "name": "In"
+   }
+  ],
+  "sources": [],
+  "notes": "1U, 8 prises C13 commutees, port reseau 10/100 (mgmt). Profondeur ~150 mm non verifiee. Entree reelle par cordon fixe/IEC selon version (modelisee en c14). Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ },
+ {
+  "key": "apc-ap9559",
+  "brand": "APC",
+  "model": "Basic Rack PDU AP9559",
+  "category": "Power",
+  "u": 1,
+  "depth_mm": 100,
+  "power_w": 0,
+  "colors": {
+   "panel": "#17181a",
+   "body": "#3a3c40"
+  },
+  "front": [
+   {
+    "t": "rect",
+    "x": 1.5,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.4,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "rect",
+    "x": 467.8,
+    "y": 3,
+    "w": 13.3,
+    "h": 38.4,
+    "fill": "#2a2c30"
+   },
+   {
+    "t": "rect",
+    "x": 24,
+    "y": 4,
+    "w": 434.6,
+    "h": 36.4,
+    "fill": "#0f1012"
+   },
+   {
+    "t": "led",
+    "x": 40,
+    "y": 22,
+    "color": "#3ddc84"
+   },
+   {
+    "t": "text",
+    "x": 70,
+    "y": 26,
+    "text": "Basic Rack PDU",
+    "size": 4
+   }
+  ],
+  "rear": [
+   {
+    "t": "vents",
+    "x": 24,
+    "y": 4,
+    "w": 100,
+    "h": 36
+   },
+   {
+    "t": "ports",
+    "kind": "c13",
+    "x": 130,
+    "y": 12,
+    "cols": 8,
+    "rows": 1,
+    "pitch_x": 22,
+    "pitch_y": 0,
+    "w": 18,
+    "h": 15,
+    "name": "Out {n}"
+   },
+   {
+    "t": "port",
+    "kind": "c14",
+    "x": 400,
+    "y": 8,
+    "w": 40,
+    "h": 24,
+    "name": "In"
+   }
+  ],
+  "sources": [],
+  "notes": "PDU 1U non commute, 8 prises C13 (nombre et type de prise non verifies ; l'AP9559 reel serait en NEMA 5-15 / entree a cordon fixe, approxime). Profondeur non verifiee. Fiche etablie surtout de memoire (peu de donnees lisibles en ligne) : positions approximatives."
+ }
+]

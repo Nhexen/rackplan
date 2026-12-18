@@ -11,8 +11,7 @@ use crate::catalog::{self, Face, PANEL_W, U_MM};
 use crate::model::*;
 use egui::epaint::CubicBezierShape;
 use egui::{
-    Align2, Color32, CornerRadius, FontId, Pos2, Rect, Sense, Shape, Stroke, StrokeKind, Ui, pos2,
-    vec2,
+    Align2, Color32, CornerRadius, FontId, Pos2, Rect, Sense, Stroke, StrokeKind, Ui, pos2, vec2,
 };
 
 /// Largeur hors tout d'une baie dessinée (mm) et marges.
@@ -113,16 +112,20 @@ pub fn ui(app: &mut App, ui: &mut Ui) {
         2.0 * (FRAME_W + GUTTER) + COL_GAP,
         rack.height_u as f32 * U_MM + 2.0 * TOP + 60.0,
     );
-    let fit = (avail.width() / total_mm.x).min(avail.height() / total_mm.y);
+    let fit = (avail.width() / total_mm.x).min((avail.height() - 72.0).max(100.0) / total_mm.y);
     let scale = (fit * app.v2d.zoom).max(0.05);
-    let size = total_mm * scale;
+    let size = total_mm * scale + vec2(0.0, 72.0);
 
     egui::ScrollArea::both()
         .auto_shrink([false, false])
         .show(ui, |ui| {
             let (resp, painter) =
                 ui.allocate_painter(size.max(avail.size()), Sense::click_and_drag());
-            let base = resp.rect.min + vec2(0.0, 24.0);
+            let base = resp.rect.min
+                + vec2(
+                    ((resp.rect.width() - total_mm.x * scale) / 2.0).max(0.0),
+                    64.0,
+                );
             let lay = Layout {
                 scale,
                 origin: [base, base + vec2((FRAME_W + GUTTER + COL_GAP) * scale, 0.0)],
@@ -505,22 +508,51 @@ pub fn port_tooltip(p: &Project, pr: PortRef) -> String {
 }
 
 fn draw_frames(painter: &egui::Painter, lay: &Layout, rack: &Rack) {
+    use crate::ui::theme;
     let s = lay.scale;
     for face in [Face::Front, Face::Rear] {
         let col = lay.column_rect(face);
-        painter.rect_filled(col, CornerRadius::same(3), Color32::from_rgb(28, 29, 32));
+        // Châssis : carte arrondie, légère ombre.
+        painter.rect_filled(
+            col.translate(vec2(0.0, 4.0)).expand(2.0),
+            CornerRadius::same(12),
+            Color32::from_black_alpha(70),
+        );
+        painter.rect_filled(col, CornerRadius::same(10), theme::SURFACE);
+        painter.rect_stroke(
+            col,
+            CornerRadius::same(10),
+            Stroke::new(1.0, theme::BORDER),
+            StrokeKind::Inside,
+        );
         let interior = Rect::from_min_size(
             pos2(lay.panel_x(face), lay.interior_top(face)),
             vec2(PANEL_W, rack.height_u as f32 * U_MM) * s,
         );
-        painter.rect_filled(interior, CornerRadius::ZERO, Color32::from_rgb(14, 15, 17));
+        painter.rect_filled(
+            interior,
+            CornerRadius::same(2),
+            Color32::from_rgb(0x0C, 0x0D, 0x0F),
+        );
+        // Séparation discrète des U vides.
+        for u in 1..rack.height_u {
+            let y = interior.top() + u as f32 * U_MM * s;
+            painter.line_segment(
+                [pos2(interior.left(), y), pos2(interior.right(), y)],
+                Stroke::new(1.0, Color32::from_rgb(0x17, 0x19, 0x1C)),
+            );
+        }
         // Montants perforés.
         for x in [interior.left(), interior.right() - catalog::EAR_W * s] {
             let rail = Rect::from_min_size(
                 pos2(x, interior.top()),
                 vec2(catalog::EAR_W * s, interior.height()),
             );
-            painter.rect_filled(rail, CornerRadius::ZERO, Color32::from_rgb(85, 88, 94));
+            painter.rect_filled(
+                rail,
+                CornerRadius::ZERO,
+                Color32::from_rgb(0x4A, 0x4F, 0x56),
+            );
         }
         for u in 1..=rack.height_u {
             let y = interior.top() + (rack.height_u - u) as f32 * U_MM * s;
@@ -530,30 +562,39 @@ fn draw_frames(painter: &egui::Painter, lay: &Layout, rack: &Rack) {
                         pos2(x + catalog::EAR_W * s / 2.0, y + U_MM * s * k),
                         vec2(5.0, 5.0) * s,
                     );
-                    painter.rect_filled(hole, CornerRadius::ZERO, Color32::from_rgb(20, 20, 22));
+                    painter.rect_filled(
+                        hole,
+                        CornerRadius::same(1),
+                        Color32::from_rgb(0x1A, 0x1C, 0x1F),
+                    );
                 }
             }
-            painter.line_segment(
-                [pos2(interior.left(), y), pos2(interior.left() + 4.0 * s, y)],
-                Stroke::new(1.0, Color32::from_gray(140)),
-            );
             if s * U_MM > 9.0 || u % 5 == 0 || u == 1 {
                 painter.text(
-                    pos2(col.left() - 4.0, y + U_MM * s / 2.0),
-                    Align2::RIGHT_CENTER,
+                    pos2(col.left() + 14.0 * s + 8.0, y + U_MM * s / 2.0),
+                    Align2::CENTER_CENTER,
                     format!("{u}"),
-                    FontId::monospace((U_MM * s * 0.55).clamp(8.0, 12.0)),
-                    Color32::from_gray(150),
+                    FontId::monospace((U_MM * s * 0.5).clamp(8.0, 11.0)),
+                    theme::TEXT_3,
                 );
             }
         }
         painter.text(
-            col.center_top() - vec2(0.0, 4.0),
-            Align2::CENTER_BOTTOM,
-            format!("{} — {}", rack.name, face.label()),
-            FontId::proportional(14.0),
-            Color32::from_gray(200),
+            col.center_top() + vec2(0.0, TOP * s * 0.5),
+            Align2::CENTER_CENTER,
+            format!("{}  ·  {}", rack.name, face.label()),
+            FontId::new((TOP * s * 0.42).clamp(11.0, 14.0), theme::semibold()),
+            theme::TEXT_2,
+        );
+        painter.text(
+            col.center_bottom() - vec2(0.0, TOP * s * 0.5),
+            Align2::CENTER_CENTER,
+            format!(
+                "{}U  ·  {} × {} mm",
+                rack.height_u, rack.width_mm, rack.depth_mm
+            ),
+            FontId::proportional((TOP * s * 0.36).clamp(10.0, 12.0)),
+            theme::TEXT_3,
         );
     }
-    let _ = Shape::Noop;
 }

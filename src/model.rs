@@ -598,18 +598,18 @@ impl Project {
             ("cable-mgr-1u", 37),
             ("switch-24", 36),
             ("switch-core-24sfp", 34),
-            ("firewall-1u", 32),
+            ("fortinet-fortigate-100f", 32),
             ("router-1u", 31),
             ("blank-1u", 30),
-            ("server-1u", 25),
-            ("server-1u", 24),
-            ("server-2u", 21),
-            ("nas-2u", 18),
+            ("dell-r640", 25),
+            ("dell-r640", 24),
+            ("dell-r740", 21),
+            ("synology-rs3621xs-plus", 18),
             ("kvm-1u", 15),
-            ("pdu-1u", 6),
-            ("pdu-1u", 5),
-            ("ups-2u", 3),
-            ("ups-2u", 1),
+            ("apc-ap7920b", 6),
+            ("apc-ap7920b", 5),
+            ("apc-smt3000rmi2u", 3),
+            ("apc-smt3000rmi2u", 1),
         ];
         for (m, u) in layout {
             p.add_device(rack, m, *u);
@@ -698,7 +698,7 @@ mod tests {
         let p = Project::demo();
         let srv = p
             .all_devices()
-            .find(|(_, d)| d.model == "server-1u")
+            .find(|(_, d)| d.model == "dell-r640")
             .unwrap()
             .1;
         let eth = p

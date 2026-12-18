@@ -14,7 +14,7 @@ existante.
 |---|---|
 | **Élévation 2D** | Faces avant et arrière côte à côte, glisser-déposer depuis le catalogue, déplacement à la souris, contrôle des chevauchements, photo en calque semi-transparent. |
 | **Vue 3D** | Caméra orbitale, façades détaillées (ports, baies disque, aérations, écrans), cordons routés dans les guides latéraux, panneaux latéraux, mode « sortir l'appareil ». |
-| **Catalogue** | 21 modèles génériques dessinés aux cotes réelles : routeur, pare-feu, switches cœur/accès 24/48 ports (PoE ou non), panneaux de brassage cuivre et optique, serveurs 1U/2U, NAS, KVM, onduleurs, PDU, guide-câbles, obturateurs, tablettes. |
+| **Catalogue** | 65 modèles avec façades avant/arrière dessinées : 21 génériques (routeur, pare-feu, switches, brassage, serveurs, NAS, KVM, onduleurs, PDU, passifs) et 44 références du marché (Dell PowerEdge R610 → R760, HPE ProLiant DL360/DL380, Lenovo, Supermicro, Cisco Catalyst/Nexus, Ubiquiti UniFi, Aruba, Juniper, MikroTik, Fortinet, Netgear, Synology, QNAP, APC, Eaton). Recherche, filtre par marque et par catégorie, vignette de chaque façade. |
 | **Câblage** | Clic sur deux ports pour relier, compatibilité des connecteurs vérifiée, longueur commerciale calculée d'après le cheminement, **proposition automatique d'un câblage propre**. |
 | **Réseau & VLAN** | VLAN (ID, nom, sous-réseau, couleur), mode accès/trunk par port, matrice VLAN × équipement, schéma logique par couches, export Graphviz. |
 | **Contrôles** | VLAN incohérents de part et d'autre d'un lien, VLAN non déclarés, alimentations non branchées ou non redondantes, charge des PDU et onduleurs, ports d'administration oubliés. |
@@ -66,7 +66,8 @@ cargo run --release
 
 ```
 src/
-  catalog.rs        modèles d'appareils : géométrie et dessin des faces en mm
+  catalog.rs        modèles génériques, rôles, géométrie des faces en mm
+  catalog_data.rs   chargement des fiches constructeur (assets/catalog/*.json)
   model.rs          projet, baies, appareils, ports, câbles, VLAN (serde)
   cabling.rs        couleurs, longueurs, proposition automatique, contrôles, nomenclature
   labels.rs         convention de nommage, étiquettes, exports CSV/SVG
@@ -74,10 +75,16 @@ src/
   render/face.rs    dessin d'une face, commun à la 2D et à la 3D
   render/view2d.rs  élévation et interactions
   render/view3d.rs  rendu 3D logiciel (algorithme du peintre)
+  ui/theme.rs       thème sombre, police, icônes Phosphor, composants (cartes, pastilles)
   ui/               onglets et panneaux egui
 ```
 
-Le dessin de chaque façade est décrit une seule fois, en millimètres, dans `catalog.rs` ; la 2D le projette en
+Les fiches constructeur sont des fichiers JSON embarqués à la compilation ; leur format est décrit dans
+[docs/catalog-format.md](docs/catalog-format.md). Ajouter un modèle ne demande pas de toucher au code. Les cotes
+et positions de ports sont reconstituées à partir des documentations publiques et de photos, sans garantie :
+chaque fiche le précise dans ses notes, et les corrections sont bienvenues.
+
+Le dessin de chaque façade est décrit une seule fois, en millimètres (dans `catalog.rs` ou une fiche JSON) ; la 2D le projette en
 affine, la 3D en perspective. Un appareil a donc la même tête dans les deux vues.
 
 ## Développement
