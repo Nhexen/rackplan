@@ -59,6 +59,19 @@ impl Layout {
         let from_top = (y - self.interior_top(face)) / (U_MM * self.scale);
         self.height_u as i32 - from_top.floor() as i32
     }
+    /// Face visée pour une dépose : la colonne la plus proche horizontalement,
+    /// avec une marge d'un U au-dessus et en dessous du cadre.
+    fn drop_face(&self, p: Pos2) -> Option<Face> {
+        let front = self.column_rect(Face::Front);
+        let rear = self.column_rect(Face::Rear);
+        let mid = (front.right() + rear.left()) / 2.0;
+        let face = if p.x < mid { Face::Front } else { Face::Rear };
+        let col = self
+            .column_rect(face)
+            .expand2(vec2(GUTTER * self.scale * 3.0, U_MM * self.scale));
+        col.contains(p).then_some(face)
+    }
+
     fn face_at(&self, p: Pos2) -> Option<Face> {
         [Face::Front, Face::Rear]
             .into_iter()
@@ -142,7 +155,12 @@ pub fn ui(app: &mut App, ui: &mut Ui) {
                 painter.image(tex, r, uv, Color32::from_white_alpha(app.v2d.photo_alpha));
             }
 
-            let pointer = resp.hover_pos();
+            // Position du curseur sur le canevas, y compris pendant un glisser venu
+            // du catalogue (où `hover_pos` ne la donne pas).
+            let pointer = ui
+                .ctx()
+                .pointer_latest_pos()
+                .filter(|p| resp.rect.contains(*p) && ui.clip_rect().contains(*p));
             let hit = pointer.and_then(|p| hit_test(app, &rack, &lay, p));
 
             // Appareils.
@@ -181,13 +199,50 @@ pub fn ui(app: &mut App, ui: &mut Ui) {
                         },
                     );
                     let rect = Rect::from_min_size(origin, vec2(PANEL_W, m.face_height()) * scale);
+                    let accent = crate::ui::theme::ACCENT;
                     if app.selected == Some(d.id) {
+                        painter.rect_stroke(
+                            rect.expand(3.0),
+                            CornerRadius::same(4),
+                            Stroke::new(4.0, accent.gamma_multiply(0.25)),
+                            StrokeKind::Outside,
+                        );
                         painter.rect_stroke(
                             rect,
                             CornerRadius::same(2),
-                            Stroke::new(2.5, Color32::from_rgb(255, 190, 40)),
+                            Stroke::new(2.0, accent),
                             StrokeKind::Outside,
                         );
+                    } else if hit.as_ref().is_some_and(|h| h.device == Some(d.id))
+                        && app.v2d.drag.is_none()
+                    {
+                        painter.rect_stroke(
+                            rect,
+                            CornerRadius::same(2),
+                            Stroke::new(1.0, Color32::from_white_alpha(90)),
+                            StrokeKind::Outside,
+                        );
+                    }
+                    // Pulsation à la pose.
+                    if let Some((fid, t0)) = app.v2d.flash
+                        && fid == d.id
+                    {
+                        let t = (ui.ctx().input(|i| i.time) - t0) as f32 / 0.7;
+                        if t < 1.0 {
+                            let e = 1.0 - (1.0 - t).powi(3);
+                            painter.rect_stroke(
+                                rect.expand(2.0 + 10.0 * e),
+                                CornerRadius::same(4),
+                                Stroke::new(2.0, accent.gamma_multiply(1.0 - t)),
+                                StrokeKind::Outside,
+                            );
+                            painter.rect_filled(
+                                rect,
+                                CornerRadius::ZERO,
+                                Color32::from_white_alpha((60.0 * (1.0 - t)) as u8),
+                            );
+                            ui.ctx().request_repaint();
+                        }
                     }
                     if dragging {
                         painter.rect_filled(
@@ -198,13 +253,44 @@ pub fn ui(app: &mut App, ui: &mut Ui) {
                     }
                     // Nom à droite de la face avant, en marge.
                     if face == Face::Front && scale > 0.18 {
+                        use crate::ui::theme;
+                        let size = (11.0 * scale / 0.4).clamp(9.0, 14.0);
+                        let passive =
+                            matches!(m.role, catalog::Role::Blank | catalog::Role::CableManager);
+                        let x = rect.right() + 8.0;
+                        let two_lines = !passive && rect.height() > size * 2.6;
+                        let y = if two_lines {
+                            rect.center().y - size * 0.6
+                        } else {
+                            rect.center().y
+                        };
                         painter.text(
-                            rect.right_center() + vec2(6.0, 0.0),
+                            pos2(x, y),
+                            Align2::LEFT_CENTER,
+                            theme::category_icon(m.category),
+                            FontId::proportional(size),
+                            if passive {
+                                theme::TEXT_3
+                            } else {
+                                theme::ACCENT
+                            },
+                        );
+                        painter.text(
+                            pos2(x + size * 1.5, y),
                             Align2::LEFT_CENTER,
                             &d.name,
-                            FontId::proportional((11.0 * scale / 0.4).clamp(9.0, 14.0)),
-                            ui.visuals().text_color(),
+                            FontId::proportional(size),
+                            if passive { theme::TEXT_3 } else { theme::TEXT },
                         );
+                        if two_lines {
+                            painter.text(
+                                pos2(x + size * 1.5, y + size * 1.2),
+                                Align2::LEFT_CENTER,
+                                m.name,
+                                FontId::proportional(size * 0.85),
+                                theme::TEXT_3,
+                            );
+                        }
                     }
                 }
             }
@@ -267,68 +353,108 @@ pub fn ui(app: &mut App, ui: &mut Ui) {
                 painter.line_segment([a, ptr], Stroke::new(2.0, Color32::from_rgb(255, 220, 0)));
             }
 
-            // Fantôme de dépose (palette ou déplacement).
+            // Placement visé (palette ou déplacement) : U calé sur l'emplacement
+            // libre le plus proche, colonne tolérante.
             let palette = resp.dnd_hover_payload::<DragPayload>();
-            let ghost: Option<(u8, Option<Id>)> = if let Some(pl) = palette.as_deref() {
-                match pl {
-                    DragPayload::Model(k) => Some((catalog::get(k).height_u, None)),
-                }
-            } else {
-                app.v2d.drag.and_then(|(id, _)| {
-                    rack.devices
-                        .iter()
-                        .find(|d| d.id == id)
-                        .map(|d| (d.model().height_u, Some(id)))
-                })
-            };
-            if let (Some((h, ignore)), Some(ptr)) = (ghost, pointer)
-                && let Some(face) = lay.face_at(ptr)
-            {
-                let grab = app.v2d.drag.map(|(_, g)| g);
-                let u = target_u(&lay, face, ptr.y, h, grab);
-                let ok = rack.is_free(u.max(1) as u8, h, ignore) && u >= 1;
-                let top = (u + h as i32 - 1).clamp(1, rack.height_u as i32) as u8;
-                let r = Rect::from_min_size(
-                    lay.device_origin(face, top),
-                    vec2(PANEL_W, h as f32 * U_MM) * scale,
-                );
-                let col = if ok {
-                    Color32::from_rgb(60, 200, 90)
+            let moving: Option<(&'static catalog::DeviceModel, Option<Id>, Option<f32>)> =
+                if let Some(pl) = palette.as_deref() {
+                    match pl {
+                        DragPayload::Model(k) => Some((catalog::get(k), None, None)),
+                    }
                 } else {
-                    Color32::from_rgb(230, 60, 60)
+                    app.v2d.drag.and_then(|(id, g)| {
+                        rack.devices
+                            .iter()
+                            .find(|d| d.id == id)
+                            .map(|d| (d.model(), Some(id), Some(g)))
+                    })
                 };
+            let placement = match (moving, pointer) {
+                (Some((m, ignore, grab)), Some(ptr)) => lay.drop_face(ptr).map(|face| {
+                    let raw = target_u(&lay, face, ptr.y, m.height_u, grab);
+                    let snapped = snap_u(&rack, raw, m.height_u, ignore);
+                    (face, m, ignore, snapped, raw)
+                }),
+                _ => None,
+            };
+            if let Some((face, m, _, snapped, raw)) = placement {
+                let h = m.height_u;
+                let ok = snapped.is_some();
+                let u = snapped
+                    .map(|u| u as i32)
+                    .unwrap_or(raw)
+                    .clamp(1, rack.height_u as i32);
+                let top = (u + h as i32 - 1).min(rack.height_u as i32) as u8;
+                let target = lay.device_origin(face, top);
+                // Glissement doux du fantôme d'un U à l'autre.
+                let ctx = ui.ctx();
+                let gy = ctx.animate_value_with_time(egui::Id::unique("ghost_y"), target.y, 0.07);
+                let origin = pos2(target.x, gy);
+                let r = Rect::from_min_size(origin, vec2(PANEL_W, h as f32 * U_MM) * scale);
+                let col = if ok {
+                    crate::ui::theme::ACCENT
+                } else {
+                    crate::ui::theme::DANGER
+                };
+                let mut ghost = painter.clone();
+                ghost.multiply_opacity(0.7);
+                let mapper = crate::render::face::Affine { origin, scale };
+                let none = |_: usize| None;
+                crate::render::face::draw_face(
+                    &ghost,
+                    &mapper,
+                    m,
+                    face,
+                    &crate::render::face::FaceStyle {
+                        port_marker: &none,
+                        highlight_port: None,
+                    },
+                );
                 painter.rect(
-                    r,
-                    CornerRadius::same(2),
-                    col.gamma_multiply(0.25),
+                    r.expand(1.5),
+                    CornerRadius::same(3),
+                    col.gamma_multiply(0.12),
                     Stroke::new(2.0, col),
-                    StrokeKind::Inside,
+                    StrokeKind::Outside,
                 );
-                painter.text(
-                    r.left_center() - vec2(4.0, 0.0),
-                    Align2::RIGHT_CENTER,
-                    format!("U{u}"),
-                    FontId::proportional(12.0),
-                    col,
+                let label = if ok {
+                    if h > 1 {
+                        format!("U{u}–U{}", u + h as i32 - 1)
+                    } else {
+                        format!("U{u}")
+                    }
+                } else {
+                    "Pas de place ici".to_string()
+                };
+                let galley =
+                    painter.layout_no_wrap(label, FontId::proportional(12.0), Color32::WHITE);
+                let pill = Rect::from_min_size(
+                    pos2(r.left() - galley.size().x - 22.0, r.center().y - 10.0),
+                    vec2(galley.size().x + 14.0, 20.0),
                 );
+                painter.rect_filled(pill, CornerRadius::same(10), col);
+                painter.galley(
+                    pill.min + vec2(7.0, (20.0 - galley.size().y) / 2.0),
+                    galley,
+                    Color32::WHITE,
+                );
+                ctx.request_repaint();
             }
 
             // --- Interactions ---
             if let Some(pl) = resp.dnd_release_payload::<DragPayload>()
-                && let (DragPayload::Model(key), Some(ptr)) = (&*pl, pointer)
-                && let Some(face) = lay.face_at(ptr)
+                && let DragPayload::Model(key) = &*pl
             {
-                let h = catalog::get(key).height_u;
-                let u = target_u(&lay, face, ptr.y, h, None);
-                if u >= 1 {
-                    app.checkpoint();
-                    match app.project.add_device(app.rack_id, key, u as u8) {
-                        Some(id) => {
+                match placement.and_then(|p| p.3) {
+                    Some(u) => {
+                        app.checkpoint();
+                        if let Some(id) = app.project.add_device(app.rack_id, key, u) {
                             app.selected = Some(id);
+                            app.v2d.flash = Some((id, ui.ctx().input(|i| i.time)));
                             app.notify(format!("{} posé en U{u}", catalog::get(key).name));
                         }
-                        None => app.notify("Emplacement occupé ou hors baie".to_string()),
                     }
+                    None => app.notify("Pas de place à cet endroit".to_string()),
                 }
             }
 
@@ -349,19 +475,21 @@ pub fn ui(app: &mut App, ui: &mut Ui) {
                 app.selected = Some(*id);
             }
             if resp.drag_stopped()
-                && let (Some((id, grab)), Some(ptr)) = (app.v2d.drag.take(), pointer)
-                && let (Some(face), Some(d)) =
-                    (lay.face_at(ptr), rack.devices.iter().find(|d| d.id == id))
+                && let Some((id, _)) = app.v2d.drag.take()
+                && let Some(d) = rack.devices.iter().find(|d| d.id == id)
             {
-                let u = target_u(&lay, face, ptr.y, d.model().height_u, Some(grab));
-                if u >= 1 && u as u8 != d.u {
-                    app.checkpoint();
-                    if app.project.move_device(id, app.rack_id, u as u8) {
-                        app.notify(format!("{} déplacé en U{u}", d.name));
-                    } else {
-                        app.undo_discard();
-                        app.notify("Emplacement occupé".to_string());
+                match placement.and_then(|p| p.3) {
+                    Some(u) if u != d.u => {
+                        app.checkpoint();
+                        if app.project.move_device(id, app.rack_id, u) {
+                            app.v2d.flash = Some((id, ui.ctx().input(|i| i.time)));
+                            app.notify(format!("{} déplacé en U{u}", d.name));
+                        } else {
+                            app.undo_discard();
+                        }
                     }
+                    Some(_) => {}
+                    None => app.notify("Emplacement occupé".to_string()),
                 }
             }
 
@@ -423,6 +551,19 @@ pub fn ui(app: &mut App, ui: &mut Ui) {
 
 /// U cible (bas de l'appareil) pour un pointeur à `y`. `grab` : distance
 /// (en U) entre le pointeur et le bas de l'appareil saisi ; sinon centré.
+/// U libre le plus proche de `raw` (à 4 U près) pour un appareil de `h` U.
+fn snap_u(rack: &Rack, raw: i32, h: u8, ignore: Option<Id>) -> Option<u8> {
+    let max = rack.height_u as i32 - h as i32 + 1;
+    if max < 1 {
+        return None;
+    }
+    let raw = raw.clamp(1, max);
+    (0..=4)
+        .flat_map(|d| [raw - d, raw + d])
+        .find(|&u| (1..=max).contains(&u) && rack.is_free(u as u8, h, ignore))
+        .map(|u| u as u8)
+}
+
 fn target_u(lay: &Layout, face: Face, y: f32, h: u8, grab: Option<f32>) -> i32 {
     let from_top = (y - lay.interior_top(face)) / (U_MM * lay.scale);
     let from_bottom = lay.height_u as f32 - from_top;

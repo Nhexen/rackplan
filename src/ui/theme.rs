@@ -150,6 +150,21 @@ pub fn install(ctx: &egui::Context) {
     });
 }
 
+/// Icône d'une catégorie d'appareils.
+pub fn category_icon(c: crate::catalog::Category) -> &'static str {
+    use crate::catalog::Category::*;
+    match c {
+        Passive => icon::SQUARES_FOUR,
+        Patch => icon::PLUGS,
+        Network => icon::NETWORK,
+        Security => icon::SHIELD_CHECK,
+        Server => icon::HARD_DRIVES,
+        Storage => icon::DATABASE,
+        Power => icon::LIGHTNING,
+        Other => icon::CUBE,
+    }
+}
+
 /// Cadre « carte » des panneaux latéraux.
 pub fn panel_frame() -> Frame {
     Frame::new()
@@ -216,21 +231,21 @@ pub fn title(ui: &mut Ui, text: &str) {
 pub fn icon_button(ui: &mut Ui, glyph: &str, tip: &str, selected: bool) -> Response {
     let size = Vec2::splat(34.0);
     let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::click());
-    let fill = if selected {
-        ACCENT.gamma_multiply(0.18)
-    } else if resp.hovered() {
-        BUTTON
-    } else {
-        Color32::TRANSPARENT
-    };
-    ui.painter().rect_filled(rect, 8.0, fill);
-    let col = if selected {
-        ACCENT
-    } else if resp.hovered() {
-        TEXT
-    } else {
-        TEXT_2
-    };
+    // Survol et sélection en fondu.
+    let h = ui
+        .ctx()
+        .animate_bool_with_time(resp.id.with("h"), resp.hovered(), 0.12);
+    let sel = ui
+        .ctx()
+        .animate_bool_with_time(resp.id.with("s"), selected, 0.18);
+    let fill = lerp_color(
+        lerp_color(Color32::TRANSPARENT, BUTTON, h),
+        ACCENT.gamma_multiply(0.18),
+        sel,
+    );
+    ui.painter()
+        .rect_filled(rect.shrink(2.0 * (1.0 - h.max(sel))), 8.0, fill);
+    let col = lerp_color(lerp_color(TEXT_2, TEXT, h), ACCENT, sel);
     ui.painter().text(
         rect.center(),
         egui::Align2::CENTER_CENTER,
@@ -299,4 +314,16 @@ pub fn meter(ui: &mut Ui, ratio: f32, width: f32) {
 pub fn readable(c: Color32) -> Color32 {
     let l = 0.299 * c.r() as f32 + 0.587 * c.g() as f32 + 0.114 * c.b() as f32;
     if l < 70.0 { TEXT_2 } else { c }
+}
+
+/// Interpolation linéaire entre deux couleurs (alpha compris).
+pub fn lerp_color(a: Color32, b: Color32, t: f32) -> Color32 {
+    let t = t.clamp(0.0, 1.0);
+    let m = |x: u8, y: u8| (x as f32 + (y as f32 - x as f32) * t).round() as u8;
+    Color32::from_rgba_premultiplied(
+        m(a.r(), b.r()),
+        m(a.g(), b.g()),
+        m(a.b(), b.b()),
+        m(a.a(), b.a()),
+    )
 }

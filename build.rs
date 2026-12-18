@@ -4,6 +4,18 @@ use std::fmt::Write as _;
 use std::path::Path;
 
 fn main() {
+    // Icône, nom et version dans les propriétés de l'exécutable Windows.
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
+        println!("cargo:rerun-if-changed=assets/icon.ico");
+        let mut res = winresource::WindowsResource::new();
+        res.set_icon("assets/icon.ico")
+            .set("ProductName", "RackPlan")
+            .set("FileDescription", "RackPlan — plan de baie informatique")
+            .set("LegalCopyright", "© 2026 Nhexen — licence MIT");
+        if let Err(e) = res.compile() {
+            println!("cargo:warning=icône Windows non intégrée : {e}");
+        }
+    }
     let dir = Path::new("assets/catalog");
     println!("cargo:rerun-if-changed=assets/catalog");
     let mut files: Vec<_> = std::fs::read_dir(dir)

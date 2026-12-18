@@ -1611,8 +1611,8 @@
     "depth_mm": 250,
     "power_w": 40,
     "colors": {
-      "panel": "#2a2a2c",
-      "body": "#6d7075"
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
     },
     "front": [
       {
@@ -1620,30 +1620,50 @@
         "x": 16.3,
         "y": 0,
         "w": 450,
-        "h": 2.5,
-        "fill": "#c8102e"
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.65,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
       },
       {
         "t": "port",
         "kind": "console",
         "x": 20,
-        "y": 7,
+        "y": 7.7,
         "w": 12,
         "h": 13,
         "name": "Console"
       },
       {
         "t": "rect",
-        "x": 36,
-        "y": 8,
-        "w": 10,
-        "h": 5,
-        "fill": "#111"
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 32,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 38,
+        "color": "#ffb000"
       },
       {
         "t": "port",
         "kind": "rj45",
-        "x": 54,
+        "x": 44,
         "y": 7.7,
         "w": 12,
         "h": 13,
@@ -1652,8 +1672,8 @@
       {
         "t": "port",
         "kind": "rj45",
-        "x": 54,
-        "y": 24,
+        "x": 44,
+        "y": 24.0,
         "w": 12,
         "h": 13,
         "name": "wan2"
@@ -1661,7 +1681,7 @@
       {
         "t": "port",
         "kind": "rj45",
-        "x": 70,
+        "x": 59,
         "y": 7.7,
         "w": 12,
         "h": 13,
@@ -1670,8 +1690,8 @@
       {
         "t": "port",
         "kind": "mgmt",
-        "x": 70,
-        "y": 24,
+        "x": 59,
+        "y": 24.0,
         "w": 12,
         "h": 13,
         "name": "mgmt"
@@ -1679,7 +1699,7 @@
       {
         "t": "port",
         "kind": "rj45",
-        "x": 86,
+        "x": 74,
         "y": 7.7,
         "w": 12,
         "h": 13,
@@ -1688,8 +1708,8 @@
       {
         "t": "port",
         "kind": "rj45",
-        "x": 86,
-        "y": 24,
+        "x": 74,
+        "y": 24.0,
         "w": 12,
         "h": 13,
         "name": "ha2"
@@ -1697,35 +1717,23 @@
       {
         "t": "ports",
         "kind": "rj45",
-        "x": 110,
+        "x": 95,
         "y": 7.7,
         "cols": 6,
         "rows": 2,
         "pitch_x": 15,
-        "pitch_y": 16,
+        "pitch_y": 16.3,
         "w": 12,
         "h": 13,
         "name": "port{n}",
-        "numbering": "odd-top"
+        "numbering": "odd-top",
+        "group_every": 3,
+        "group_gap": 3
       },
       {
         "t": "ports",
         "kind": "sfp",
-        "x": 220,
-        "y": 8.7,
-        "cols": 1,
-        "rows": 2,
-        "pitch_x": 17,
-        "pitch_y": 16,
-        "w": 14.5,
-        "h": 11,
-        "name": "x{n}",
-        "numbering": "odd-top"
-      },
-      {
-        "t": "ports",
-        "kind": "sfp",
-        "x": 250,
+        "x": 193,
         "y": 8.7,
         "cols": 2,
         "rows": 2,
@@ -1738,155 +1746,41 @@
         "numbering": "odd-top"
       },
       {
-        "t": "text",
-        "x": 310,
-        "y": 25,
-        "text": "FortiGate 100F",
-        "size": 4
-      },
-      {
-        "t": "led",
-        "x": 46,
-        "y": 30,
-        "color": "#33dd55"
-      },
-      {
-        "t": "led",
-        "x": 46,
-        "y": 36,
-        "color": "#33dd55"
-      }
-    ],
-    "rear": [
-      {
-        "t": "vents",
-        "x": 30,
-        "y": 6,
-        "w": 200,
-        "h": 32
-      },
-      {
-        "t": "port",
-        "kind": "c14",
-        "x": 380,
-        "y": 14,
-        "w": 22,
-        "h": 16,
-        "name": "Power"
-      }
-    ],
-    "sources": [],
-    "notes": "100F : 2 WAN, 1 DMZ, mgmt, 2 HA, 12 GbE RJ45 (port1-12), 2 SFP+ (x1-x2), 4 SFP (port13-16, partagés avec RJ45 en réel). port1-12 dessinés sur 2 rangées de 6. Aucune source consultée. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
-  },
-  {
-    "key": "fortinet-fortigate-200f",
-    "brand": "Fortinet",
-    "model": "FortiGate 200F",
-    "category": "Security",
-    "u": 1,
-    "depth_mm": 300,
-    "power_w": 75,
-    "colors": {
-      "panel": "#2a2a2c",
-      "body": "#6d7075"
-    },
-    "front": [
-      {
-        "t": "rect",
-        "x": 16.3,
-        "y": 0,
-        "w": 450,
-        "h": 2.5,
-        "fill": "#c8102e"
-      },
-      {
-        "t": "port",
-        "kind": "console",
-        "x": 20,
-        "y": 7,
-        "w": 12,
-        "h": 13,
-        "name": "Console"
-      },
-      {
-        "t": "rect",
-        "x": 36,
-        "y": 8,
-        "w": 10,
-        "h": 5,
-        "fill": "#111"
-      },
-      {
-        "t": "port",
-        "kind": "rj45",
-        "x": 54,
-        "y": 7.7,
-        "w": 12,
-        "h": 13,
-        "name": "wan1"
-      },
-      {
-        "t": "port",
-        "kind": "rj45",
-        "x": 54,
-        "y": 24,
-        "w": 12,
-        "h": 13,
-        "name": "wan2"
-      },
-      {
-        "t": "port",
-        "kind": "mgmt",
-        "x": 70,
-        "y": 7.7,
-        "w": 12,
-        "h": 13,
-        "name": "mgmt"
-      },
-      {
-        "t": "port",
-        "kind": "rj45",
-        "x": 70,
-        "y": 24,
-        "w": 12,
-        "h": 13,
-        "name": "ha"
-      },
-      {
         "t": "ports",
         "kind": "rj45",
-        "x": 92,
+        "x": 230.5,
         "y": 7.7,
-        "cols": 7,
+        "cols": 2,
         "rows": 2,
         "pitch_x": 15,
-        "pitch_y": 16,
+        "pitch_y": 16.3,
         "w": 12,
         "h": 13,
         "name": "port{n}",
+        "first": 17,
         "numbering": "odd-top"
       },
       {
         "t": "ports",
         "kind": "sfp",
-        "x": 204,
+        "x": 260.5,
         "y": 8.7,
-        "cols": 4,
+        "cols": 2,
         "rows": 2,
         "pitch_x": 17,
         "pitch_y": 16,
         "w": 14.5,
         "h": 11,
-        "name": "port{n}",
-        "first": 15,
+        "name": "sfp{n}",
+        "first": 17,
         "numbering": "odd-top"
       },
       {
         "t": "ports",
         "kind": "sfp",
-        "x": 280,
+        "x": 300.0,
         "y": 8.7,
-        "cols": 2,
+        "cols": 1,
         "rows": 2,
         "pitch_x": 17,
         "pitch_y": 16,
@@ -1897,22 +1791,10 @@
       },
       {
         "t": "text",
-        "x": 330,
-        "y": 25,
-        "text": "FortiGate 200F",
+        "x": 328.5,
+        "y": 27,
+        "text": "FortiGate 100F",
         "size": 4
-      },
-      {
-        "t": "led",
-        "x": 46,
-        "y": 30,
-        "color": "#33dd55"
-      },
-      {
-        "t": "led",
-        "x": 46,
-        "y": 36,
-        "color": "#33dd55"
       }
     ],
     "rear": [
@@ -1940,8 +1822,190 @@
         "name": "PSU2"
       }
     ],
-    "sources": [],
-    "notes": "200F : 18 GbE RJ45 dont wan1/2, mgmt, ha (4 dessinés + port1-14), 8 SFP (port15-22), 4 SFP+ (x1-x4 : dessinés x1-x4 sur 2 colonnes). Noms de ports exacts non vérifiés. Positions estimées à partir de connaissances générales du produit (pas de photo/guide d'installation consultés pour les cotes) ; géométrie à affiner."
+    "sources": [
+      "https://docs.fortinet.com/document/fortigate/7.2.4/hardware-acceleration/47902"
+    ],
+    "notes": "100F : 22 RJ45 GbE (wan1-2, dmz, mgmt, ha1-2, port1-12, port17-20 partagés), SFP port13-16, SFP+ x1-x2, SFP partagés port17-20 (nommés sfp17-sfp20, un seul média actif par paire), USB + console. Nomenclature vérifiée sur la doc Fortinet (fast path 100F/101F). Ordre physique gauche-droite estimé ; façade blanche/gris clair d'après les photos produit courantes (non téléchargées). Double alimentation non débrochable.",
+    "role": "firewall"
+  },
+  {
+    "key": "fortinet-fortigate-200f",
+    "brand": "Fortinet",
+    "model": "FortiGate 200F",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 342,
+    "power_w": 102,
+    "colors": {
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.65,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 32,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 38,
+        "color": "#ffb000"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 44,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "wan1"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 44,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "wan2"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 59,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 59,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "ha"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 80,
+        "y": 7.7,
+        "cols": 8,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top",
+        "group_every": 4,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 208,
+        "y": 8.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 17,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 281.5,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "x{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 329.0,
+        "y": 27,
+        "text": "FortiGate 200F",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://netboxlabs.com/ndx/fortinet/fortinet-fg-200f/",
+      "https://www.shi.com/product/41478392/Fortinet-FortiGate-200F"
+    ],
+    "notes": "200F : wan1-2, mgmt, ha, port1-16 RJ45, 8 SFP (port17-24 estimé), 4 SFP+ (x1-x4 : 2 dessinés en 2x2 pour x1-x4). Le datasheet donne 16 GE RJ45 + 2 HA/MGMT, 8 GE SFP, 4 SFP+ dont 2 FortiLink ; conso moyenne 101,9 W / max 118,9 W ; profondeur 342 mm d'après une fiche revendeur. Numérotation exacte des SFP non vérifiée. Double alimentation non débrochable. Façade blanche/gris clair.",
+    "role": "firewall"
   },
   {
     "key": "netgear-gs752tp",

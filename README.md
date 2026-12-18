@@ -14,7 +14,7 @@ existante.
 |---|---|
 | **Élévation 2D** | Faces avant et arrière côte à côte, glisser-déposer depuis le catalogue, déplacement à la souris, contrôle des chevauchements, photo en calque semi-transparent. |
 | **Vue 3D** | Caméra orbitale, façades détaillées (ports, baies disque, aérations, écrans), cordons routés dans les guides latéraux, panneaux latéraux, mode « sortir l'appareil ». |
-| **Catalogue** | 65 modèles avec façades avant/arrière dessinées : 21 génériques (routeur, pare-feu, switches, brassage, serveurs, NAS, KVM, onduleurs, PDU, passifs) et 44 références du marché (Dell PowerEdge R610 → R760, HPE ProLiant DL360/DL380, Lenovo, Supermicro, Cisco Catalyst/Nexus, Ubiquiti UniFi, Aruba, Juniper, MikroTik, Fortinet, Netgear, Synology, QNAP, APC, Eaton). Recherche, filtre par marque et par catégorie, vignette de chaque façade. |
+| **Catalogue** | 134 modèles avec façades avant/arrière dessinées : 21 génériques (routeur, pare-feu, switches, brassage, serveurs, NAS, KVM, onduleurs, PDU, passifs) et 113 références du marché (Dell PowerEdge R240 → R760, HPE ProLiant, Lenovo, Fujitsu, Supermicro, Cisco Catalyst/Nexus/ISR/UCS/Firepower, Ubiquiti UniFi, Aruba, Juniper, MikroTik, Dell, TP-Link, Netgear, Fortinet FortiGate séries E et F, Palo Alto, Sophos, Stormshield, Netgate, WatchGuard, Synology, QNAP, PowerVault, APC, Eaton, Aten). Recherche, filtre par marque et par catégorie, vignette de chaque façade. |
 | **Câblage** | Clic sur deux ports pour relier, compatibilité des connecteurs vérifiée, longueur commerciale calculée d'après le cheminement, **proposition automatique d'un câblage propre**. |
 | **Réseau & VLAN** | VLAN (ID, nom, sous-réseau, couleur), mode accès/trunk par port, matrice VLAN × équipement, schéma logique par couches, export Graphviz. |
 | **Contrôles** | VLAN incohérents de part et d'autre d'un lien, VLAN non déclarés, alimentations non branchées ou non redondantes, charge des PDU et onduleurs, ports d'administration oubliés. |
@@ -55,9 +55,9 @@ avant d'appliquer. Une photo prise bien de face, porte ouverte, donne de loin le
 cargo run --release
 ```
 
-- Le projet de démonstration s'ouvre au démarrage ; `Fichier › Nouveau` pour partir d'une baie vide.
-- `rackplan.exe mon-projet.rackplan.json` ouvre un fichier ; `--tab 3d|cablage|reseau|etiquettes|photo` choisit
-  l'onglet initial.
+- Le projet de démonstration s'ouvre au démarrage ; menu ☰ › Nouveau projet pour partir d'une baie vide.
+- `RackPlan.exe mon-projet.rackplan.json` ouvre un fichier ; `--tab 3d|cablage|reseau|etiquettes|photo` choisit
+  l'onglet initial ; `--no-splash` saute l'écran d'ouverture.
 - Raccourcis : `Ctrl+Z` / `Ctrl+Y` annuler/rétablir, `Ctrl+S` enregistrer, `Suppr` retirer la sélection,
   `Échap` annuler un câblage en cours.
 - Double-clic sur un modèle du catalogue : pose au premier U libre en partant du haut.

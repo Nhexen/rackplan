@@ -1,0 +1,2353 @@
+[
+  {
+    "key": "cisco-c9200-48p",
+    "brand": "Cisco",
+    "model": "Catalyst C9200-48P",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 350,
+    "power_w": 120,
+    "colors": {
+      "panel": "#c4c9ce",
+      "body": "#8c9197"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 3,
+        "fill": "#049fd9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "Mgmt"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 35,
+        "color": "#ffaa00"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Gi1/0/{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "rect",
+        "x": 420,
+        "y": 6,
+        "w": 40,
+        "h": 36,
+        "fill": "#aeb3b9",
+        "stroke": "#8c9197"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 424,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 14,
+        "h": 11,
+        "name": "Gi1/1/{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 54,
+        "y": 5,
+        "text": "Catalyst 9200",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 230,
+        "y": 3.2,
+        "w": 90,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 330,
+        "y": 3.2,
+        "w": 90,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html"
+    ],
+    "notes": "Profondeur châssis 350 mm, alims modulaires (PWR-C6-1KWAC) et module uplink C9200-NM-4G/4X d'après la datasheet. Module dessiné avec 4 SFP (Gi1/1/1-4). Couleur (gris clair, liseré bleu Cisco), conso typique (~120 W hors PoE) et positions estimées."
+  },
+  {
+    "key": "cisco-c9300-24t",
+    "brand": "Cisco",
+    "model": "Catalyst C9300-24T",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 445,
+    "power_w": 95,
+    "colors": {
+      "panel": "#c4c9ce",
+      "body": "#8c9197"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 3,
+        "fill": "#049fd9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "Mgmt"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 35,
+        "color": "#ffaa00"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 60,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Gi1/0/{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "rect",
+        "x": 300,
+        "y": 6,
+        "w": 150,
+        "h": 36,
+        "fill": "#aeb3b9",
+        "stroke": "#8c9197"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 310,
+        "y": 8.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "Te1/1/{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 60,
+        "y": 5,
+        "text": "Catalyst 9300",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 230,
+        "y": 3.2,
+        "w": 90,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 330,
+        "y": 3.2,
+        "w": 90,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/nb-06-cat9200-ser-data-sheet-cte-en.html"
+    ],
+    "notes": "Datasheet 9300 non consultée (seule la 9200 l'a été). 24 × GbE + module uplink C9300-NM-8X (8 SFP+, Te1/1/1-8) supposé ; profondeur, conso et couleur estimées (le 9300-48P existant est gris foncé, ici gris clair à vérifier)."
+  },
+  {
+    "key": "cisco-c9500-48y4c",
+    "brand": "Cisco",
+    "model": "Catalyst C9500-48Y4C",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 547,
+    "power_w": 350,
+    "colors": {
+      "panel": "#c4c9ce",
+      "body": "#8c9197"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 3,
+        "fill": "#049fd9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "Mgmt"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 38,
+        "y": 8.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15.5,
+        "pitch_y": 16,
+        "w": 13.5,
+        "h": 11,
+        "name": "Twe1/0/{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "qsfp",
+        "x": 414,
+        "y": 8.2,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 24,
+        "pitch_y": 18,
+        "w": 21,
+        "h": 11.5,
+        "name": "Hu1/0/{n}",
+        "first": 49,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "led",
+        "x": 24,
+        "y": 35,
+        "color": "#33dd55"
+      },
+      {
+        "t": "text",
+        "x": 38,
+        "y": 5,
+        "text": "Catalyst 9500",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 210,
+        "y": 3.2,
+        "w": 100,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 320,
+        "y": 3.2,
+        "w": 100,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9500-series-switches/nb-06-cat9500-ser-data-sheet-cte-en.html"
+    ],
+    "notes": "Datasheet : 48 × SFP28 (1/10/25G) + 4 × QSFP28 (Hu1/0/49-52), 2 alims modulaires 1+1, mgmt RJ-45 ; profondeur 547 mm (lecture du tableau incertaine). Conso typique et couleur estimées ; géométrie ports estimée."
+  },
+  {
+    "key": "cisco-isr4331",
+    "brand": "Cisco",
+    "model": "ISR 4331",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 438,
+    "power_w": 60,
+    "colors": {
+      "panel": "#b9bec4",
+      "body": "#8c9197"
+    },
+    "role": "router",
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 3,
+        "fill": "#049fd9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "Aux"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 60,
+        "y": 7.7,
+        "cols": 3,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Gi0/0/{n}",
+        "first": 0
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 60,
+        "y": 24.7,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "Gi0/0/{n}-SFP",
+        "first": 0
+      },
+      {
+        "t": "rect",
+        "x": 130,
+        "y": 5,
+        "w": 110,
+        "h": 34,
+        "fill": "#9da3a9",
+        "stroke": "#7a7f85"
+      },
+      {
+        "t": "rect",
+        "x": 250,
+        "y": 5,
+        "w": 110,
+        "h": 34,
+        "fill": "#9da3a9",
+        "stroke": "#7a7f85"
+      },
+      {
+        "t": "rect",
+        "x": 370,
+        "y": 5,
+        "w": 90,
+        "h": 34,
+        "fill": "#9da3a9",
+        "stroke": "#7a7f85"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      },
+      {
+        "t": "text",
+        "x": 130,
+        "y": 3.6,
+        "text": "NIM 1       NIM 2       SM-X",
+        "size": 2.5
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://www.cisco.com/c/en/us/products/collateral/routers/4000-series-integrated-services-routers-isr/data_sheet-c78-732542.html"
+    ],
+    "notes": "Datasheet : 1U, profondeur 438 mm, 250 W max, alim interne, 2 NIM + 1 SM-X, console RJ-45/USB/Aux. 3 GE RJ-45 (Gi0/0/0-2) + 2 SFP combo dessinés ; l'arrangement exact des ports et la couleur (gris clair) sont estimés ; conso typique ~60 W estimée. Les ports console sont dessinés kind console (Aux aussi)."
+  },
+  {
+    "key": "cisco-cbs350-24p-4g",
+    "brand": "Cisco",
+    "model": "Business CBS350-24P-4G",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 330,
+    "power_w": 45,
+    "colors": {
+      "panel": "#3f4247",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 20,
+        "color": "#ffaa00"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "GE{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 300,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "GE{n}",
+        "first": 25,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 58,
+        "y": 5,
+        "text": "CBS350",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune source consultée : données issues de connaissances générales (24 GE PoE+ GE1-24 + 4 SFP GE25-28, alim interne, ~195 W PoE). Profondeur, conso et couleur de façade (gris foncé) estimées, à vérifier."
+  },
+  {
+    "key": "cisco-cbs350-48p-4x",
+    "brand": "Cisco",
+    "model": "Business CBS350-48P-4X",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 330,
+    "power_w": 70,
+    "colors": {
+      "panel": "#3f4247",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 20,
+        "color": "#ffaa00"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 52,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "GE{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 424,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 14,
+        "h": 11,
+        "name": "XG{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 52,
+        "y": 5,
+        "text": "CBS350",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune source consultée : 48 GE PoE+ (GE1-48) + 4 SFP+ (XG1-4). Profondeur, conso et couleur (gris foncé) estimées, à vérifier."
+  },
+  {
+    "key": "aruba-cx6100-24g",
+    "brand": "HPE Aruba",
+    "model": "CX 6100 24G 4SFP+ (JL679A)",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 250,
+    "power_w": 30,
+    "colors": {
+      "panel": "#dfe1e3",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2.5,
+        "fill": "#ff8300"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "1/1/{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 300,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "1/1/{n}",
+        "first": 25,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 58,
+        "y": 5,
+        "text": "CX 6100",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune source consultée (arubanetworks.com refusé en 403) : 24 × GbE + 4 SFP+ (1/1/25-28), alim interne fixe. Profondeur, conso et couleur (gris clair, accent orange) estimées. Port USB-C console non représenté."
+  },
+  {
+    "key": "aruba-cx6300m-48g",
+    "brand": "HPE Aruba",
+    "model": "CX 6300M 48G 4SFP56 (JL663A)",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 450,
+    "power_w": 90,
+    "colors": {
+      "panel": "#dfe1e3",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2.5,
+        "fill": "#ff8300"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "OOBM"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "1/1/{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 424,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 14,
+        "h": 11,
+        "name": "1/1/{n}",
+        "first": 49,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 54,
+        "y": 5,
+        "text": "CX 6300M",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 230,
+        "y": 3.2,
+        "w": 90,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 330,
+        "y": 3.2,
+        "w": 90,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune source consultée : 48 × GbE + 4 × SFP56 (1/1/49-52), 2 alims modulaires, ports OOBM/console. Profondeur (~450 mm), conso et couleur estimées."
+  },
+  {
+    "key": "aruba-2930f-24g",
+    "brand": "HPE Aruba",
+    "model": "2930F 24G 4SFP+ (JL259A)",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 305,
+    "power_w": 35,
+    "colors": {
+      "panel": "#3a3d42",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2.5,
+        "fill": "#ff8300"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 300,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "{n}",
+        "first": 25,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 58,
+        "y": 5,
+        "text": "Aruba 2930F",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune source consultée ; même gabarit et couleur que la 2930F-48G déjà au catalogue (gris foncé). 24 GbE (1-24) + 4 SFP+ (25-28). Conso et profondeur estimées."
+  },
+  {
+    "key": "aruba-2530-24g",
+    "brand": "HPE Aruba",
+    "model": "2530-24G (J9776A)",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 250,
+    "power_w": 30,
+    "colors": {
+      "panel": "#c4c8cc",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "text",
+        "x": 58,
+        "y": 5,
+        "text": "Aruba 2530",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune source consultée : 24 ports dont 4 double personnalité (RJ-45/SFP) non dessinés en SFP. Alim interne, profondeur, conso et couleur (gris clair) estimées."
+  },
+  {
+    "key": "ubnt-usw-24",
+    "brand": "Ubiquiti",
+    "model": "UniFi Switch 24 (USW-24)",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 200,
+    "power_w": 15,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Port {n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 300,
+        "y": 15.7,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP {n}",
+        "first": 25
+      },
+      {
+        "t": "text",
+        "x": 58,
+        "y": 5,
+        "text": "UniFi Switch 24",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://techspecs.ui.com/unifi/switching/usw-24"
+    ],
+    "notes": "Techspecs : 442 × 200 × 44 mm, 25 W max, alim interne 36 W ; la page cite 24 RJ-45 + 1 GbE + 2 SFP ; dessinés : 24 RJ-45 + 2 SFP (Port 25-26). Couleur façade non listée (argent UniFi par analogie), conso typique estimée."
+  },
+  {
+    "key": "ubnt-usw-pro-max-24-poe",
+    "brand": "Ubiquiti",
+    "model": "UniFi Switch Pro Max 24 PoE",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 325,
+    "power_w": 60,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "rect",
+        "x": 22,
+        "y": 8,
+        "w": 36,
+        "h": 26,
+        "fill": "#1a1a1a",
+        "stroke": "#8a8d92"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 70,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Port {n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 300,
+        "y": 15.7,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ {n}",
+        "first": 25
+      },
+      {
+        "t": "text",
+        "x": 70,
+        "y": 5,
+        "text": "Pro Max 24 PoE",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://techspecs.ui.com/unifi/switching/usw-pro-max-24-poe"
+    ],
+    "notes": "Techspecs : 16 GbE (8 PoE+, 8 PoE++) + 8 × 2,5 GbE PoE++ + 2 SFP+, 325 mm, 450 W max / 50 W hors PoE (typique estimé 60), alim interne 550 W. Port 17-24 = 2,5G. Petit écran à gauche supposé ; couleur argent par analogie (non listée)."
+  },
+  {
+    "key": "ubnt-usw-pro-max-48-poe",
+    "brand": "Ubiquiti",
+    "model": "UniFi Switch Pro Max 48 PoE",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 400,
+    "power_w": 100,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "rect",
+        "x": 22,
+        "y": 8,
+        "w": 30,
+        "h": 26,
+        "fill": "#1a1a1a",
+        "stroke": "#8a8d92"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Port {n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 424,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 14,
+        "h": 11,
+        "name": "SFP+ {n}",
+        "first": 49,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 58,
+        "y": 5,
+        "text": "Pro Max 48 PoE",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://techspecs.ui.com/unifi/switching/usw-pro-max-48-poe"
+    ],
+    "notes": "Techspecs : 32 GbE + 16 × 2,5 GbE (PoE+/PoE++) + 4 SFP+, 400 mm, 820 W max / 100 W hors PoE, alim interne 870 W + entrée RPS DC non dessinée. Port 33-48 = 2,5G d'après l'ordre supposé. Couleur argent par analogie."
+  },
+  {
+    "key": "ubnt-udm-pro-max",
+    "brand": "Ubiquiti",
+    "model": "UniFi Dream Machine Pro Max (UDM-Pro-Max)",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 285.6,
+    "power_w": 35,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "role": "router",
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 5,
+        "w": 100,
+        "h": 34,
+        "cols": 2,
+        "rows": 1,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "lcd",
+        "x": 135,
+        "y": 8,
+        "w": 40,
+        "h": 28
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 200,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Port {n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 274,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Port 9"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 300,
+        "y": 8,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ 10"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 300,
+        "y": 24,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ 11"
+      },
+      {
+        "t": "led",
+        "x": 190,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "text",
+        "x": 200,
+        "y": 40,
+        "text": "UDM-Pro-Max",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://techspecs.ui.com/unifi/cloud-gateways/udm-pro-max"
+    ],
+    "notes": "Techspecs : 8 × GbE + 1 × 2,5 GbE (WAN) + 2 × SFP+, 2 baies 3,5\" NVR, 285,6 mm, 60 W max (typique estimé 35), alim interne 100 W. Même gabarit que l'UDM-Pro du catalogue. Couleur non listée (argent par analogie)."
+  },
+  {
+    "key": "ubnt-uxg-enterprise",
+    "brand": "Ubiquiti",
+    "model": "UniFi Next-Gen Gateway Enterprise (UXG-Enterprise)",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 325,
+    "power_w": 40,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "role": "router",
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "rect",
+        "x": 22,
+        "y": 8,
+        "w": 30,
+        "h": 26,
+        "fill": "#1a1a1a",
+        "stroke": "#8a8d92"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 100,
+        "y": 15.7,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "Port {n}"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 150,
+        "y": 16.7,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ {n}",
+        "first": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 200,
+        "y": 16.7,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP28 {n}",
+        "first": 5
+      },
+      {
+        "t": "led",
+        "x": 70,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "text",
+        "x": 100,
+        "y": 5,
+        "text": "UXG-Enterprise",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 210,
+        "y": 3.2,
+        "w": 100,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 320,
+        "y": 3.2,
+        "w": 100,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://techspecs.ui.com/unifi/cloud-gateways/uxg-enterprise"
+    ],
+    "notes": "Techspecs : 2 × 2,5 GbE + 2 × SFP+ + 2 × SFP28, 325 mm, 82 W max (typique estimé 40), 2 alims CRPS 150 W hot-swap. Numérotation des ports (Port 1-2, SFP+ 3-4, SFP28 5-6) et écran supposés ; couleur argent par analogie."
+  },
+  {
+    "key": "ubnt-usw-pro-aggregation",
+    "brand": "Ubiquiti",
+    "model": "UniFi Switch Pro Aggregation (USW-Pro-Aggregation)",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 325,
+    "power_w": 50,
+    "colors": {
+      "panel": "#c9cdd2",
+      "body": "#9aa0a6"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#b5bac0"
+      },
+      {
+        "t": "rect",
+        "x": 22,
+        "y": 8,
+        "w": 36,
+        "h": 26,
+        "fill": "#1a1a1a",
+        "stroke": "#8a8d92"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 70,
+        "y": 8.7,
+        "cols": 14,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "SFP+ {n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 330,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 19,
+        "pitch_y": 16,
+        "w": 16,
+        "h": 11,
+        "name": "SFP28 {n}",
+        "first": 29,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 70,
+        "y": 5,
+        "text": "Pro Aggregation",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      },
+      {
+        "t": "rect",
+        "x": 330,
+        "y": 10,
+        "w": 50,
+        "h": 24,
+        "fill": "#7a7f85",
+        "stroke": "#5d6166"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune source consultée : 28 × SFP+ (1-28) + 4 × SFP28 (29-32), alim AC + entrée RPS DC (rect). Profondeur, conso et couleur (argent) estimées."
+  },
+  {
+    "key": "mikrotik-crs328-24p-4s-rm",
+    "brand": "MikroTik",
+    "model": "CRS328-24P-4S+RM",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 300,
+    "power_w": 80,
+    "colors": {
+      "panel": "#d9dcdf",
+      "body": "#a0a4a8"
+    },
+    "front": [
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "ether{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 300,
+        "y": 15.7,
+        "cols": 4,
+        "rows": 1,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "sfp-sfpplus{n}"
+      },
+      {
+        "t": "text",
+        "x": 54,
+        "y": 5,
+        "text": "CRS328-24P-4S+",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://mikrotik.com/product/crs328_24p_4s_rm"
+    ],
+    "notes": "Page produit : 24 GbE PoE + 4 SFP+, 443 × 300 × 44 mm, PSU AC 500 W interne, 494 W max. Conso typique (80 W) estimée ; couleur (argent clair) par analogie avec les autres MikroTik du catalogue."
+  },
+  {
+    "key": "mikrotik-crs317-1g-16s-rm",
+    "brand": "MikroTik",
+    "model": "CRS317-1G-16S+RM",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 224,
+    "power_w": 25,
+    "colors": {
+      "panel": "#d9dcdf",
+      "body": "#a0a4a8"
+    },
+    "front": [
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "ether1"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 70,
+        "y": 8.7,
+        "cols": 8,
+        "rows": 2,
+        "pitch_x": 19,
+        "pitch_y": 16,
+        "w": 15,
+        "h": 11,
+        "name": "sfp-sfpplus{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 70,
+        "y": 5,
+        "text": "CRS317-1G-16S+",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://mikrotik.com/product/crs317_1g_16s_rm"
+    ],
+    "notes": "Page produit : 16 SFP+ + 1 GbE + console RJ-45, 443 × 224 × 44 mm, 44 W max, 2 alims redondantes AC. Conso typique (25 W) et couleur estimées. Le port 'ether1' est dessiné en kind rj45."
+  },
+  {
+    "key": "mikrotik-ccr2116-12g-4s",
+    "brand": "MikroTik",
+    "model": "CCR2116-12G-4S+",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 300,
+    "power_w": 45,
+    "colors": {
+      "panel": "#d9dcdf",
+      "body": "#a0a4a8"
+    },
+    "role": "router",
+    "front": [
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "cols": 6,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "ether{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 220,
+        "y": 15.7,
+        "cols": 4,
+        "rows": 1,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "sfp-sfpplus{n}"
+      },
+      {
+        "t": "text",
+        "x": 54,
+        "y": 5,
+        "text": "CCR2116-12G-4S+",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune donnée vérifiée (page produit introuvable, 404) : 12 GbE + 4 SFP+ + console, 2 alims. Profondeur, conso et couleur estimées ; un éventuel port de gestion supplémentaire n'est pas dessiné."
+  },
+  {
+    "key": "dell-powerswitch-s5248f-on",
+    "brand": "Dell",
+    "model": "PowerSwitch S5248F-ON",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 450,
+    "power_w": 250,
+    "colors": {
+      "panel": "#b5b9be",
+      "body": "#8a8d92"
+    },
+    "role": "core-switch",
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#007db8"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 22,
+        "y": 8.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 13,
+        "h": 11,
+        "name": "Eth 1/1/{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "qsfp",
+        "x": 390,
+        "y": 8.2,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 24,
+        "pitch_y": 18,
+        "w": 21,
+        "h": 11.5,
+        "name": "Eth 1/1/{n}",
+        "first": 49,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "qsfp",
+        "x": 442,
+        "y": 8.2,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 24,
+        "pitch_y": 18,
+        "w": 21,
+        "h": 11.5,
+        "name": "Eth 1/1/{n}",
+        "first": 53,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "led",
+        "x": 24,
+        "y": 38,
+        "color": "#33dd55"
+      },
+      {
+        "t": "text",
+        "x": 22,
+        "y": 5,
+        "text": "S5248F-ON",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 60,
+        "y": 6,
+        "w": 150,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 30,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 30,
+        "y": 24,
+        "w": 12,
+        "h": 13,
+        "name": "Mgmt"
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 95,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 355,
+        "y": 3.2,
+        "w": 95,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune source consultée : 48 SFP28 (1/10/25G, Eth 1/1/1-48) + 4 QSFP28 (49-52) + 2 QSFP28-DD (53-54), 2 alims. Profondeur, conso, couleur (argent) et emplacement mgmt/console (arrière) estimés."
+  },
+  {
+    "key": "juniper-ex3400-48p",
+    "brand": "Juniper",
+    "model": "EX3400-48P",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 390,
+    "power_w": 150,
+    "colors": {
+      "panel": "#4a4e54",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2,
+        "fill": "#84b135"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 23,
+        "w": 12,
+        "h": 13,
+        "name": "me0"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 30,
+        "color": "#33dd55"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "ge-0/0/{n}",
+        "first": 0,
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 424,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 14,
+        "h": 11,
+        "name": "xe-0/2/{n}",
+        "first": 0,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 54,
+        "y": 5,
+        "text": "EX3400",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 230,
+        "y": 3.2,
+        "w": 90,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 330,
+        "y": 3.2,
+        "w": 90,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune source consultée : 48 × GbE PoE+ (ge-0/0/0-47) + 4 SFP+ (xe-0/2/0-3) ; les 2 QSFP+ (et-0/1/x) ne sont pas dessinés faute de place. Profondeur, conso et couleur (gris foncé) estimées ; ordre de numérotation haut/bas incertain."
+  },
+  {
+    "key": "tplink-omada-sg3428",
+    "brand": "TP-Link",
+    "model": "Omada JetStream SG3428",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 220,
+    "power_w": 20,
+    "colors": {
+      "panel": "#2b2d30",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "1/0/{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 300,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "1/0/{n}",
+        "first": 25,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 54,
+        "y": 5,
+        "text": "JetStream SG3428",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune source consultée (page tp-link.com introuvable, 404) : 24 GbE (1/0/1-24) + 4 SFP (1/0/25-28), alim interne. Profondeur, conso et couleur (noir) estimées."
+  },
+  {
+    "key": "netgear-gs728tp",
+    "brand": "Netgear",
+    "model": "ProSAFE GS728TP",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 260,
+    "power_w": 45,
+    "colors": {
+      "panel": "#4a4d52",
+      "body": "#8a8d92"
+    },
+    "front": [
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "led",
+        "x": 40,
+        "y": 12,
+        "color": "#33dd55"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 54,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "g{n}",
+        "numbering": "odd-top",
+        "group_every": 12,
+        "group_gap": 4
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 300,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "g{n}",
+        "first": 25,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 54,
+        "y": 5,
+        "text": "GS728TP",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [],
+    "notes": "Aucune source consultée : 24 GbE PoE+ (g1-g24) + 4 SFP (g25-g28), alim interne. Profondeur, conso et couleur (gris foncé comme le GS752TP du catalogue) estimées."
+  }
+]

@@ -63,12 +63,15 @@ pub struct View2d {
     pub photo_alpha: u8,
     /// Appareil en cours de déplacement + décalage de prise (U).
     pub drag: Option<(Id, f32)>,
+    /// Appareil qui vient d'être posé (instant de la pose), pour l'animation.
+    pub flash: Option<(Id, f64)>,
 }
 
 impl Default for View2d {
     fn default() -> Self {
         Self {
             zoom: 1.0,
+            flash: None,
             show_cables: true,
             show_power: false,
             show_photo: false,
@@ -97,6 +100,13 @@ pub struct App {
     pub palette_cat: Option<Category>,
     status: String,
     status_time: f64,
+    toasts: Vec<ui::fx::Toast>,
+    logo: Option<egui::TextureHandle>,
+    /// Écran d'ouverture encore affiché.
+    splash: bool,
+    last_tab: Tab,
+    tab_since: f64,
+    intro_3d: Option<f64>,
     undo: Vec<String>,
     redo: Vec<String>,
 }
@@ -108,9 +118,12 @@ impl App {
         let args: Vec<String> = std::env::args().skip(1).collect();
         let mut tab = Tab::Rack;
         let mut file = None;
+        let mut splash = true;
         let mut it = args.iter();
         while let Some(a) = it.next() {
-            if a == "--tab" {
+            if a == "--no-splash" {
+                splash = false;
+            } else if a == "--tab" {
                 tab = match it.next().map(String::as_str) {
                     Some("3d") => Tab::View3d,
                     Some("cablage") => Tab::Cabling,
@@ -167,6 +180,12 @@ impl App {
             palette_cat: None,
             status,
             status_time: 0.0,
+            toasts: Vec::new(),
+            logo: ui::fx::load_logo(&cc.egui_ctx),
+            splash,
+            last_tab: tab,
+            tab_since: 0.0,
+            intro_3d: None,
             undo: Vec::new(),
             redo: Vec::new(),
         }
@@ -174,6 +193,7 @@ impl App {
 
     pub fn notify(&mut self, msg: impl Into<String>) {
         self.status = msg.into();
+        self.toasts.push(ui::fx::Toast::new(self.status.clone()));
         self.status_time = 0.0;
     }
 
@@ -400,18 +420,34 @@ impl App {
     /// Rail de navigation à icônes (gauche).
     fn nav_rail(&mut self, ui: &mut egui::Ui) {
         ui.vertical_centered(|ui| {
-            ui.add_space(6.0);
-            ui.label(
-                RichText::new(icon::HARD_DRIVES)
-                    .size(24.0)
-                    .color(theme::ACCENT),
-            );
+            ui.add_space(4.0);
+            if let Some(logo) = &self.logo {
+                ui.add(egui::Image::new(logo).fit_to_exact_size(egui::vec2(32.0, 32.0)))
+                    .on_hover_text(format!("RackPlan {}", env!("CARGO_PKG_VERSION")));
+            }
             ui.add_space(14.0);
+            let mut selected_y = None;
             for t in Tab::ALL {
-                if theme::icon_button(ui, t.icon(), t.label(), self.tab == t).clicked() {
+                let r = theme::icon_button(ui, t.icon(), t.label(), self.tab == t);
+                if r.clicked() {
                     self.tab = t;
                 }
+                if self.tab == t {
+                    selected_y = Some(r.rect.center().y);
+                }
                 ui.add_space(4.0);
+            }
+            // Repère de l'onglet actif, qui glisse d'un onglet à l'autre.
+            if let Some(y) = selected_y {
+                let y = ui
+                    .ctx()
+                    .animate_value_with_time(egui::Id::unique("rail_marker"), y, 0.18);
+                let x = ui.max_rect().left();
+                ui.painter().rect_filled(
+                    egui::Rect::from_center_size(egui::pos2(x + 1.5, y), egui::vec2(3.0, 20.0)),
+                    2.0,
+                    theme::ACCENT,
+                );
             }
         });
     }
@@ -566,6 +602,16 @@ impl App {
                     || m.key.contains(&filter)
             })
             .collect();
+        let mut models = models;
+        let cat_rank = |c: Category| Category::ALL.iter().position(|x| *x == c).unwrap_or(99);
+        models.sort_by_key(|m| {
+            (
+                cat_rank(m.category),
+                m.brand != catalog::GENERIC,
+                m.brand,
+                m.name,
+            )
+        });
         ui.label(
             RichText::new(format!("{} modèles", models.len()))
                 .small()
@@ -574,27 +620,76 @@ impl App {
         egui::ScrollArea::vertical()
             .auto_shrink([false, false])
             .show(ui, |ui| {
+                let mut last_cat = None;
                 for m in models {
+                    if last_cat != Some(m.category) {
+                        last_cat = Some(m.category);
+                        ui.add_space(6.0);
+                        ui.horizontal(|ui| {
+                            ui.label(
+                                RichText::new(theme::category_icon(m.category))
+                                    .color(theme::ACCENT),
+                            );
+                            ui.label(
+                                RichText::new(m.category.label().to_uppercase())
+                                    .size(11.0)
+                                    .strong()
+                                    .color(theme::TEXT_3),
+                            );
+                        });
+                    }
                     let id = egui::Id::unique(("palette", m.key));
-                    let r =
-                        ui.dnd_drag_source(id, DragPayload::Model(m.key), |ui| model_card(ui, m));
-                    let resp = r.response.on_hover_ui(|ui| {
-                        ui.label(RichText::new(m.name).strong());
-                        if m.vendor_hint != m.name && !m.vendor_hint.is_empty() {
-                            ui.label(RichText::new(m.vendor_hint).small().color(theme::TEXT_2));
+                    // Source de glisser maison : la carte reste en place (egui la ferait
+                    // flotter sous le curseur et masquer la baie), seule une pastille suit.
+                    let dragging = ui.ctx().is_being_dragged(id);
+                    let card = ui
+                        .scope(|ui| {
+                            if dragging {
+                                ui.multiply_opacity(0.35);
+                            }
+                            model_card(ui, m);
+                        })
+                        .response;
+                    let resp = ui.interact(card.rect, id, egui::Sense::click_and_drag());
+                    let hov = ui.ctx().animate_bool_with_time(
+                        id.with("hov"),
+                        resp.hovered() && !dragging,
+                        0.15,
+                    );
+                    if hov > 0.0 {
+                        ui.painter().rect_stroke(
+                            card.rect,
+                            8.0,
+                            egui::Stroke::new(1.0 + hov, theme::ACCENT.gamma_multiply(hov)),
+                            egui::StrokeKind::Inside,
+                        );
+                    }
+                    if dragging {
+                        egui::DragAndDrop::set_payload(ui.ctx(), DragPayload::Model(m.key));
+                        ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
+                        if let Some(p) = ui.ctx().pointer_interact_pos() {
+                            drag_pill(ui.ctx(), p, m);
                         }
-                        ui.label(format!(
-                            "{} · {}U · profondeur {} mm · {} ports · ~{} W",
-                            m.category.label(),
-                            m.height_u,
-                            m.depth_mm,
-                            m.ports.len(),
-                            m.power_w
-                        ));
-                        if !m.notes.is_empty() {
-                            ui.label(RichText::new(m.notes).small().color(theme::TEXT_3));
-                        }
-                    });
+                    }
+                    let resp = resp
+                        .on_hover_cursor(egui::CursorIcon::Grab)
+                        .on_hover_ui(|ui| {
+                            ui.label(RichText::new(m.name).strong());
+                            if !m.name.contains(m.vendor_hint) && !m.vendor_hint.is_empty() {
+                                ui.label(RichText::new(m.vendor_hint).small().color(theme::TEXT_2));
+                            }
+                            ui.label(format!(
+                                "{} · {}U · profondeur {} mm · {} ports · ~{} W",
+                                m.category.label(),
+                                m.height_u,
+                                m.depth_mm,
+                                m.ports.len(),
+                                m.power_w
+                            ));
+                            if !m.notes.is_empty() {
+                                ui.label(RichText::new(m.notes).small().color(theme::TEXT_3));
+                            }
+                        });
                     if resp.double_clicked() {
                         let free = self
                             .project
@@ -767,6 +862,28 @@ impl App {
     }
 }
 
+/// Pastille qui suit le curseur pendant un glisser depuis le catalogue,
+/// décalée pour laisser voir l'emplacement visé.
+fn drag_pill(ctx: &egui::Context, p: egui::Pos2, m: &'static catalog::DeviceModel) {
+    egui::Area::new(egui::Id::unique("drag_pill"))
+        .order(egui::Order::Tooltip)
+        .fixed_pos(p + egui::vec2(18.0, 14.0))
+        .interactable(false)
+        .show(ctx, |ui| {
+            theme::floating_frame().show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new(theme::category_icon(m.category)).color(theme::ACCENT));
+                    ui.label(RichText::new(m.name).color(theme::TEXT));
+                    ui.label(
+                        RichText::new(format!("{}U", m.height_u))
+                            .monospace()
+                            .color(theme::ACCENT),
+                    );
+                });
+            });
+        });
+}
+
 /// Carte d'un modèle : vignette de façade dessinée + nom + caractéristiques.
 fn model_card(ui: &mut egui::Ui, m: &'static catalog::DeviceModel) {
     egui::Frame::new()
@@ -775,6 +892,8 @@ fn model_card(ui: &mut egui::Ui, m: &'static catalog::DeviceModel) {
         .inner_margin(egui::Margin::same(8))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
+            ui.spacing_mut().interact_size.y = 14.0;
+            ui.spacing_mut().item_spacing.y = 2.0;
             let w = ui.available_width();
             let scale = w / catalog::PANEL_W;
             let h = m.face_height() * scale;
@@ -795,8 +914,10 @@ fn model_card(ui: &mut egui::Ui, m: &'static catalog::DeviceModel) {
                 },
             );
             ui.add_space(2.0);
+            let generic = m.brand == catalog::GENERIC;
             ui.horizontal(|ui| {
-                ui.label(RichText::new(m.name).color(theme::TEXT).size(12.5));
+                let title = if generic { m.name } else { m.vendor_hint };
+                ui.label(RichText::new(title).color(theme::TEXT).size(12.5));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.label(
                         RichText::new(format!("{}U", m.height_u))
@@ -804,6 +925,25 @@ fn model_card(ui: &mut egui::Ui, m: &'static catalog::DeviceModel) {
                             .color(theme::ACCENT),
                     );
                 });
+            });
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = 6.0;
+                let brand_col = if generic {
+                    theme::TEXT_3
+                } else {
+                    theme::TEXT_2
+                };
+                ui.label(RichText::new(m.brand).size(11.0).color(brand_col).strong());
+                ui.label(
+                    RichText::new(format!(
+                        "· {:.0} mm · ~{:.0} W · {} ports",
+                        m.depth_mm,
+                        m.power_w,
+                        m.ports.len()
+                    ))
+                    .size(11.0)
+                    .color(theme::TEXT_3),
+                );
             });
         });
 }
@@ -823,6 +963,38 @@ fn sanitize(s: &str) -> String {
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = &ui.ctx().clone();
+        let now = ctx.input(|i| i.time);
+        if self.splash {
+            if ctx.input(|i| i.pointer.any_click() || i.key_pressed(Key::Escape)) && now < 1.6 {
+                // Clic : on saute à la fin de l'animation.
+                self.splash = false;
+            } else {
+                self.splash = ui::fx::splash(ctx, self.logo.as_ref(), now as f32);
+            }
+        }
+        if self.tab != self.last_tab {
+            self.last_tab = self.tab;
+            self.tab_since = now;
+            if self.tab == Tab::View3d && self.intro_3d.is_none() {
+                self.intro_3d = Some(now);
+            }
+        }
+        // Première entrée en vue 3D : la caméra pivote jusqu'à sa position.
+        if let Some(t0) = self.intro_3d
+            && self.tab == Tab::View3d
+        {
+            let p = ((now - t0) as f32 / 1.1).min(1.0);
+            if p < 1.0 {
+                let def = view3d::Camera::default();
+                let e = ui::fx::ease_out(p);
+                self.v3d.cam.yaw = def.yaw - 1.1 * (1.0 - e);
+                self.v3d.cam.pitch = def.pitch + 0.35 * (1.0 - e);
+                self.v3d.cam.dist = def.dist * (1.0 + 0.35 * (1.0 - e));
+                ctx.request_repaint();
+            } else {
+                self.intro_3d = Some(f64::NEG_INFINITY);
+            }
+        }
         self.shortcuts(ctx);
         let title = format!(
             "RackPlan — {}{}",
@@ -867,6 +1039,12 @@ impl eframe::App for App {
             .frame(theme::central_frame())
             .show(ui, |ui| {
                 let area = ui.max_rect();
+                // Fondu à l'entrée dans un onglet.
+                let k = ui::fx::ease_out(((now - self.tab_since) as f32 / 0.22).min(1.0));
+                if k < 1.0 {
+                    ui.multiply_opacity(k);
+                    ctx.request_repaint();
+                }
                 match self.tab {
                     Tab::Rack => {
                         view2d::ui(self, ui);
@@ -882,5 +1060,7 @@ impl eframe::App for App {
                     Tab::Photo => ui::photo_tab::ui(self, ui),
                 }
             });
+        let anchor = ctx.content_rect().right_bottom() - egui::vec2(16.0, 44.0);
+        ui::fx::toasts(ctx, &mut self.toasts, anchor);
     }
 }

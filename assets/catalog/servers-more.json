@@ -1,0 +1,4296 @@
+[
+  {
+    "key": "dell-r240",
+    "brand": "Dell",
+    "model": "PowerEdge R240",
+    "category": "Server",
+    "u": 1,
+    "depth_mm": 596,
+    "power_w": 60,
+    "colors": {
+      "panel": "#b4b7bb",
+      "body": "#6b6e73"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 40.45,
+        "fill": "#b4b7bb"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 12.45,
+        "color": "#e0a030"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 22.23,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 32.0,
+        "color": "#e0a030"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 408,
+        "h": 36.45,
+        "cols": 4,
+        "rows": 1,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "rect",
+        "x": 434,
+        "y": 3,
+        "w": 29,
+        "h": 38.45,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 437,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 452,
+        "y": 12,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "led",
+        "x": 457,
+        "y": 12,
+        "color": "#e0a030"
+      },
+      {
+        "t": "rect",
+        "x": 436,
+        "y": 26,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 450,
+        "y": 26,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 24,
+        "y": 43.0,
+        "text": "PowerEdge R240",
+        "size": 2.6
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 90,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 92,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 155,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 157,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "psu",
+        "x": 398,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 6,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 22,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "iDRAC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 6,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "NIC{n}"
+      }
+    ],
+    "sources": [
+      "https://dl.dell.com/topicspdf/poweredge-r440_owners-manual9_en-us.pdf",
+      "https://www.dell.com/support/manuals/poweredge-r440/per440_ts_pub/technical-specifications"
+    ],
+    "notes": "Serveur d'entree de gamme 14G : 4 x 3,5\" cables (non hot-plug), alimentation unique non redondante (option redondante non modelisee), 2 NIC GbE onboard, iDRAC9 dedie en option (modelise). Positions estimees depuis les photos/cotes constructeur, non mesurees. Profondeur ~596 mm estimee ; liens sources = manuel R440 voisin, pas de document R240 consulte."
+  },
+  {
+    "key": "dell-r340",
+    "brand": "Dell",
+    "model": "PowerEdge R340",
+    "category": "Server",
+    "u": 1,
+    "depth_mm": 596,
+    "power_w": 70,
+    "colors": {
+      "panel": "#b4b7bb",
+      "body": "#6b6e73"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 40.45,
+        "fill": "#b4b7bb"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 12.45,
+        "color": "#e0a030"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 22.23,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 32.0,
+        "color": "#e0a030"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 408,
+        "h": 36.45,
+        "cols": 4,
+        "rows": 1,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "rect",
+        "x": 434,
+        "y": 3,
+        "w": 29,
+        "h": 38.45,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 437,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 452,
+        "y": 12,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "led",
+        "x": 457,
+        "y": 12,
+        "color": "#e0a030"
+      },
+      {
+        "t": "rect",
+        "x": 436,
+        "y": 26,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 450,
+        "y": 26,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 24,
+        "y": 43.0,
+        "text": "PowerEdge R340",
+        "size": 2.6
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 90,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 92,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 155,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 157,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "psu",
+        "x": 336,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 398,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 6,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 22,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "iDRAC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 6,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "NIC{n}"
+      }
+    ],
+    "sources": [
+      "https://dl.dell.com/topicspdf/poweredge-r440_owners-manual9_en-us.pdf",
+      "https://www.dell.com/support/manuals/poweredge-r440/per440_ts_pub/technical-specifications"
+    ],
+    "notes": "14G 1U : 4 x 3,5\" (cables ou hot-plug), 2 alimentations modelisees (version redondante ; la version cablee n'en a qu'une), 2 x GbE + iDRAC9 dedie. Positions estimees depuis les photos/cotes constructeur, non mesurees. Profondeur estimee ; sources = manuel R440 voisin."
+  },
+  {
+    "key": "dell-r440",
+    "brand": "Dell",
+    "model": "PowerEdge R440",
+    "category": "Server",
+    "u": 1,
+    "depth_mm": 715,
+    "power_w": 110,
+    "colors": {
+      "panel": "#b4b7bb",
+      "body": "#6b6e73"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 40.45,
+        "fill": "#b4b7bb"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 12.45,
+        "color": "#e0a030"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 22.23,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 32.0,
+        "color": "#e0a030"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 408,
+        "h": 36.45,
+        "cols": 4,
+        "rows": 1,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "rect",
+        "x": 434,
+        "y": 3,
+        "w": 29,
+        "h": 38.45,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 437,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 452,
+        "y": 12,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "led",
+        "x": 457,
+        "y": 12,
+        "color": "#e0a030"
+      },
+      {
+        "t": "rect",
+        "x": 436,
+        "y": 26,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 450,
+        "y": 26,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 24,
+        "y": 43.0,
+        "text": "PowerEdge R440",
+        "size": 2.6
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 90,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 92,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 155,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 157,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "psu",
+        "x": 336,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 398,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 6,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 22,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "iDRAC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 6,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "NIC{n}"
+      }
+    ],
+    "sources": [
+      "https://dl.dell.com/topicspdf/poweredge-r440_owners-manual9_en-us.pdf",
+      "https://www.dell.com/support/manuals/poweredge-r440/per440_ts_pub/technical-specifications"
+    ],
+    "notes": "14G 1U : variante 4 x 3,5\" hot-plug (existe en 8 x 2,5\" et 10 x 2,5\"). 2 x GbE LOM, iDRAC9 dedie, 2 PSU 550 W. Les 3 emplacements riser sont indicatifs. Positions estimees depuis les photos/cotes constructeur, non mesurees. Profondeur ~715 mm estimee. Bezel LCD/securite en option non dessine ; chassis gris clair, supports noirs."
+  },
+  {
+    "key": "dell-r540",
+    "brand": "Dell",
+    "model": "PowerEdge R540",
+    "category": "Server",
+    "u": 2,
+    "depth_mm": 732,
+    "power_w": 150,
+    "colors": {
+      "panel": "#b4b7bb",
+      "body": "#6b6e73"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 84.9,
+        "fill": "#b4b7bb"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 24.89,
+        "color": "#e0a030"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 44.45,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 64.01,
+        "color": "#e0a030"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 340,
+        "h": 80.9,
+        "cols": 4,
+        "rows": 2,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "rect",
+        "x": 374,
+        "y": 3,
+        "w": 86,
+        "h": 82.9,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 380,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 384,
+        "y": 22,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "lcd",
+        "x": 396,
+        "y": 8,
+        "w": 36,
+        "h": 13
+      },
+      {
+        "t": "rect",
+        "x": 380,
+        "y": 72.9,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 396,
+        "y": 72.9,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 380,
+        "y": 83.9,
+        "text": "PowerEdge R540",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "rect",
+        "x": 100,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 102,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "rect",
+        "x": 175,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 177,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "psu",
+        "x": 312,
+        "y": 46.9,
+        "w": 73,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 386,
+        "y": 46.9,
+        "w": 73,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 48.9,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 64.9,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 48.9,
+        "w": 12,
+        "h": 13,
+        "name": "iDRAC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 48.9,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "NIC{n}"
+      }
+    ],
+    "sources": [
+      "https://dl.dell.com/topicspdf/poweredge-r440_owners-manual9_en-us.pdf",
+      "https://www.dell.com/support/manuals/poweredge-r440/per440_ts_pub/technical-specifications"
+    ],
+    "notes": "14G 2U : 8 x 3,5\" (existe en 12 x 3,5\"). 2 x GbE, iDRAC9, 2 PSU hot-plug. Positions estimees depuis les photos/cotes constructeur, non mesurees. Profondeur ~732 mm estimee."
+  },
+  {
+    "key": "dell-r6515",
+    "brand": "Dell",
+    "model": "PowerEdge R6515",
+    "category": "Server",
+    "u": 1,
+    "depth_mm": 751,
+    "power_w": 220,
+    "colors": {
+      "panel": "#b4b7bb",
+      "body": "#6b6e73"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 40.45,
+        "fill": "#b4b7bb"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 12.45,
+        "color": "#e0a030"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 22.23,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 32.0,
+        "color": "#e0a030"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 220,
+        "h": 36.45,
+        "cols": 10,
+        "rows": 1,
+        "orientation": "vertical"
+      },
+      {
+        "t": "vents",
+        "x": 246,
+        "y": 4,
+        "w": 122,
+        "h": 36.45
+      },
+      {
+        "t": "rect",
+        "x": 374,
+        "y": 3,
+        "w": 86,
+        "h": 38.45,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 380,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 384,
+        "y": 22,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "rect",
+        "x": 380,
+        "y": 28.45,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 396,
+        "y": 28.45,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 380,
+        "y": 39.45,
+        "text": "PowerEdge R6515",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 90,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 92,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 155,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 157,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "psu",
+        "x": 336,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 398,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 6,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 22,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "iDRAC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 6,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "NIC{n}"
+      }
+    ],
+    "sources": [
+      "https://dl.dell.com/topicspdf/poweredge-r440_owners-manual9_en-us.pdf",
+      "https://www.dell.com/support/manuals/poweredge-r440/per440_ts_pub/technical-specifications"
+    ],
+    "notes": "15G AMD EPYC 1U : 10 x 2,5\" (SAS/SATA/NVMe), 2 PSU, LOM 2 x GbE (rNDC), iDRAC9. Positions estimees depuis les photos/cotes constructeur, non mesurees. Profondeur estimee."
+  },
+  {
+    "key": "dell-r7515",
+    "brand": "Dell",
+    "model": "PowerEdge R7515",
+    "category": "Server",
+    "u": 2,
+    "depth_mm": 751,
+    "power_w": 280,
+    "colors": {
+      "panel": "#b4b7bb",
+      "body": "#6b6e73"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 84.9,
+        "fill": "#b4b7bb"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 24.89,
+        "color": "#e0a030"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 44.45,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 64.01,
+        "color": "#e0a030"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 340,
+        "h": 80.9,
+        "cols": 4,
+        "rows": 3,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "rect",
+        "x": 374,
+        "y": 3,
+        "w": 86,
+        "h": 82.9,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 380,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 384,
+        "y": 22,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "lcd",
+        "x": 396,
+        "y": 8,
+        "w": 36,
+        "h": 13
+      },
+      {
+        "t": "rect",
+        "x": 380,
+        "y": 72.9,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 396,
+        "y": 72.9,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 380,
+        "y": 83.9,
+        "text": "PowerEdge R7515",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "rect",
+        "x": 100,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 102,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "rect",
+        "x": 175,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 177,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "psu",
+        "x": 312,
+        "y": 46.9,
+        "w": 73,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 386,
+        "y": 46.9,
+        "w": 73,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 48.9,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 64.9,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 48.9,
+        "w": 12,
+        "h": 13,
+        "name": "iDRAC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 48.9,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "NIC{n}"
+      }
+    ],
+    "sources": [
+      "https://dl.dell.com/topicspdf/poweredge-r440_owners-manual9_en-us.pdf",
+      "https://www.dell.com/support/manuals/poweredge-r440/per440_ts_pub/technical-specifications"
+    ],
+    "notes": "15G AMD EPYC 2U : 12 x 3,5\" (existe en 8 x 3,5\", 24 x 2,5\"). 2 PSU, LOM 2 x GbE, iDRAC9. Positions estimees depuis les photos/cotes constructeur, non mesurees. "
+  },
+  {
+    "key": "dell-r660",
+    "brand": "Dell",
+    "model": "PowerEdge R660",
+    "category": "Server",
+    "u": 1,
+    "depth_mm": 764,
+    "power_w": 260,
+    "colors": {
+      "panel": "#a7aaae",
+      "body": "#6b6e73"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 40.45,
+        "fill": "#a7aaae"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 12.45,
+        "color": "#e0a030"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 22.23,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "led",
+        "x": 8.1,
+        "y": 32.0,
+        "color": "#e0a030"
+      },
+      {
+        "t": "bays",
+        "x": 40,
+        "y": 4,
+        "w": 330,
+        "h": 36.45,
+        "cols": 10,
+        "rows": 1,
+        "orientation": "vertical"
+      },
+      {
+        "t": "vents",
+        "x": 374,
+        "y": 4,
+        "w": 86,
+        "h": 36.45
+      },
+      {
+        "t": "rect",
+        "x": 10,
+        "y": 34,
+        "w": 6,
+        "h": 6,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "text",
+        "x": 380,
+        "y": 38,
+        "text": "PowerEdge R660",
+        "size": 2.8
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 90,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 92,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 155,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 157,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "psu",
+        "x": 336,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 398,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 6,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 22,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "iDRAC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 6,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "NIC{n}"
+      }
+    ],
+    "sources": [
+      "https://dl.dell.com/topicspdf/poweredge-r440_owners-manual9_en-us.pdf",
+      "https://www.dell.com/support/manuals/poweredge-r440/per440_ts_pub/technical-specifications"
+    ],
+    "notes": "16G 1U : 10 x 2,5\" modelise (existe en 8 x 2,5\" et 10 x E3.S). En 16G les panneaux de controle sont dans les oreilles (LED seulement ici). 2 PSU, iDRAC9 dedie, OCP/LOM 2 x GbE supposes. Positions estimees depuis les photos/cotes constructeur, non mesurees. "
+  },
+  {
+    "key": "hpe-dl20-gen10",
+    "brand": "HPE",
+    "model": "ProLiant DL20 Gen10",
+    "category": "Server",
+    "u": 1,
+    "depth_mm": 505,
+    "power_w": 90,
+    "colors": {
+      "panel": "#a9acb0",
+      "body": "#5b5e63"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 40.45,
+        "fill": "#a9acb0"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 300,
+        "h": 36.45,
+        "cols": 4,
+        "rows": 1,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "vents",
+        "x": 330,
+        "y": 4,
+        "w": 70,
+        "h": 36.45
+      },
+      {
+        "t": "rect",
+        "x": 394,
+        "y": 3,
+        "w": 70,
+        "h": 38.45,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 399,
+        "y": 8,
+        "w": 9,
+        "h": 9,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 414,
+        "y": 12,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 422,
+        "y": 12,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "rect",
+        "x": 399,
+        "y": 29.45,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 416,
+        "y": 37.45,
+        "text": "DL20 Gen10",
+        "size": 2.8
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 90,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 92,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 155,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 157,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "psu",
+        "x": 398,
+        "y": 2,
+        "w": 62,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 6,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 22,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "iLO"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 6,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "NIC{n}"
+      }
+    ],
+    "sources": [
+      "https://support.hpe.com/hpesc/public/api/document/a00045498enus",
+      "https://docs.qumulo.com/hardware-guide/hpe/hpe-dl325-gen10-plus/"
+    ],
+    "notes": "Entree de gamme 1U : 4 x 3,5\" (existe en 2 x 3,5\" / 8 x 2,5\"). Alim unique (redondante en option), 2 x GbE, iLO 5 dedie en option. Positions estimees depuis les photos/cotes constructeur, non mesurees. Profondeur ~505 mm estimee ; QuickSpecs DL20 Gen10 non consulte directement."
+  },
+  {
+    "key": "hpe-dl325-gen10p",
+    "brand": "HPE",
+    "model": "ProLiant DL325 Gen10 Plus",
+    "category": "Server",
+    "u": 1,
+    "depth_mm": 730,
+    "power_w": 200,
+    "colors": {
+      "panel": "#a9acb0",
+      "body": "#5b5e63"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 40.45,
+        "fill": "#a9acb0"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 320,
+        "h": 36.45,
+        "cols": 8,
+        "rows": 1,
+        "orientation": "vertical"
+      },
+      {
+        "t": "vents",
+        "x": 346,
+        "y": 4,
+        "w": 50,
+        "h": 36.45
+      },
+      {
+        "t": "rect",
+        "x": 394,
+        "y": 3,
+        "w": 70,
+        "h": 38.45,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 399,
+        "y": 8,
+        "w": 9,
+        "h": 9,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 414,
+        "y": 12,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 422,
+        "y": 12,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "rect",
+        "x": 399,
+        "y": 29.45,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 416,
+        "y": 37.45,
+        "text": "DL325 Gen10+",
+        "size": 2.8
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 90,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 92,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 155,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 157,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "psu",
+        "x": 336,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 398,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 6,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 22,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "iLO"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 6,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "LOM{n}"
+      }
+    ],
+    "sources": [
+      "https://support.hpe.com/hpesc/public/api/document/a00045498enus",
+      "https://docs.qumulo.com/hardware-guide/hpe/hpe-dl325-gen10-plus/"
+    ],
+    "notes": "AMD EPYC 1U, 8 SFF SAS/SATA/NVMe hot-plug (QuickSpecs), 2 PSU, iLO 5 dedie, 2 slots PCIe 4.0 + OCP. Port USB/iLO service en facade non detaille. Positions estimees depuis les photos/cotes constructeur, non mesurees. Profondeur estimee."
+  },
+  {
+    "key": "hpe-dl360-gen11",
+    "brand": "HPE",
+    "model": "ProLiant DL360 Gen11",
+    "category": "Server",
+    "u": 1,
+    "depth_mm": 774,
+    "power_w": 280,
+    "colors": {
+      "panel": "#8f9296",
+      "body": "#5b5e63"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 40.45,
+        "fill": "#8f9296"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 320,
+        "h": 36.45,
+        "cols": 8,
+        "rows": 1,
+        "orientation": "vertical"
+      },
+      {
+        "t": "vents",
+        "x": 346,
+        "y": 4,
+        "w": 50,
+        "h": 36.45
+      },
+      {
+        "t": "rect",
+        "x": 394,
+        "y": 3,
+        "w": 70,
+        "h": 38.45,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 399,
+        "y": 8,
+        "w": 9,
+        "h": 9,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 414,
+        "y": 12,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 422,
+        "y": 12,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "rect",
+        "x": 399,
+        "y": 29.45,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 416,
+        "y": 37.45,
+        "text": "DL360 Gen11",
+        "size": 2.8
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 90,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 92,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 155,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 157,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "psu",
+        "x": 336,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 398,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 6,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 22,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "iLO"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 6,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "OCP{n}"
+      }
+    ],
+    "sources": [
+      "https://support.hpe.com/hpesc/public/api/document/a00045498enus"
+    ],
+    "notes": "Gen11 1U : 8 SFF modelise (existe en 10 SFF et 4 LFF). 2 PSU, iLO 6 dedie, 2 x GbE OCP supposes. Face gris moyen choisie vs Gen10 plus clair (estimation visuelle). Positions estimees depuis les photos/cotes constructeur, non mesurees. "
+  },
+  {
+    "key": "hpe-dl385-gen10p",
+    "brand": "HPE",
+    "model": "ProLiant DL385 Gen10 Plus",
+    "category": "Server",
+    "u": 2,
+    "depth_mm": 780,
+    "power_w": 300,
+    "colors": {
+      "panel": "#a9acb0",
+      "body": "#5b5e63"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#9a9da2",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 84.9,
+        "fill": "#a9acb0"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 320,
+        "h": 80.9,
+        "cols": 4,
+        "rows": 2,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "vents",
+        "x": 346,
+        "y": 4,
+        "w": 50,
+        "h": 80.9
+      },
+      {
+        "t": "rect",
+        "x": 394,
+        "y": 3,
+        "w": 70,
+        "h": 82.9,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 399,
+        "y": 8,
+        "w": 9,
+        "h": 9,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 414,
+        "y": 12,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 422,
+        "y": 12,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "rect",
+        "x": 399,
+        "y": 73.9,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 416,
+        "y": 81.9,
+        "text": "DL385 Gen10+",
+        "size": 2.8
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "rect",
+        "x": 100,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 102,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "rect",
+        "x": 175,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 177,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "psu",
+        "x": 312,
+        "y": 46.9,
+        "w": 73,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 386,
+        "y": 46.9,
+        "w": 73,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 48.9,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 64.9,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 48.9,
+        "w": 12,
+        "h": 13,
+        "name": "iLO"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 48.9,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "LOM{n}"
+      }
+    ],
+    "sources": [
+      "https://support.hpe.com/hpesc/public/api/document/a00045498enus",
+      "https://docs.qumulo.com/hardware-guide/hpe/hpe-dl325-gen10-plus/"
+    ],
+    "notes": "AMD EPYC 2U : 8 LFF modelise (existe en 8/24/12 SFF et LFF). 2 PSU, iLO 5 dedie. Positions estimees depuis les photos/cotes constructeur, non mesurees. "
+  },
+  {
+    "key": "lenovo-sr250",
+    "brand": "Lenovo",
+    "model": "ThinkSystem SR250",
+    "category": "Server",
+    "u": 1,
+    "depth_mm": 572,
+    "power_w": 100,
+    "colors": {
+      "panel": "#1c1d20",
+      "body": "#4a4c50"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#6b6e73",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#6b6e73",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 40.45,
+        "fill": "#1c1d20"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 340,
+        "h": 36.45,
+        "cols": 4,
+        "rows": 1,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "rect",
+        "x": 372,
+        "y": 3,
+        "w": 92,
+        "h": 38.45,
+        "fill": "#26272b"
+      },
+      {
+        "t": "rect",
+        "x": 378,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 394,
+        "y": 12,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "rect",
+        "x": 400,
+        "y": 26,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 418,
+        "y": 38,
+        "text": "SR250",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 90,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 92,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 155,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 157,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "psu",
+        "x": 398,
+        "y": 2,
+        "w": 62,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 6,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 22,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "XCC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 6,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "NIC{n}"
+      }
+    ],
+    "sources": [
+      "https://lenovopress.lenovo.com/lp1392-thinksystem-sr650-v2-server"
+    ],
+    "notes": "Entree de gamme 1U : 4 x 3,5\" modelise (existe en 8 x 2,5\"). Alim unique ou redondante selon config ; XCC dedie en option. SR250 (Gen1) non documente directement : geometrie derivee des guides V2 voisins, tres approximative."
+  },
+  {
+    "key": "lenovo-sr630-v2",
+    "brand": "Lenovo",
+    "model": "ThinkSystem SR630 V2",
+    "category": "Server",
+    "u": 1,
+    "depth_mm": 770,
+    "power_w": 280,
+    "colors": {
+      "panel": "#1c1d20",
+      "body": "#4a4c50"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#6b6e73",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#6b6e73",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 40.45,
+        "fill": "#1c1d20"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 300,
+        "h": 36.45,
+        "cols": 10,
+        "rows": 1,
+        "orientation": "vertical"
+      },
+      {
+        "t": "vents",
+        "x": 326,
+        "y": 4,
+        "w": 36,
+        "h": 36.45
+      },
+      {
+        "t": "rect",
+        "x": 372,
+        "y": 3,
+        "w": 92,
+        "h": 38.45,
+        "fill": "#26272b"
+      },
+      {
+        "t": "rect",
+        "x": 378,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 394,
+        "y": 12,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 402,
+        "y": 12,
+        "color": "#e0a030"
+      },
+      {
+        "t": "rect",
+        "x": 378,
+        "y": 26,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 394,
+        "y": 26,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 418,
+        "y": 38,
+        "text": "SR630 V2",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 90,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 92,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 155,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 157,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "psu",
+        "x": 336,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 398,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 6,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 22,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "XCC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 6,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "OCP{n}"
+      }
+    ],
+    "sources": [
+      "https://lenovopress.lenovo.com/lp1392-thinksystem-sr650-v2-server",
+      "https://pubs.lenovo.com/sr650-v2/sr650v2_quick_start.pdf"
+    ],
+    "notes": "Ice Lake 1U : 10 x 2,5\" modelise (existe en 4 x 3,5\", 8 x 2,5\"). 2 PSU hot-plug, XCC dedie, OCP 3.0 2 x GbE suppose. Chassis noir, oreilles gris fonce. Positions estimees depuis les photos/cotes constructeur, non mesurees. "
+  },
+  {
+    "key": "lenovo-sr650-v2",
+    "brand": "Lenovo",
+    "model": "ThinkSystem SR650 V2",
+    "category": "Server",
+    "u": 2,
+    "depth_mm": 780,
+    "power_w": 320,
+    "colors": {
+      "panel": "#1c1d20",
+      "body": "#4a4c50"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#6b6e73",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#6b6e73",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 84.9,
+        "fill": "#1c1d20"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 340,
+        "h": 80.9,
+        "cols": 4,
+        "rows": 3,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "rect",
+        "x": 372,
+        "y": 3,
+        "w": 92,
+        "h": 82.9,
+        "fill": "#26272b"
+      },
+      {
+        "t": "rect",
+        "x": 378,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 394,
+        "y": 12,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 402,
+        "y": 12,
+        "color": "#e0a030"
+      },
+      {
+        "t": "rect",
+        "x": 378,
+        "y": 70,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 394,
+        "y": 70,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 418,
+        "y": 82,
+        "text": "SR650 V2",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "rect",
+        "x": 100,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 102,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "rect",
+        "x": 175,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 177,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "psu",
+        "x": 312,
+        "y": 46.9,
+        "w": 73,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 386,
+        "y": 46.9,
+        "w": 73,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 48.9,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 64.9,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 48.9,
+        "w": 12,
+        "h": 13,
+        "name": "XCC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 48.9,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "OCP{n}"
+      }
+    ],
+    "sources": [
+      "https://lenovopress.lenovo.com/lp1392-thinksystem-sr650-v2-server",
+      "https://pubs.lenovo.com/sr650-v2/sr650v2_quick_start.pdf"
+    ],
+    "notes": "Ice Lake 2U : 12 x 3,5\" modelise (existe en 8/16/24 x 2,5\" et 8 x 3,5\"). 2 PSU, XCC dedie, OCP 2 x GbE suppose. Positions estimees depuis les photos/cotes constructeur, non mesurees. "
+  },
+  {
+    "key": "fujitsu-rx2540-m5",
+    "brand": "Fujitsu",
+    "model": "PRIMERGY RX2540 M5",
+    "category": "Server",
+    "u": 2,
+    "depth_mm": 770,
+    "power_w": 250,
+    "colors": {
+      "panel": "#34373b",
+      "body": "#55585d"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#7b7e83",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#7b7e83",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 84.9,
+        "fill": "#34373b"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 340,
+        "h": 80.9,
+        "cols": 4,
+        "rows": 2,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "rect",
+        "x": 372,
+        "y": 3,
+        "w": 92,
+        "h": 82.9,
+        "fill": "#26282c"
+      },
+      {
+        "t": "rect",
+        "x": 378,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 394,
+        "y": 12,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 402,
+        "y": 12,
+        "color": "#e0a030"
+      },
+      {
+        "t": "lcd",
+        "x": 378,
+        "y": 58,
+        "w": 40,
+        "h": 12
+      },
+      {
+        "t": "text",
+        "x": 378,
+        "y": 82,
+        "text": "PRIMERGY RX2540 M5",
+        "size": 2.6
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "rect",
+        "x": 100,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 102,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "rect",
+        "x": 175,
+        "y": 3,
+        "w": 70,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 177,
+        "y": 5,
+        "w": 66,
+        "h": 8
+      },
+      {
+        "t": "psu",
+        "x": 312,
+        "y": 46.9,
+        "w": 73,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 386,
+        "y": 46.9,
+        "w": 73,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 48.9,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 64.9,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 48.9,
+        "w": 12,
+        "h": 13,
+        "name": "iRMC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 48.9,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "LAN{n}"
+      }
+    ],
+    "sources": [
+      "https://www.fujitsu.com/global/products/computing/servers/primergy/rx/rx2540m5/"
+    ],
+    "notes": "2U Cascade Lake : 8 x 3,5\" modelise (existe en 12 x 3,5\" et 8/16/24 x 2,5\"). 2 PSU, iRMC S5 dedie, 2 x GbE LOM suppose. Page Fujitsu citee non confirmee en lecture ; geometrie et couleur (anthracite) estimees."
+  },
+  {
+    "key": "cisco-ucs-c220-m5",
+    "brand": "Cisco",
+    "model": "UCS C220 M5",
+    "category": "Server",
+    "u": 1,
+    "depth_mm": 762,
+    "power_w": 230,
+    "colors": {
+      "panel": "#b9bcc0",
+      "body": "#6b6e73"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#8f9296",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 14.23,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#8f9296",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 40.45,
+        "fill": "#b9bcc0"
+      },
+      {
+        "t": "bays",
+        "x": 22,
+        "y": 4,
+        "w": 300,
+        "h": 36.45,
+        "cols": 10,
+        "rows": 1,
+        "orientation": "vertical"
+      },
+      {
+        "t": "vents",
+        "x": 326,
+        "y": 4,
+        "w": 36,
+        "h": 36.45
+      },
+      {
+        "t": "rect",
+        "x": 372,
+        "y": 3,
+        "w": 92,
+        "h": 38.45,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 378,
+        "y": 8,
+        "w": 8,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "led",
+        "x": 394,
+        "y": 12,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 402,
+        "y": 12,
+        "color": "#e0a030"
+      },
+      {
+        "t": "led",
+        "x": 410,
+        "y": 12,
+        "color": "#3b82f6"
+      },
+      {
+        "t": "rect",
+        "x": 378,
+        "y": 26,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "text",
+        "x": 396,
+        "y": 38,
+        "text": "UCS C220 M5",
+        "size": 2.8
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 25,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 27,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 90,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 92,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "rect",
+        "x": 155,
+        "y": 3,
+        "w": 62,
+        "h": 38.45,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "vents",
+        "x": 157,
+        "y": 5,
+        "w": 58,
+        "h": 6
+      },
+      {
+        "t": "psu",
+        "x": 336,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 398,
+        "y": 2,
+        "w": 60,
+        "h": 40,
+        "name": "PSU2"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 6,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 282,
+        "y": 22,
+        "w": 16,
+        "h": 9,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 6,
+        "w": 12,
+        "h": 13,
+        "name": "CIMC"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 224,
+        "y": 6,
+        "cols": 2,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 16,
+        "w": 12,
+        "h": 13,
+        "name": "LOM{n}"
+      }
+    ],
+    "sources": [
+      "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/c220m5-sff-specsheet.html"
+    ],
+    "notes": "Skylake/Cascade Lake 1U : 10 SFF modelise (existe en 8 SFF et 4 LFF). 2 PSU, CIMC dedie, 2 x 10GbE LOM modelise en rj45. Page Cisco citee non confirmee en lecture ; chassis gris clair, estimation."
+  },
+  {
+    "key": "dell-powervault-me5024",
+    "brand": "Dell",
+    "model": "PowerVault ME5024",
+    "category": "Storage",
+    "u": 2,
+    "depth_mm": 580,
+    "power_w": 550,
+    "colors": {
+      "panel": "#2f3236",
+      "body": "#4a4c50"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#6b6e73",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#6b6e73",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 84.9,
+        "fill": "#2f3236"
+      },
+      {
+        "t": "bays",
+        "x": 24,
+        "y": 5,
+        "w": 420,
+        "h": 76.9,
+        "cols": 24,
+        "rows": 1,
+        "orientation": "vertical"
+      },
+      {
+        "t": "led",
+        "x": 452,
+        "y": 10,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 452,
+        "y": 76,
+        "color": "#f59e0b"
+      },
+      {
+        "t": "text",
+        "x": 24,
+        "y": 85,
+        "text": "ME5024",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "rect",
+        "x": 100,
+        "y": 4,
+        "w": 160,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "rect",
+        "x": 100,
+        "y": 46,
+        "w": 160,
+        "h": 38,
+        "fill": "#17181a",
+        "stroke": "#4a4d52"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 108,
+        "y": 10,
+        "cols": 4,
+        "rows": 1,
+        "pitch_x": 19,
+        "pitch_y": 0,
+        "w": 14.5,
+        "h": 11,
+        "name": "A SFP{n}"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 190,
+        "y": 10,
+        "w": 12,
+        "h": 13,
+        "name": "A Mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 208,
+        "y": 10,
+        "w": 12,
+        "h": 8,
+        "name": "A Serial"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 108,
+        "y": 52,
+        "cols": 4,
+        "rows": 1,
+        "pitch_x": 19,
+        "pitch_y": 0,
+        "w": 14.5,
+        "h": 11,
+        "name": "B SFP{n}"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 190,
+        "y": 52,
+        "w": 12,
+        "h": 13,
+        "name": "B Mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 208,
+        "y": 52,
+        "w": 12,
+        "h": 8,
+        "name": "B Serial"
+      },
+      {
+        "t": "psu",
+        "x": 290,
+        "y": 4,
+        "w": 70,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 290,
+        "y": 46,
+        "w": 70,
+        "h": 40,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://www.dell.com/support/home/en-us/product-support/product/powervault-me5024/docs"
+    ],
+    "notes": "Baie SAN 2U : 24 x 2,5\" SAS en facade (une seule rangee de 24 supports verticaux). Deux controleurs (A/B) avec 4 ports hote 10/25GbE SFP chacun modeles + mgmt RJ45 + serie ; ports SAS/FC et expansion non dessines. Alimentations 2 x 764 W. Page Dell citee non lue ; geometrie arriere, profondeur et conso estimees."
+  },
+  {
+    "key": "synology-rs822-plus",
+    "brand": "Synology",
+    "model": "RS822+",
+    "category": "Storage",
+    "u": 2,
+    "depth_mm": 500,
+    "power_w": 45,
+    "colors": {
+      "panel": "#3b3d42",
+      "body": "#4a4c50"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 2.5,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#6b6e73",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 472.8,
+        "y": 36.45,
+        "w": 7.3,
+        "h": 16,
+        "fill": "#6b6e73",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 2,
+        "w": 450,
+        "h": 84.9,
+        "fill": "#3b3d42"
+      },
+      {
+        "t": "bays",
+        "x": 24,
+        "y": 5,
+        "w": 340,
+        "h": 76.9,
+        "cols": 4,
+        "rows": 1,
+        "orientation": "horizontal"
+      },
+      {
+        "t": "rect",
+        "x": 380,
+        "y": 8,
+        "w": 76,
+        "h": 70,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "led",
+        "x": 392,
+        "y": 14,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 392,
+        "y": 26,
+        "color": "#f59e0b"
+      },
+      {
+        "t": "rect",
+        "x": 406,
+        "y": 12,
+        "w": 10,
+        "h": 8,
+        "fill": "#3b3d41",
+        "stroke": "#6b6e73"
+      },
+      {
+        "t": "text",
+        "x": 392,
+        "y": 80,
+        "text": "RS822+",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 24,
+        "y": 5,
+        "w": 150,
+        "h": 78
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 190,
+        "y": 8,
+        "cols": 4,
+        "rows": 1,
+        "pitch_x": 16,
+        "pitch_y": 0,
+        "w": 12,
+        "h": 13,
+        "name": "LAN {n}"
+      },
+      {
+        "t": "rect",
+        "x": 190,
+        "y": 30,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 206,
+        "y": 30,
+        "w": 12,
+        "h": 6,
+        "fill": "#0c0c0e",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "psu",
+        "x": 300,
+        "y": 4,
+        "w": 70,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 380,
+        "y": 4,
+        "w": 70,
+        "h": 40,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://www.synology.com/en-global/products/RS822+"
+    ],
+    "notes": "NAS 2U 4 x 3,5\" (plateaux). 4 x GbE (selon fiche) ; 2 PSU redondantes modelisees (version RP+ ; la RS822+ simple n'en a qu'une). Page Synology citee non lue ; profondeur ~500 mm, conso et positions estimees."
+  },
+  {
+    "key": "apc-srt3000rmxli",
+    "brand": "APC",
+    "model": "Smart-UPS SRT 3000 RM 2U (SRT3000RMXLI)",
+    "category": "Power",
+    "u": 2,
+    "depth_mm": 670,
+    "power_w": 0,
+    "colors": {
+      "panel": "#1a1b1d",
+      "body": "#3a3c40"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 1.5,
+        "y": 3,
+        "w": 13.3,
+        "h": 82.9,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 467.8,
+        "y": 3,
+        "w": 13.3,
+        "h": 82.9,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 24,
+        "y": 6,
+        "w": 434.6,
+        "h": 76.9,
+        "fill": "#1a1b1d"
+      },
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 12,
+        "w": 90,
+        "h": 64
+      },
+      {
+        "t": "lcd",
+        "x": 150,
+        "y": 26,
+        "w": 110,
+        "h": 36
+      },
+      {
+        "t": "rect",
+        "x": 280,
+        "y": 30,
+        "w": 12,
+        "h": 12,
+        "fill": "#2a2c30",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 300,
+        "y": 30,
+        "w": 12,
+        "h": 12,
+        "fill": "#2a2c30",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 320,
+        "y": 30,
+        "w": 12,
+        "h": 12,
+        "fill": "#2a2c30",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 340,
+        "y": 30,
+        "w": 12,
+        "h": 12,
+        "fill": "#2a2c30",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "led",
+        "x": 380,
+        "y": 24,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 380,
+        "y": 36,
+        "color": "#f59e0b"
+      },
+      {
+        "t": "text",
+        "x": 400,
+        "y": 70,
+        "text": "SRT3000RMXLI",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 24,
+        "y": 5,
+        "w": 120,
+        "h": 78
+      },
+      {
+        "t": "ports",
+        "kind": "c13",
+        "x": 160,
+        "y": 8,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 22,
+        "pitch_y": 26,
+        "w": 18,
+        "h": 15,
+        "name": "Out {n}"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 10,
+        "w": 30,
+        "h": 18,
+        "name": "NMC"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 262,
+        "y": 36,
+        "w": 12,
+        "h": 8,
+        "name": "Serial"
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 388,
+        "y": 30,
+        "w": 40,
+        "h": 24,
+        "name": "In"
+      }
+    ],
+    "sources": [
+      "https://www.apc.com/shop/fr/fr/products/APC-Smart-UPS-On-Line-3000VA-Rack-2U-230V/P-SRT3000RMXLI"
+    ],
+    "notes": "Onduleur online double conversion 3 kVA/2,7 kW, 2U. 8 prises C13 representees (la realite : 6 x C13 + 2 x C19 ; C19 et entree C20 simplifies en c13/c14). Carte reseau SmartSlot (NMC) modelisee. Profondeur ~670 mm (avec batterie) estimee ; page APC citee non lue.",
+    "role": "ups"
+  },
+  {
+    "key": "eaton-9px-3000-rt2u",
+    "brand": "Eaton",
+    "model": "9PX 3000 RT2U",
+    "category": "Power",
+    "u": 2,
+    "depth_mm": 680,
+    "power_w": 0,
+    "colors": {
+      "panel": "#1f2023",
+      "body": "#3a3c40"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 1.5,
+        "y": 3,
+        "w": 13.3,
+        "h": 82.9,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 467.8,
+        "y": 3,
+        "w": 13.3,
+        "h": 82.9,
+        "fill": "#2a2c30"
+      },
+      {
+        "t": "rect",
+        "x": 24,
+        "y": 6,
+        "w": 434.6,
+        "h": 76.9,
+        "fill": "#1f2023"
+      },
+      {
+        "t": "rect",
+        "x": 28,
+        "y": 8,
+        "w": 20,
+        "h": 72.9,
+        "fill": "#18191b"
+      },
+      {
+        "t": "vents",
+        "x": 52,
+        "y": 12,
+        "w": 90,
+        "h": 64
+      },
+      {
+        "t": "lcd",
+        "x": 160,
+        "y": 26,
+        "w": 100,
+        "h": 36
+      },
+      {
+        "t": "rect",
+        "x": 290,
+        "y": 30,
+        "w": 12,
+        "h": 12,
+        "fill": "#2a2c30",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 310,
+        "y": 30,
+        "w": 12,
+        "h": 12,
+        "fill": "#2a2c30",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 330,
+        "y": 30,
+        "w": 12,
+        "h": 12,
+        "fill": "#2a2c30",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 24,
+        "y": 74,
+        "w": 434.6,
+        "h": 3,
+        "fill": "#1e5aa8"
+      },
+      {
+        "t": "led",
+        "x": 380,
+        "y": 24,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "led",
+        "x": 380,
+        "y": 36,
+        "color": "#f59e0b"
+      },
+      {
+        "t": "text",
+        "x": 400,
+        "y": 70,
+        "text": "9PX 3000",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 24,
+        "y": 5,
+        "w": 120,
+        "h": 78
+      },
+      {
+        "t": "ports",
+        "kind": "c13",
+        "x": 160,
+        "y": 8,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 22,
+        "pitch_y": 26,
+        "w": 18,
+        "h": 15,
+        "name": "Out {n}"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 262,
+        "y": 10,
+        "w": 30,
+        "h": 18,
+        "name": "NMC"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 262,
+        "y": 36,
+        "w": 12,
+        "h": 8,
+        "name": "Serial"
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 388,
+        "y": 30,
+        "w": 40,
+        "h": 24,
+        "name": "In"
+      }
+    ],
+    "sources": [
+      "https://www.eaton.com/fr/fr-fr/skuPage.9PX3000IRTN.html"
+    ],
+    "notes": "Onduleur online 3 kVA/3 kW, 2U rack/tour. 8 prises C13 representees (en vrai 8 x C13 + 2 x C19 selon version) ; entree modelisee en c14 (reellement C20). Liseret bleu = estimation de la face. Page Eaton citee non lue ; profondeur et positions estimees.",
+    "role": "ups"
+  },
+  {
+    "key": "aten-cl5716",
+    "brand": "Aten",
+    "model": "CL5716 LCD KVM 17\"",
+    "category": "Other",
+    "u": 1,
+    "depth_mm": 650,
+    "power_w": 30,
+    "colors": {
+      "panel": "#3a3c40",
+      "body": "#55585d"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 1.5,
+        "y": 3,
+        "w": 13.3,
+        "h": 38.4,
+        "fill": "#4a4c50"
+      },
+      {
+        "t": "rect",
+        "x": 467.8,
+        "y": 3,
+        "w": 13.3,
+        "h": 38.4,
+        "fill": "#4a4c50"
+      },
+      {
+        "t": "rect",
+        "x": 24,
+        "y": 4,
+        "w": 434.6,
+        "h": 36.4,
+        "fill": "#3a3c40"
+      },
+      {
+        "t": "rect",
+        "x": 34,
+        "y": 8,
+        "w": 150,
+        "h": 28,
+        "fill": "#222326"
+      },
+      {
+        "t": "text",
+        "x": 40,
+        "y": 24,
+        "text": "LCD KVM CL5716",
+        "size": 3.5
+      },
+      {
+        "t": "rect",
+        "x": 200,
+        "y": 14,
+        "w": 12,
+        "h": 10,
+        "fill": "#17181a",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "rect",
+        "x": 216,
+        "y": 14,
+        "w": 12,
+        "h": 10,
+        "fill": "#17181a",
+        "stroke": "#55585d"
+      },
+      {
+        "t": "led",
+        "x": 244,
+        "y": 18,
+        "color": "#3ddc84"
+      },
+      {
+        "t": "rect",
+        "x": 380,
+        "y": 12,
+        "w": 60,
+        "h": 20,
+        "fill": "#2a2c30",
+        "stroke": "#55585d"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 24,
+        "y": 4,
+        "w": 80,
+        "h": 36
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 120,
+        "y": 6,
+        "cols": 8,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 17,
+        "w": 13,
+        "h": 13,
+        "name": "KVM {n}"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 290,
+        "y": 6,
+        "w": 13,
+        "h": 13,
+        "name": "LAN"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 310,
+        "y": 6,
+        "w": 12,
+        "h": 8,
+        "name": "Daisy-in"
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 8,
+        "w": 40,
+        "h": 24,
+        "name": "In"
+      }
+    ],
+    "sources": [
+      "https://www.aten.com/us/en/products/kvm/lcd-kvm-switches/cl5716/",
+      "https://www.aten.com/global/en/products/kvm/lcd-kvm-switches--consoles/cl5716/"
+    ],
+    "notes": "Console KVM tiroir coulissant 1U, ecran 17\" (CL5716M). Modele a 16 ports KVM (VGA/USB via cables dedies, representes en RJ45 faute de type) + daisy-chain. Couleur gris fonce et disposition de la face avant estimees ; profondeur et conso approximatives.",
+    "role": "kvm"
+  }
+]

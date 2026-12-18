@@ -1,0 +1,3314 @@
+[
+  {
+    "key": "fortinet-fortigate-100e",
+    "brand": "Fortinet",
+    "model": "FortiGate 100E",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 216,
+    "power_w": 25,
+    "colors": {
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.65,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 32,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 38,
+        "color": "#ffb000"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 44,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "dmz"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 44,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 59,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "wan1"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 59,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "wan2"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 74,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "ha1"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 74,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "ha2"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 95,
+        "y": 7.7,
+        "cols": 7,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 205,
+        "y": 7.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "first": 15,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 220,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "sfp{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 248.5,
+        "y": 27,
+        "text": "FortiGate 100E",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://docs.fortinet.com/document/fortigate/7.0.0/hardware-acceleration/719639"
+    ],
+    "notes": "100E : DMZ, MGMT, WAN1-2, HA1-2, port1-14 + port15-16 partagés RJ45/SFP (sfp1-sfp2). Nomenclature vérifiée sur la doc Fortinet (fast path 100E/101E) ; ordre physique, profondeur (~216 mm datasheet de mémoire) et conso (~25 W) estimés. Façade blanche/gris clair, alimentation unique fixe. USB + console.",
+    "role": "firewall"
+  },
+  {
+    "key": "fortinet-fortigate-200e",
+    "brand": "Fortinet",
+    "model": "FortiGate 200E",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 254,
+    "power_w": 60,
+    "colors": {
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.65,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 32,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 38,
+        "color": "#ffb000"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 44,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "wan1"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 44,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "wan2"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 59,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 59,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "ha"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 80,
+        "y": 7.7,
+        "cols": 7,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 190,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 15,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 237.5,
+        "y": 27,
+        "text": "FortiGate 200E",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://docs.fortinet.com/document/fortigate/7.4.2/hardware-acceleration/854455"
+    ],
+    "notes": "200E : wan1-2, port1-14 RJ45, port15-18 SFP, mgmt + ha (doc Fortinet fast path 200E/201E : wan1, wan2, port1-14 RJ45, port15-18 SFP ; MGMT et HA hors NP). Profondeur et conso estimées. Alimentation unique fixe. Façade blanche/gris clair.",
+    "role": "firewall"
+  },
+  {
+    "key": "fortinet-fortigate-300e",
+    "brand": "Fortinet",
+    "model": "FortiGate 300E",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 380,
+    "power_w": 55,
+    "colors": {
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.65,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 32,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 38,
+        "color": "#ffb000"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 44,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 44,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "ha"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 65,
+        "y": 7.7,
+        "cols": 8,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top",
+        "group_every": 4,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 193,
+        "y": 8.7,
+        "cols": 8,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 17,
+        "numbering": "odd-top",
+        "group_every": 4,
+        "group_gap": 3
+      },
+      {
+        "t": "text",
+        "x": 341.5,
+        "y": 27,
+        "text": "FortiGate 300E",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://www.cdw.com/product/FoRTINET-FG-300E-3YR-24X7-FC-FG-ENT/4637698",
+      "https://datacenter360.ca/fortinet/fortigate/fortigate-300e-firewall/"
+    ],
+    "notes": "300E : 16 GbE RJ45 (port1-16) + 16 GbE SFP (port17-32) + mgmt/ha RJ45 d'après le datasheet (résumé revendeur) ; profondeur ~380 mm (fiche revendeur) ; conso estimée ; alimentation : 2 emplacements en réalité (1 par défaut), dessiné avec une seule. Façade blanche/gris clair. Arrière dessiné avec 2 emplacements d'alimentation (redondance optionnelle).",
+    "role": "firewall"
+  },
+  {
+    "key": "fortinet-fortigate-500e",
+    "brand": "Fortinet",
+    "model": "FortiGate 500E",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 380,
+    "power_w": 70,
+    "colors": {
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.65,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 32,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 38,
+        "color": "#ffb000"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 44,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 44,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "ha"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 65,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top",
+        "group_every": 4,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 130,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 9,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 169.5,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "x{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 192.0,
+        "y": 8.7,
+        "w": 14.5,
+        "h": 11,
+        "name": "s1"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 192.0,
+        "y": 24.7,
+        "w": 14.5,
+        "h": 11,
+        "name": "s2"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 209.0,
+        "y": 8.7,
+        "w": 14.5,
+        "h": 11,
+        "name": "vw1"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 209.0,
+        "y": 24.7,
+        "w": 14.5,
+        "h": 11,
+        "name": "vw2"
+      },
+      {
+        "t": "text",
+        "x": 238.0,
+        "y": 27,
+        "text": "FortiGate 500E",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://docs.fortinet.com/document/fortigate/7.2.8/hardware-acceleration/40356"
+    ],
+    "notes": "500E : HA + MGMT RJ45, port1-8 RJ45, SFP port9-12 + S1, S2, VW1, VW2 (dessinés en 2x4 : port9-12 puis x1-x2 SFP+ ; S1/S2/VW1/VW2 dessinés à droite), SFP+ x1-x2. Doc Fortinet vérifiée pour les noms. Profondeur et conso estimées. Façade blanche/gris clair.",
+    "role": "firewall"
+  },
+  {
+    "key": "fortinet-fortigate-600e",
+    "brand": "Fortinet",
+    "model": "FortiGate 600E",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 380,
+    "power_w": 100,
+    "colors": {
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.65,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 32,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 38,
+        "color": "#ffb000"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 44,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 44,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "ha"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 65,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top",
+        "group_every": 4,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 130,
+        "y": 8.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 9,
+        "numbering": "odd-top",
+        "group_every": 4,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 203.5,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "x{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 230.0,
+        "y": 27,
+        "text": "FortiGate 600E",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://boll.ch/fr/datasheets/FortiGate_600E.pdf",
+      "https://m.cdw.com/product/fortinet-fortigate-600e-security-appliance-with-3-years-forticare-premi/7715508"
+    ],
+    "notes": "600E : 2 RJ45 MGMT/HA, 8 RJ45 GbE, 8 SFP, 2 SFP+ (datasheet via résultats de recherche) ; profondeur 38 cm (fiche revendeur) ; noms des ports (port1-16, x1-x2) et conso estimés. Double alimentation débrochable. Façade blanche/gris clair.",
+    "role": "firewall"
+  },
+  {
+    "key": "fortinet-fortigate-400f",
+    "brand": "Fortinet",
+    "model": "FortiGate 400F",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 380,
+    "power_w": 110,
+    "colors": {
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.65,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 32,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 38,
+        "color": "#ffb000"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 44,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 44,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "ha"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 65,
+        "y": 7.7,
+        "cols": 8,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top",
+        "group_every": 4,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 193,
+        "y": 8.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 17,
+        "numbering": "odd-top",
+        "group_every": 4,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 266.5,
+        "y": 8.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "x{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 344.0,
+        "y": 27,
+        "text": "FortiGate 400F",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://www.scribd.com/document/706181119/fortigate-400f-series"
+    ],
+    "notes": "400F : mgmt, ha, port1-16 RJ45, port17-24 SFP, 8 SFP+ (x1-x8) d'après un résumé de datasheet ; une autre source parle de 4 SFP+ ULL : à vérifier. Profondeur et conso estimées. Façade blanche/gris clair.",
+    "role": "firewall"
+  },
+  {
+    "key": "fortinet-fortigate-600f",
+    "brand": "Fortinet",
+    "model": "FortiGate 600F",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 430,
+    "power_w": 140,
+    "colors": {
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.65,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 32,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 38,
+        "y": 38,
+        "color": "#ffb000"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 44,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 44,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "ha"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 65,
+        "y": 7.7,
+        "cols": 8,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top",
+        "group_every": 4,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 193,
+        "y": 8.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 17,
+        "numbering": "odd-top",
+        "group_every": 4,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 266.5,
+        "y": 8.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "x{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 344.0,
+        "y": 27,
+        "text": "FortiGate 600F",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://docs.fortinet.com/document/fortigate/7.4.1/hardware-acceleration/589036"
+    ],
+    "notes": "600F : MGMT + HA RJ45, port1-16 RJ45, port17-24 SFP, x1-x4 SFP+ et x5-x8 SFP28 ULL (doc Fortinet vérifiée ; x1-x8 dessinés en 2x4). Profondeur et conso estimées. Façade blanche/gris clair.",
+    "role": "firewall"
+  },
+  {
+    "key": "fortinet-fortigate-1800f",
+    "brand": "Fortinet",
+    "model": "FortiGate 1800F",
+    "category": "Security",
+    "u": 2,
+    "depth_mm": 530,
+    "power_w": 450,
+    "colors": {
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 87.1,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 22.9,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 39.2,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 44,
+        "y": 22.9,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt1"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 44,
+        "y": 39.2,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt2"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 65,
+        "y": 23.9,
+        "w": 14.5,
+        "h": 11,
+        "name": "ha1"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 65,
+        "y": 39.9,
+        "w": 14.5,
+        "h": 11,
+        "name": "ha2"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 91,
+        "y": 22.9,
+        "cols": 8,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top",
+        "group_every": 4,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 219,
+        "y": 23.9,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 17,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 292.5,
+        "y": 23.9,
+        "cols": 6,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 25,
+        "numbering": "odd-top",
+        "group_every": 2,
+        "group_gap": 2
+      },
+      {
+        "t": "ports",
+        "kind": "qsfp",
+        "x": 402.0,
+        "y": 23.9,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 24,
+        "pitch_y": 17,
+        "w": 21,
+        "h": 11.5,
+        "name": "port{n}",
+        "first": 37,
+        "numbering": "odd-top"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 10,
+        "w": 190,
+        "h": 68
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 25,
+        "w": 90,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 350,
+        "y": 25,
+        "w": 90,
+        "h": 40,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://docs.fortinet.com/document/fortigate/7.4.3/hardware-acceleration/403769/fortigate-1800f-and-1801f-fast-path-architecture"
+    ],
+    "notes": "1800F (2U) : MGMT1-2 RJ45, HA1-2 SFP+, port1-16 RJ45, port17-24 SFP, port25-36 SFP28/SFP+ (dessinés 2x6), port37-40 QSFP28 (doc Fortinet vérifiée pour les noms et quantités). Profondeur, conso et place de l'USB/console estimées. Façade blanche/gris clair.",
+    "role": "firewall"
+  },
+  {
+    "key": "fortinet-fortiswitch-124f",
+    "brand": "Fortinet",
+    "model": "FortiSwitch 124F",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 220,
+    "power_w": 25,
+    "colors": {
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.65,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "led",
+        "x": 24,
+        "y": 30,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 24,
+        "y": 36,
+        "color": "#ffb000"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 44,
+        "y": 7.7,
+        "cols": 12,
+        "rows": 2,
+        "pitch_x": 14.5,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top",
+        "group_every": 6,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 228.5,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 25,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 30,
+        "y": 35,
+        "text": "FS-124F",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://www.fortinet.com/products/ethernet-switches/fortiswitch"
+    ],
+    "notes": "FortiSwitch 124F : 24 GbE RJ45 + 4 SFP+ + console ; géométrie, profondeur et conso estimées (aucun guide matériel consulté en détail). Façade blanche/gris clair."
+  },
+  {
+    "key": "fortinet-fortiswitch-148f",
+    "brand": "Fortinet",
+    "model": "FortiSwitch 148F",
+    "category": "Network",
+    "u": 1,
+    "depth_mm": 220,
+    "power_w": 35,
+    "colors": {
+      "panel": "#e4e6e8",
+      "body": "#a3a7ac"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.65,
+        "w": 450,
+        "h": 1.8,
+        "fill": "#b6babf"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "led",
+        "x": 24,
+        "y": 30,
+        "color": "#33dd55"
+      },
+      {
+        "t": "led",
+        "x": 24,
+        "y": 36,
+        "color": "#ffb000"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 44,
+        "y": 7.7,
+        "cols": 24,
+        "rows": 2,
+        "pitch_x": 14.5,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top",
+        "group_every": 6,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 408.5,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 49,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 30,
+        "y": 35,
+        "text": "FS-148F",
+        "size": 3
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 200,
+        "h": 32
+      },
+      {
+        "t": "port",
+        "kind": "c14",
+        "x": 400,
+        "y": 14,
+        "w": 22,
+        "h": 16,
+        "name": "Power"
+      }
+    ],
+    "sources": [
+      "https://www.fortinet.com/products/ethernet-switches/fortiswitch"
+    ],
+    "notes": "FortiSwitch 148F : 48 GbE RJ45 + 4 SFP+ + console ; géométrie, profondeur et conso estimées (aucun guide matériel consulté en détail). Façade blanche/gris clair."
+  },
+  {
+    "key": "paloalto-pa-850",
+    "brand": "Palo Alto Networks",
+    "model": "PA-850",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 368,
+    "power_w": 64,
+    "colors": {
+      "panel": "#34373b",
+      "body": "#7b7f85"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#fa582d"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 40,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "ha1"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 40,
+        "y": 25.0,
+        "w": 14.5,
+        "h": 11,
+        "name": "ha2"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 66,
+        "y": 7.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "ethernet1/{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 103,
+        "y": 8.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "ethernet1/{n}",
+        "first": 5,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 188.5,
+        "y": 27,
+        "text": "PA-850",
+        "size": 4
+      },
+      {
+        "t": "led",
+        "x": 36,
+        "y": 36,
+        "color": "#33dd55"
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://docs.paloaltonetworks.com/hardware/pa-800-hardware-reference/pa-800-firewall-overview/pa-800-front-panel.html",
+      "https://docs.paloaltonetworks.com/hardware/pa-800-hardware-reference/pa-800-series-firewall-specifications/pa-800-series-physical-specifications",
+      "https://docs.paloaltonetworks.com/hardware/pa-800-hardware-reference/pa-800-series-firewall-specifications/pa-800-series-electrical-specifications"
+    ],
+    "notes": "PA-850 : ports 1-4 RJ45, 5-8 SFP, 9-12 SFP/SFP+ (5-12 dessinés en grille 4x2 de cages SFP), HA1 RJ45, HA2 SFP, MGT, console (docs officielles). Profondeur 14,5\" et conso moyenne 64 W officielles. PSU redondante (2 emplacements). Disposition gauche-droite et couleur (anthracite + liseré orange, sans logo) estimées.",
+    "role": "firewall"
+  },
+  {
+    "key": "paloalto-pa-3220",
+    "brand": "Palo Alto Networks",
+    "model": "PA-3220",
+    "category": "Security",
+    "u": 2,
+    "depth_mm": 521,
+    "power_w": 195,
+    "colors": {
+      "panel": "#34373b",
+      "body": "#7b7f85"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#fa582d"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 14.2,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 31.2,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 40,
+        "y": 14.2,
+        "w": 12,
+        "h": 13,
+        "name": "ha1"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 40,
+        "y": 31.2,
+        "w": 14.5,
+        "h": 11,
+        "name": "ha2"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 66,
+        "y": 14.2,
+        "cols": 6,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "ethernet1/{n}",
+        "numbering": "odd-top",
+        "group_every": 3,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 166,
+        "y": 15.2,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "ethernet1/{n}",
+        "first": 13,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 251.5,
+        "y": 28.2,
+        "text": "PA-3220",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 10,
+        "w": 190,
+        "h": 68
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 25,
+        "w": 90,
+        "h": 40,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 350,
+        "y": 25,
+        "w": 90,
+        "h": 40,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://docs.paloaltonetworks.com/hardware/pa-3200-hardware-reference/pa-3220-series-overview/front-panel-3200-series.html",
+      "https://docs.paloaltonetworks.com/hardware/pa-3200-hardware-reference/pa-3200-series-specifications/physical-specs-pa-3200-series",
+      "https://docs.paloaltonetworks.com/content/techdocs/en_US/hardware/pa-3200-hardware-reference/pa-3200-series-specifications/electrical-specs-pa-3200-series.html"
+    ],
+    "notes": "PA-3220 est un 2U (3,5\" x 20,53\" de profondeur) et non un 1U. 12 RJ45 (1-12), 4 SFP (13-16), 4 SFP/SFP+ (17-20) : dessinés 13-20 en grille 4x2. Conso moyenne 195 W, max 240 W, 2 alimentations (redondance) : sources officielles. HA1-A/B, HA2-A/B, HSCI non représentés (simplification : ha1, ha2). Disposition gauche-droite et couleur estimées.",
+    "role": "firewall"
+  },
+  {
+    "key": "paloalto-pa-3410",
+    "brand": "Palo Alto Networks",
+    "model": "PA-3410",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 460,
+    "power_w": 133,
+    "colors": {
+      "panel": "#34373b",
+      "body": "#7b7f85"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 0,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#fa582d"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "port",
+        "kind": "rj45",
+        "x": 40,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "ha1"
+      },
+      {
+        "t": "port",
+        "kind": "sfp",
+        "x": 40,
+        "y": 25.0,
+        "w": 14.5,
+        "h": 11,
+        "name": "ha2"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 66,
+        "y": 7.7,
+        "cols": 6,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "ethernet1/{n}",
+        "numbering": "odd-top",
+        "group_every": 3,
+        "group_gap": 3
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 166,
+        "y": 8.7,
+        "cols": 5,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "ethernet1/{n}",
+        "first": 13,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 258.5,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "ethernet1/{n}",
+        "first": 23,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 306.0,
+        "y": 27,
+        "text": "PA-3410",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://www.newegg.com/p/N82E16833943029",
+      "https://www.aloinfousa.com/sv/products/palo-alto-pa-3410-firewall"
+    ],
+    "notes": "PA-3410 : 12 ports cuivre multigig, 10 SFP/SFP+, 4 SFP28 (annonces revendeur : doc officielle non trouvée). SFP28 dessinés 23-26 de même gabarit que SFP+ ; profondeur et disposition estimées ; conso moyenne 133 W / max 190 W (revendeur). PSU 450 W redondantes. Couleur estimée.",
+    "role": "firewall"
+  },
+  {
+    "key": "sophos-xgs-2100",
+    "brand": "Sophos",
+    "model": "XGS 2100",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 405,
+    "power_w": 45,
+    "colors": {
+      "panel": "#1c1d20",
+      "body": "#6b6f75"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#0a63c9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 38,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 125,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 9,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 155.5,
+        "y": 27,
+        "text": "XGS 2100",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 370,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      }
+    ],
+    "sources": [
+      "https://accessnetworks.com/wp-content/uploads/2022/08/XGS-2100.pdf",
+      "https://docs.sophos.com/nsg/hardware/operatinginstructions/xgs/sophos-operating-instructions-xgs-4300-4500.pdf",
+      "https://www.lingo.com/wp-content/uploads/Sales-Resources/Products/Insync/XGS-Firewall/Insync-sophos-xgs-series-tech-specs-all-models.pdf"
+    ],
+    "notes": "XGS 2100 : 8 GbE cuivre + 2 SFP, console RJ45 + MGMT + USB (résumé fiche Access Networks ; une autre source parle de SFP/LC différents). 438 x 44 x 405 mm ; conso au repos 43 W. Couleur (noir + liseré bleu) et disposition estimées.",
+    "role": "firewall"
+  },
+  {
+    "key": "sophos-xgs-3100",
+    "brand": "Sophos",
+    "model": "XGS 3100",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 405,
+    "power_w": 70,
+    "colors": {
+      "panel": "#1c1d20",
+      "body": "#6b6f75"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#0a63c9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 38,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 125,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 9,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 155.5,
+        "y": 27,
+        "text": "XGS 3100",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 370,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      }
+    ],
+    "sources": [
+      "https://accessnetworks.com/wp-content/uploads/2022/08/XGS-2100.pdf",
+      "https://docs.sophos.com/nsg/hardware/operatinginstructions/xgs/sophos-operating-instructions-xgs-4300-4500.pdf",
+      "https://www.lingo.com/wp-content/uploads/Sales-Resources/Products/Insync/XGS-Firewall/Insync-sophos-xgs-series-tech-specs-all-models.pdf"
+    ],
+    "notes": "XGS 3100 : composition des ports incertaine (8 GbE + 2 SFP retenu ; une source parle de 2 NBASE-T + 2 SFP+). Profondeur supposée identique au 2100, conso estimée (repos 50 W, max 182 W). Couleur et disposition estimées.",
+    "role": "firewall"
+  },
+  {
+    "key": "sophos-xgs-4300",
+    "brand": "Sophos",
+    "model": "XGS 4300",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 450,
+    "power_w": 90,
+    "colors": {
+      "panel": "#1c1d20",
+      "body": "#6b6f75"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#0a63c9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 38,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 95,
+        "y": 7.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "first": 5,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 132,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "f{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 179.5,
+        "y": 27,
+        "text": "XGS 4300",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 370,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      }
+    ],
+    "sources": [
+      "https://accessnetworks.com/wp-content/uploads/2022/08/XGS-2100.pdf",
+      "https://docs.sophos.com/nsg/hardware/operatinginstructions/xgs/sophos-operating-instructions-xgs-4300-4500.pdf",
+      "https://www.lingo.com/wp-content/uploads/Sales-Resources/Products/Insync/XGS-Firewall/Insync-sophos-xgs-series-tech-specs-all-models.pdf"
+    ],
+    "notes": "XGS 4300 : port1-4 GbE, port5-8 2,5 GbE, F1-F4 SFP+ (doc Sophos / fiche tierce), 1U long ; module Flexi non dessiné. Profondeur et conso estimées. Couleur et disposition estimées.",
+    "role": "firewall"
+  },
+  {
+    "key": "cisco-firepower-1140",
+    "brand": "Cisco",
+    "model": "Firepower 1140",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 322,
+    "power_w": 60,
+    "colors": {
+      "panel": "#2a2c30",
+      "body": "#74777c"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#049fd9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 38,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "ethernet1/{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 125,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "ethernet1/{n}",
+        "first": 9,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 166.5,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "ethernet1/{n}",
+        "first": 13,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 197.0,
+        "y": 27,
+        "text": "Firepower 1140",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 370,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      }
+    ],
+    "sources": [
+      "https://manualmachine.com/cisco/firepower1120/23155726-hardware-installation-manual",
+      "https://manualmachine.com/cisco/firepower2130/23157177-hardware-installation-manual"
+    ],
+    "notes": "FPR 1140 : 8 RJ45, 4 SFP, 2 SFP+ de mémoire (le guide d'installation n'a pas été lu en détail) ; nommage Ethernet1/n ; mgmt = Management 1/1. Profondeur, conso, couleur et disposition estimées. Alimentation unique.",
+    "role": "firewall"
+  },
+  {
+    "key": "cisco-firepower-2110",
+    "brand": "Cisco",
+    "model": "Firepower 2110",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 400,
+    "power_w": 80,
+    "colors": {
+      "panel": "#2a2c30",
+      "body": "#74777c"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#049fd9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 38,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 6,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "ethernet1/{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 155,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "ethernet1/{n}",
+        "first": 13,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 202.5,
+        "y": 27,
+        "text": "Firepower 2110",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [
+      "https://manualmachine.com/cisco/firepower1120/23155726-hardware-installation-manual",
+      "https://manualmachine.com/cisco/firepower2130/23157177-hardware-installation-manual"
+    ],
+    "notes": "FPR 2110 : 12 RJ45 + 4 SFP (guide matériel 2100, résumés de sites miroirs) ; Management 1/1 ; 2 emplacements d'alimentation (1 par défaut). Profondeur, conso, couleur estimées.",
+    "role": "firewall"
+  },
+  {
+    "key": "cisco-asa-5516-x",
+    "brand": "Cisco",
+    "model": "ASA 5516-X",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 300,
+    "power_w": 55,
+    "colors": {
+      "panel": "#2a2c30",
+      "body": "#74777c"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#049fd9"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 38,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "ethernet1/{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 131,
+        "y": 27,
+        "text": "ASA 5516-X",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 370,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      }
+    ],
+    "sources": [],
+    "notes": "ASA 5516-X : 8 GbE cuivre (GigabitEthernet1/1-8, nommés ethernet1/n ici), Management1/1, console. Aucune source consultée ; profondeur, conso, couleur (façade sombre) estimées. Fin de vie.",
+    "role": "firewall"
+  },
+  {
+    "key": "stormshield-sn910",
+    "brand": "Stormshield",
+    "model": "SN910",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 340,
+    "power_w": 60,
+    "colors": {
+      "panel": "#d9dbdd",
+      "body": "#8e9297"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#1a6bd4"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 38,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 125,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 9,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 172.5,
+        "y": 27,
+        "text": "SN910",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [],
+    "notes": "SN910 : composition 8 GbE + 4 SFP estimée de mémoire ; aucune source consultée. Façade claire (gris clair + liseré bleu) incertaine. Profondeur, conso estimées.",
+    "role": "firewall"
+  },
+  {
+    "key": "stormshield-sn2100",
+    "brand": "Stormshield",
+    "model": "SN2100",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 340,
+    "power_w": 50,
+    "colors": {
+      "panel": "#d9dbdd",
+      "body": "#8e9297"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#1a6bd4"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "port",
+        "kind": "mgmt",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 13,
+        "name": "mgmt"
+      },
+      {
+        "t": "rect",
+        "x": 38,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#2b2d30"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 58,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "port{n}",
+        "numbering": "odd-top"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 125,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "port{n}",
+        "first": 9,
+        "numbering": "odd-top"
+      },
+      {
+        "t": "text",
+        "x": 172.5,
+        "y": 27,
+        "text": "SN2100",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [],
+    "notes": "SN2100 : composition 8 GbE + 4 SFP estimée de mémoire ; aucune source consultée. Couleur de façade incertaine. Profondeur, conso estimées.",
+    "role": "firewall"
+  },
+  {
+    "key": "netgate-1537",
+    "brand": "Netgate",
+    "model": "1537",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 330,
+    "power_w": 45,
+    "colors": {
+      "panel": "#1b1c1f",
+      "body": "#6f7378"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#2a8fd1"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 50,
+        "y": 7.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "igb{n}",
+        "first": 0,
+        "numbering": "row"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 89,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "ix{n}",
+        "first": 0,
+        "numbering": "row"
+      },
+      {
+        "t": "text",
+        "x": 121.5,
+        "y": 27,
+        "text": "Netgate 1537",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [],
+    "notes": "1537 (pfSense Plus) : 4 GbE (igb0-3) + 2 SFP+ (ix0-1) retenus de mémoire ; version exacte des ports, profondeur, conso et couleur incertaines ; aucune source consultée.",
+    "role": "firewall"
+  },
+  {
+    "key": "netgate-1541",
+    "brand": "Netgate",
+    "model": "1541",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 330,
+    "power_w": 45,
+    "colors": {
+      "panel": "#1b1c1f",
+      "body": "#6f7378"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#2a8fd1"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 50,
+        "y": 7.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "igb{n}",
+        "first": 0,
+        "numbering": "row"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 89,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "ix{n}",
+        "first": 0,
+        "numbering": "row"
+      },
+      {
+        "t": "text",
+        "x": 121.5,
+        "y": 27,
+        "text": "Netgate 1541",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 180,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [],
+    "notes": "1541 (pfSense Plus) : 4 GbE (igb0-3) + 2 SFP+ (ix0-1) retenus de mémoire ; version exacte des ports, profondeur, conso et couleur incertaines ; aucune source consultée.",
+    "role": "firewall"
+  },
+  {
+    "key": "watchguard-firebox-m470",
+    "brand": "WatchGuard",
+    "model": "Firebox M470",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 400,
+    "power_w": 60,
+    "colors": {
+      "panel": "#1d1e21",
+      "body": "#6b6e73"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#e2231a"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 50,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "eth{n}",
+        "first": 0,
+        "numbering": "row"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 117,
+        "y": 8.7,
+        "cols": 1,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "eth{n}",
+        "first": 8,
+        "numbering": "row"
+      },
+      {
+        "t": "rect",
+        "x": 141.5,
+        "y": 6,
+        "w": 70,
+        "h": 33,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "text",
+        "x": 227.5,
+        "y": 27,
+        "text": "Firebox M470",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [],
+    "notes": "Firebox M470 : 8 GbE + 2 SFP+ + baie d'extension (rect noir) retenus de mémoire ; aucune source consultée ; profondeur, conso, couleur (noir + liseré rouge) estimées.",
+    "role": "firewall"
+  },
+  {
+    "key": "watchguard-firebox-m590",
+    "brand": "WatchGuard",
+    "model": "Firebox M590",
+    "category": "Security",
+    "u": 1,
+    "depth_mm": 440,
+    "power_w": 90,
+    "colors": {
+      "panel": "#1d1e21",
+      "body": "#6b6e73"
+    },
+    "front": [
+      {
+        "t": "rect",
+        "x": 16.3,
+        "y": 42.45,
+        "w": 450,
+        "h": 2.0,
+        "fill": "#e2231a"
+      },
+      {
+        "t": "port",
+        "kind": "console",
+        "x": 20,
+        "y": 7.7,
+        "w": 12,
+        "h": 13,
+        "name": "Console"
+      },
+      {
+        "t": "rect",
+        "x": 20,
+        "y": 24.0,
+        "w": 12,
+        "h": 8,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "ports",
+        "kind": "rj45",
+        "x": 50,
+        "y": 7.7,
+        "cols": 4,
+        "rows": 2,
+        "pitch_x": 15,
+        "pitch_y": 16.3,
+        "w": 12,
+        "h": 13,
+        "name": "eth{n}",
+        "first": 0,
+        "numbering": "row"
+      },
+      {
+        "t": "ports",
+        "kind": "sfp",
+        "x": 117,
+        "y": 8.7,
+        "cols": 2,
+        "rows": 2,
+        "pitch_x": 17,
+        "pitch_y": 16,
+        "w": 14.5,
+        "h": 11,
+        "name": "eth{n}",
+        "first": 8,
+        "numbering": "row"
+      },
+      {
+        "t": "rect",
+        "x": 158.5,
+        "y": 6,
+        "w": 70,
+        "h": 33,
+        "fill": "#0c0c0e"
+      },
+      {
+        "t": "text",
+        "x": 244.5,
+        "y": 27,
+        "text": "Firebox M590",
+        "size": 4
+      }
+    ],
+    "rear": [
+      {
+        "t": "vents",
+        "x": 30,
+        "y": 6,
+        "w": 160,
+        "h": 32
+      },
+      {
+        "t": "psu",
+        "x": 250,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU1"
+      },
+      {
+        "t": "psu",
+        "x": 340,
+        "y": 3.2,
+        "w": 80,
+        "h": 38,
+        "name": "PSU2"
+      }
+    ],
+    "sources": [],
+    "notes": "Firebox M590 : 8 GbE + 4 SFP+ + baie d'extension (rect noir) retenus de mémoire ; aucune source consultée ; profondeur, conso, couleur (noir + liseré rouge) estimées.",
+    "role": "firewall"
+  }
+]

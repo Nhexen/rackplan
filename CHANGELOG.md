@@ -1,5 +1,23 @@
 # Journal des modifications
 
+## [0.3.0] — 2026-12-18
+
+- Glisser-déposer précis : la carte du catalogue ne masque plus la baie (seule une pastille suit le curseur),
+  le fantôme montre la vraie façade de l'appareil et se cale sur l'emplacement libre le plus proche, avec les U
+  visés ; tolérance sur la colonne avant/arrière ; même calage pour le déplacement d'un appareil posé.
+- Logo, icône de l'exécutable et de la fenêtre, exécutable renommé `RackPlan.exe` avec ses propriétés Windows.
+- Écran d'ouverture animé (cliquer pour passer, `--no-splash` pour s'en passer).
+- Animations : fondu entre onglets, repère glissant du rail, survols, pulsation à la pose, notifications
+  qui glissent en bas à droite, entrée de caméra à la première ouverture de la vue 3D.
+- Catalogue : 134 modèles. Sécurité : FortiGate 100E à 1800F (façades claires corrigées), FortiSwitch,
+  Palo Alto, Sophos XGS, Cisco Firepower/ASA, Stormshield, Netgate, WatchGuard. Réseau : Catalyst 9200/9300/9500,
+  ISR 4331, CBS350, Aruba CX, UniFi Pro Max, UXG, MikroTik CRS/CCR, Dell, Juniper, TP-Link, Netgear.
+  Serveurs et stockage : Dell R240 → R660, HPE DL20/DL325/DL360 Gen11/DL385, Lenovo V2, Fujitsu, Cisco UCS,
+  PowerVault ME5024, Synology RS822+, onduleurs APC SRT et Eaton 9PX, KVM Aten.
+- Catalogue groupé par catégorie avec icônes ; cartes avec marque, profondeur, consommation et ports.
+- Élévation : icône de catégorie et modèle à côté du nom, sélection et survol plus lisibles.
+- Démo équipée de Cisco (Catalyst 9300/9200L, Nexus 93180YC-FX) en plus du reste.
+
 ## [0.2.0] — 2026-12-18
 
 - Nouvelle interface : thème sombre façon outils de conception réseau, rail de navigation à icônes,

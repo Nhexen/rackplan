@@ -40,4 +40,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: rackplan-windows
-          path: target/release/rackplan.exe
+          path: target/release/RackPlan.exe
