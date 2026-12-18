@@ -568,7 +568,7 @@ pub fn ui(app: &mut App, ui: &mut Ui) {
         let cam = &mut app.v3d.cam;
         if resp.dragged_by(egui::PointerButton::Primary) {
             let d = resp.drag_delta();
-            cam.yaw += d.x * 0.008;
+            cam.yaw -= d.x * 0.008;
             cam.pitch = (cam.pitch + d.y * 0.006).clamp(-1.2, 1.4);
         }
         if resp.dragged_by(egui::PointerButton::Secondary)
